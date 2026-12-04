@@ -75,7 +75,7 @@ function buildTopic27(l){
   '<p class="q">Does this update bring the counter closer to the intended exit?</p>'+
   w10answer('<p><b>No reliable termination.</b> Increasing a positive int moves away from zero, but Java int eventually overflows and can make n nonpositive. Do not describe this as guaranteed infinite.</p>'),
   'Avoid misinformation: int overflow makes n turn negative after ~2^31 iterations. Explicit teacher nuance.'));
- s.push(slide('Off-by-one: < is not <=',
+ s.push(slide('Off-by-one: strict vs inclusive bounds',
   w10code(['int n = 1;','while (n < 5) {','    System.out.print(n);','    n++;','}'])+
   '<p class="q">Will 5 print? How many iterations execute?</p>'+
   w10answer(w10three([['PRINTED','1234'],['BODY COUNT','4'],['FIRST FALSE n','5']])),
