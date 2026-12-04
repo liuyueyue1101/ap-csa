@@ -1,0 +1,259 @@
+/* Week 10, Unit 2 Topics 2.7–2.9, AP CSA Fall 2025 CED.
+ * Student-facing English; use standard slide(), apCover(), beat reveal.
+ * Requires week6.js, week8.js, week9.js loaded before this file. */
+function w10code(lines,compact=false){return w9code(lines,compact);}
+function w10answer(html){return w9ans(html);}
+function w10quiz(title,question,code,opts,key,why){return w6quiz(title,'PREDICT FIRST · REVEAL AFTER ANSWERING',question,code,opts,key,why);}
+function w10trace(headers,rows){
+ return '<div class="w10-trace" style="--trace-cols:'+headers.length+'">'+
+  '<div class="w10-trace-head">'+headers.map(v=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
+  rows.map(r=>'<div class="w10-trace-row">'+r.map(v=>'<span>'+esc(String(v))+'</span>').join('')+'</div>').join('')+'</div>';
+}
+function w10three(items){return '<div class="w10-three">'+items.map(([key,value])=>'<div><span>'+esc(key)+'</span><strong>'+esc(value)+'</strong></div>').join('')+'</div>';}
+function buildTopic27(l){
+ const s=[apCover(l,'2.7','while Loops','A condition is checked before every repetition — even the first.',
+  'Sources: CSAwesome2 2.7.1 Three Steps, 2.7.2 tracing, 2.7.3 infinite loops, 2.7.4 applications, 2.7.5 Turtle square, 2.7.7 AP practice. CED 2.7.A/B. Input-controlled sentinel loops are enrichment, not exam tested.')];
+ s.push(slide('Retrieve: repeating a plan in pseudocode',
+  '<div class="w8-pseudocode">SET laps to 0\nREPEAT until laps is 3:\n    Run a lap\n    Increase laps by 1</div>'+
+  '<p class="q">Which event tells us to stop repeating?</p>'+
+  w10answer('<p>When the counter reaches 3. Java uses a <b>Boolean condition</b> to control real loops.</p>'),
+  'Connect to 2.1 repetition, not Java for syntax.'));
+ s.push(slide('An if checks ONCE; a while checks AGAIN',
+  '<div class="w10-compare"><div><b>if</b>'+w10code(['if (count < 3) {','  count++;','}'],true)+'</div>'+
+  '<div><b>while</b>'+w10code(['while (count < 3) {','  count++;','}'],true)+'</div></div>'+
+  '<p class="q">If count starts at 0, how many times is the comparison revisited?</p>'+
+  w10answer('<p><code>if</code> tests once. <code>while</code> tests repeatedly until false.</p>'),
+  'Same body different control behavior.'));
+ s.push(slide('The first complete while loop',
+  w10code(['int count = 1;','while (count <= 3) {','    System.out.print(count + " ");','    count++;','}'])+
+  '<p class="q">Predict all printed values before seeing the answer.</p>'+
+  w10answer('<div class="console-box">1 2 3 </div><p>The next test sees count=4, so the loop stops.</p>'),
+  'Actual output contains a trailing space; visible text preserves it poorly, explain spaces were printed after each number.'));
+ s.push(slide('Three steps prevent most loop mistakes',
+  '<div class="w10-steps"><div>1 <strong>INITIALIZE</strong><code>int n = 1;</code></div>'+
+  '<div>2 <strong>TEST</strong><code>while (n &lt;= 3)</code></div>'+
+  '<div>3 <strong>UPDATE</strong><code>n++;</code></div></div>'+
+  '<p class="scope-note">Initialize before the loop, test in its header, update during the body.</p>',
+  'Source CSAwesome three steps. Distinguish all three.'));
+ s.push(slide('Trace each entry and the stop test',
+  w10code(['int n = 1;','while (n <= 3) {','    System.out.print(n);','    n++;','}'])+
+  '<p class="q">At which test does Java stop without running the body?</p>'+
+  '<div class="beat">'+w10trace(['Test n','n <= 3?','Print','After n++'],[['1','true','1','2'],['2','true','2','3'],['3','true','3','4'],['4','false','—','4']])+'</div>',
+  'One complete trace table reveal. The false test is essential.'));
+ s.push(slide('Output is NOT the final counter value',
+  w10code(['int n = 1;','while (n <= 3) {','    System.out.print(n);','    n++;','}','System.out.println(n);'])+
+  '<p class="q">What appears when the program prints n AFTER the loop?</p>'+
+  w10answer('<div class="console-box">1234</div><p>The loop body prints 1,2,3; the post-loop statement prints the final value 4.</p>'),
+  'print concatenates no spaces; output exact 1234.'));
+ s.push(slide('A while body may execute ZERO times',
+  w10code(['int n = 5;','while (n < 3) {','    System.out.println("Inside");','}','System.out.println("Done");'])+
+  '<p class="q">Does the word Inside appear at least once?</p>'+
+  w10answer('<div class="console-box">Done</div><p>The Boolean test is false before the first iteration.</p>'),
+  'AP 2.7.A.3, zero iterations.'));
+ s.push(slide('Count down: update and condition must agree',
+  w10code(['int n = 4;','while (n > 0) {','    System.out.print(n);','    n--;','}'])+
+  '<p class="q">Does the loop move toward stopping, and what prints?</p>'+
+  w10answer('<div class="console-box">4321</div><p>n decreases until it becomes 0; 0 is not greater than 0.</p>'),
+  'Opposite direction from count-up.'));
+ s.push(slide('A step larger than one changes the trace',
+  w10code(['int n = 2;','while (n < 10) {','    System.out.print(n + " ");','    n += 3;','}'])+
+  '<p class="q">What are the loop-body values of n?</p>'+
+  w10answer(w10three([['BODY VALUES','2, 5, 8'],['FIRST FALSE TEST','11'],['ITERATIONS','3']])),
+  'No fixed count formula necessary; iterate state values.'));
+ s.push(slide('An update BEFORE printing changes output',
+  w10code(['int n = 0;','while (n < 3) {','    n++;','    System.out.print(n);','}'])+
+  '<p class="q">Compare with printing n BEFORE incrementing. What is printed here?</p>'+
+  w10answer('<div class="console-box">123</div><p>The first iteration updates n from 0 to 1 before printing.</p>'),
+  'Same final n, different printed values.'));
+ s.push(slide('An infinite loop never reaches a false test',
+  w10code(['int n = 1;','while (n <= 3) {','    System.out.println(n);','}'])+
+  '<p class="q">Why is this an infinite loop rather than a compile-time error?</p>'+
+  w10answer('<p>The body never changes <code>n</code>. The test remains true, so printing repeats indefinitely.</p>'),
+  'AP 2.7.A.2; do not execute infinite example in class.'));
+ s.push(slide('Updating in the wrong direction also traps a loop',
+  w10code(['int n = 1;','while (n > 0) {','    n++;','}'])+
+  '<p class="q">Does this update bring the counter closer to the intended exit?</p>'+
+  w10answer('<p><b>No reliable termination.</b> Increasing a positive int moves away from zero, but Java int eventually overflows and can make n nonpositive. Do not describe this as guaranteed infinite.</p>'),
+  'Avoid misinformation: int overflow makes n turn negative after ~2^31 iterations. Explicit teacher nuance.'));
+ s.push(slide('Off-by-one: < is not <=',
+  w10code(['int n = 1;','while (n < 5) {','    System.out.print(n);','    n++;','}'])+
+  '<p class="q">Will 5 print? How many iterations execute?</p>'+
+  w10answer(w10three([['PRINTED','1234'],['BODY COUNT','4'],['FIRST FALSE n','5']])),
+  'Compare endpoint syntax and count.'));
+ s.push(slide('Change ONLY the boundary operator',
+  w10code(['int n = 1;','while (n <= 5) {','    System.out.print(n);','    n++;','}'])+
+  '<p class="q">What changes compared with the previous loop?</p>'+
+  w10answer(w10three([['PRINTED','12345'],['BODY COUNT','5'],['FIRST FALSE n','6']])),
+  'One extra iteration: true boundary inclusive.'));
+ s.push(slide('A loop can stop on a different condition',
+  w10code(['int total = 0;','int step = 0;','while (total < 10) {','    total += 4;','    step++;','}'])+
+  '<p class="q">How many steps are needed to cross the target?</p>'+
+  w10answer(w10three([['total','12'],['step','3'],['stop test','12 < 10 → false']])),
+  'Condition-controlled count not statically obvious from n <= endpoint.'));
+ s.push(slide('What happens AFTER the loop?',
+  w10code(['int x = 1;','while (x < 8) {','    x *= 2;','}','System.out.println(x);'])+
+  '<p class="q">Identify the first value that FAILS the test.</p>'+
+  '<div class="beat eval-step">1 → 2 → 4 → 8</div>'+
+  '<div class="beat console-box">8</div>',
+  'First reveal shows trajectory; second reveals exact output.'));
+ s.push(slide('Trace practice — count and accumulator',
+  w10code(['int n = 1;','int sum = 0;','while (n <= 4) {','    sum += n;','    n++;','}','System.out.println(sum);'])+
+  '<p class="q">What is sum after each pass, and what prints?</p>'+
+  '<div class="beat">'+w10trace(['n used','sum after add'],[['1','1'],['2','3'],['3','6'],['4','10']])+'</div>'+
+  '<div class="beat console-box">10</div>',
+  'Preview the accumulator pattern, main focus of Topic 2.9.'));
+ s.push(w10quiz('Practice 1 — zero trips','How many times does this print X?',
+  ['int x = 5;','while (x < 5) {','    System.out.print("X");','    x++;','}'],
+  ['0','1','5','Forever'],0,'The condition is false at the start.'));
+ s.push(w10quiz('Practice 2 — final counter','What does this print?',
+  ['int x = 2;','while (x < 17) {','    x *= 2;','}','System.out.println(x);'],
+  ['16','17','32','Infinite loop'],2,'The values after updates are 4,8,16,32; 32 is the first value not below 17.'));
+ s.push(w10quiz('Practice 3 — off by one','Which test prints values 0, 1, 2, 3 and then stops, assuming n starts at 0 and n++ executes in the body?',null,
+  ['n <= 3','n < 3','n >= 3','n == 3'],0,'Starting at 0, <=3 includes 3 and then stops when n becomes 4.'));
+ s.push(slide('Coding challenge — safe countdown',
+  '<p class="practice-kicker">WRITE & RUN JAVA · INDEPENDENT · 8 MINUTES</p>'+
+  '<div class="w10-tasks"><p>Write a complete class <code>Countdown</code>.</p><p>Start <code>count</code> at 5. Use <b>while</b> to print 5, 4, 3, 2, 1 on separate lines.</p><p>After the loop, print <code>Launch!</code> exactly once.</p><p>Test count=1 and count=0 after your first successful run.</p></div>',
+  'No solution on challenge slide. Scope: counter initialization, test, update, zero iterations.'));
+ s.push(slide('Review — Countdown.java',
+  '<p class="q">Open this answer only AFTER the student has run their version.</p>'+
+  w10answer(w10code(['public class Countdown {','  public static void main(String[] args) {','    int count = 5;','    while (count > 0) {','      System.out.println(count);','      count--;','    }','    System.out.println("Launch!");','  }','}'],true)+
+   '<div class="console-box">5<br>4<br>3<br>2<br>1<br>Launch!</div>'),
+  'Complete compiling solution; changing start to 0 skips body but still prints Launch!.'));
+ s.push(slide('Extension — draw a square with Turtle',
+  '<p class="q">In the <b>CSAwesome Turtle environment</b>, replace four repeated forward/turn pairs with ONE while body that runs four times.</p>'+
+  '<div class="w10-tasks"><p>Initialize a side counter.</p><p>Test against four sides.</p><p>Update it on every side.</p></div>'+
+  '<p class="scope-note">Turtle is an external teaching library, not a standard JDK class. Use the linked activity.</p>',
+  'Reference CSAwesome 2.7.5 Turtle square; do not include a fake standard Java Turtle runnable sample.'));
+ s.push(slide('Exit diagnosis — explain each loop decision',
+  '<p class="q">Without notes: why can a while loop run zero times? What makes a loop terminate? What is an off-by-one error? How can you find the value after the last iteration?</p>',
+  'No visible answer. Four concise oral checks.'));
+ s.push(slide('Topic 2.7 — reference and AP practice',resources(l.resources),
+  'Read CSAwesome 2.7, especially Three Steps, Tracing, Turtle Square and AP Practice. Input-controlled sentinel loops are optional enrichment.'));
+ return s.join('');
+}
+function buildTopic28(l){
+ const s=[apCover(l,'2.8','for Loops','Combine initialization, condition and update in one predictable loop header.',
+  'CSAwesome2 2.8.1 three header parts, 2.8.2 counting by steps/backwards, 2.8.3 Turtle polygons, 2.8.5 AP practice. CED 2.8.A.1–3. Show same behavior via while equivalence.')];
+ s.push(slide('Retrieve: while has three separate steps',
+  w10code(['int i = 0;','while (i < 4) {','    System.out.print(i);','    i++;','}'])+
+  '<p class="q">Identify where i is initialized, tested and updated.</p>'+
+  w10answer(w10three([['INITIALIZE','int i = 0'],['TEST','i < 4'],['UPDATE','i++']])),
+  'Link to 2.7 and motivate compressing control structure.'));
+ s.push(slide('One line for all three control steps',
+  w10code(['for (int i = 0; i < 4; i++) {','    System.out.print(i);','}'])+
+  '<p class="q">Is this a different calculation from the preceding while loop?</p>'+
+  w10answer('<div class="console-box">0123</div><p>Same output. The <code>for</code> header contains the three loop-control steps.</p>'),
+  'Show equivalence without implying every for is identical to a naive while translation.'));
+ s.push(slide('Anatomy of the for loop header',
+  '<div class="w10-header"><div><b>INITIALIZE</b><code>int i = 0</code></div><div><b>TEST</b><code>i &lt; 4</code></div><div><b>UPDATE</b><code>i++</code></div></div>'+
+  '<p class="q">How many times does initialization execute?</p>'+
+  w10answer('<p><b>Once.</b> The Boolean test runs before each body; the update runs after each body.</p>'),
+  'Semicolons separate three header parts, no extra semicolon after header.'));
+ s.push(slide('Execution cycle: initialize, test, body, update',
+  '<div class="w10-cycle"><span>Initialize once</span><span>→ Test</span><span>→ Body</span><span>→ Update</span><span>↺ Test again</span></div>'+
+  '<p class="q">When does Java test the condition again after the body?</p>'+
+  w10answer('<p><b>After the update.</b> If the next test is false, execution jumps to the statement after the loop.</p>'),
+  'CED precise order 2.8.A.2.'));
+ s.push(slide('Trace a whole for loop',
+  w10code(['for (int i = 2; i < 5; i++) {','    System.out.print(i);','}'])+
+  '<p class="q">Which i values enter the body? Include the final failed test.</p>'+
+  '<div class="beat">'+w10trace(['Test i','Condition','Body output'],[['2','true','2'],['3','true','3'],['4','true','4'],['5','false','—']])+'</div>',
+  'Single table reveal, test i=5 fails.'));
+ s.push(slide('The loop-control update is AFTER the body',
+  w10code(['for (int i = 1; i <= 3; i++) {','    System.out.print(i);','}'])+
+  '<p class="q">Would the first printed number be 1 or 2?</p>'+
+  w10answer('<div class="console-box">123</div><p>Body sees 1 before the first i++ update.</p>'),
+  'Address frequent off-by-one concept.'));
+ s.push(slide('Two counting styles can run the same count',
+  '<div class="w10-compare"><div><h3>Start at 0</h3>'+w10code(['for (int i=0; i<5; i++) {','  System.out.print("*");','}'],true)+'</div>'+
+  '<div><h3>Start at 1</h3>'+w10code(['for (int i=1; i<=5; i++) {','  System.out.print("*");','}'],true)+'</div></div>'+
+  '<p class="q">How many stars does each loop print?</p>'+
+  w10answer('<div class="console-box">*****</div><p>Five iterations in each: 0–4 or 1–5.</p>'),
+  'Do not double the output panel: each loop individually prints five stars.'));
+ s.push(slide('Inclusive counting formula',
+  w10code(['for (int i = 3; i <= 9; i++) {','    System.out.print("*");','}'])+
+  '<p class="q">How many times does the body execute, with 3 and 9 included?</p>'+
+  w10answer(w10three([['FIRST i','3'],['LAST i','9'],['ITERATIONS','9 - 3 + 1 = 7']])),
+  'A bounded unit-step loop inclusive count.'));
+ s.push(slide('Exclusive bound changes body count',
+  w10code(['for (int i = 3; i < 9; i++) {','    System.out.print("*");','}'])+
+  '<p class="q">How many stars now, compared with <= 9?</p>'+
+  w10answer(w10three([['FIRST i','3'],['LAST i','8'],['ITERATIONS','6']])),
+  'One fewer iteration, not same as previous.'));
+ s.push(slide('Count backwards with decrement',
+  w10code(['for (int i = 5; i >= 1; i--) {','    System.out.print(i);','}'])+
+  '<p class="q">What are the exact output characters?</p>'+
+  w10answer('<div class="console-box">54321</div><p>Start at 5, test >=1, move downward by one.</p>'),
+  'Counter direction matches condition.'));
+ s.push(slide('Skip values by changing the update',
+  w10code(['for (int i = 2; i <= 10; i += 2) {','    System.out.print(i + " ");','}'])+
+  '<p class="q">List the five values seen by the loop body.</p>'+
+  w10answer(w10three([['VALUES','2, 4, 6, 8, 10'],['ITERATIONS','5'],['FIRST FALSE','12']])),
+  'Update by two, last inclusive bound.'));
+ s.push(slide('Count backwards BY TWO',
+  w10code(['for (int i = 9; i >= 3; i -= 2) {','    System.out.print(i);','}'])+
+  '<p class="q">What prints? Does Java ever print 2?</p>'+
+  w10answer('<div class="console-box">9753</div><p>The next value is 1, which fails >=3. The body does not see 2.</p>'),
+  'Differing step size and condition.'));
+ s.push(slide('The body can execute ZERO times',
+  w10code(['for (int i = 5; i < 3; i++) {','    System.out.println("Again");','}','System.out.println("Done");'])+
+  '<p class="q">Does the for body run before the first check?</p>'+
+  w10answer('<div class="console-box">Done</div><p>Initialization gives i=5, but 5<3 is false immediately.</p>'),
+  'Mirrors while zero times, AP CED.'));
+ s.push(slide('Changing the wrong direction creates a trap',
+  w10code(['for (int i = 5; i >= 1; i++) {','    System.out.println(i);','}'])+
+  '<p class="q">Why is this a logic bug, even though syntax compiles?</p>'+
+  w10answer('<p>The update goes up, away from the intended stopping boundary. For a Java <code>int</code>, overflow eventually makes this condition false; it is <b>not</b> a guaranteed infinite loop.</p>'),
+  'Real Java semantics; no need to run extremely many iterations.'));
+ s.push(slide('The for variable may have BLOCK scope',
+  w10code(['for (int i = 0; i < 3; i++) {','    System.out.print(i);','}','System.out.println(i);'])+
+  '<p class="q">Will this compile? Where was i declared?</p>'+
+  w10answer('<b>COMPILE ERROR.</b><p><code>i</code> was declared inside the for header, so it cannot be accessed after the for statement.</p>'),
+  'Scope: supported AP CSA 1.5/1.9 locally, revisit.');
+ s.push(slide('Translate a for into an equivalent while',
+  '<p class="q">What while-loop code produces exactly the same values, with no extra body execution?</p>'+
+  w10code(['for (int i = 2; i <= 6; i += 2) {','    System.out.print(i);','}'])+
+  w10answer(w10code(['int i = 2;','while (i <= 6) {','    System.out.print(i);','    i += 2;','}'],true)+
+   '<div class="console-box">246</div>'),
+  'CED 2.8.A.3 conversion exercise, includes update inside body.'));
+ s.push(slide('If the update is omitted, what happens?',
+  w10code(['for (int i = 0; i < 3; ) {','    System.out.println(i);','}'])+
+  '<p class="q">Would the body stop after three lines?</p>'+
+  w10answer('<p><b>No.</b> It prints 0 repeatedly because i never changes. The update header component may be omitted, but then the body must make progress.</p>'),
+  'For header 3 parts optional, semicolons still required; unusual but reference 2.8.1.'));
+ s.push(slide('Loop control variable does not have to start at 0',
+  w10code(['int product = 1;','for (int n = 3; n < 7; n += 2) {','    product *= n;','}','System.out.println(product);'])+
+  '<p class="q">Which values multiply the accumulator?</p>'+
+  '<div class="beat eval-step">n = 3, then n = 5</div>'+
+  '<div class="beat console-box">15</div>',
+  'Multiplier accumulator and jumps. Two meaningful reveals.'));
+ s.push(w10quiz('Practice 1 — for iteration count','How many times does this loop print X?',
+  ['for (int i = 4; i <= 10; i += 3) {','    System.out.print("X");','}'],
+  ['2','3','4','7'],1,'The body values are 4, 7 and 10: three iterations.'));
+ s.push(w10quiz('Practice 2 — update after body','What is printed?',
+  ['int total = 0;','for (int i = 1; i <= 3; i++) {','    total += i;','}','System.out.println(total);'],
+  ['3','4','6','7'],2,'Add 1+2+3 to get 6.'));
+ s.push(w10quiz('Practice 3 — wrong exit condition','Which header prints 6, 4, 2 and stops if the body prints i?',
+  null,['for (int i=6; i>0; i-=2)','for (int i=6; i>=0; i-=2)','for (int i=2; i<=6; i+=2)','for (int i=6; i>0; i++)'],0,
+  'Start at 6, decrease by two; strict >0 excludes zero.'));
+ s.push(slide('Coding challenge — steps and running total',
+  '<p class="practice-kicker">WRITE COMPLETE JAVA · 8–10 MINUTES</p>'+
+  '<div class="w10-tasks"><p>Create a class named <code>StepTotal</code>.</p><p>Use a <b>for</b> loop to visit 2, 4, 6, 8, 10.</p><p>Add each value to <code>total</code>, which must start at zero.</p><p>Print just the total after the loop. Predict the value first.</p></div>',
+  'A complete for with increment by two. Solution next slide only.'));
+ s.push(slide('Review — StepTotal.java',
+  '<p class="q">Open only after running your own complete class.</p>'+
+  w10answer(w10code(['public class StepTotal {','  public static void main(String[] args) {','    int total = 0;','    for (int i = 2; i <= 10; i += 2) {','      total += i;','    }','    System.out.println(total);','  }','}'],true)+
+   '<div class="console-box">30</div>'),
+  '2+4+6+8+10=30; compile for verification.'));
+ s.push(slide('CSAwesome challenge — Turtle polygons',
+  '<p class="q">Open the linked <b>CSAwesome Turtle drawing challenge</b>. Use one <code>for</code> to draw n sides; each turn is <code>360 / n</code> degrees.</p>'+
+  '<div class="w10-tasks"><p>Square: n=4 and turn 90°.</p><p>Triangle: n=3 and turn 120°.</p><p>Hexagon: n=6 and turn 60°.</p></div>'+
+  '<p class="scope-note">Turtle requires the special reference environment, not standard Java.</p>',
+  'CSAwesome 2.8.3 polygon extension only.'));
+ s.push(slide('Exit check — why the update occurs last',
+  '<p class="q">Explain from memory: Which part of the <code>for</code> header runs once? Which part is checked before every body? Where does the update execute? How can you rewrite it as a while?</p>',
+  'No answer on-screen; concise teacher diagnostic.'));
+ s.push(slide('Topic 2.8 free reference + AP practice',resources(l.resources),
+  'CSAwesome 2.8.1–2.8.5. Includes Turtle polygons and for/while translation.'));
+ return s.join('');
+}
