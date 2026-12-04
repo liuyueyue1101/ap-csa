@@ -755,3 +755,37 @@ span.beat.revealed{display:inline}
  .w9-truth>div>span{padding:7px 5px;font-size:clamp(13px,3vw,22px)}
  .w9-case-table>div{padding:8px}
 }
+
+/* Week 10: loop traces, control cycle, accumulator patterns and projection-friendly practice. */
+.w10-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.w10-three>div{background:white;border:1px solid var(--line);padding:16px 21px;min-width:0}
+.w10-three span{display:block;font:750 14px/1.25 ui-sans-serif,system-ui;letter-spacing:.07em;color:var(--muted);margin-bottom:10px}
+.w10-three strong{display:block;font:750 clamp(22px,2.05vw,32px)/1.25 "SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
+.w10-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.w10-compare>div{background:white;border:1px solid var(--line);padding:15px;min-width:0}
+.w10-compare h3,.w10-compare b{display:block;font-size:clamp(22px,2vw,31px);margin:0 0 10px}
+.w10-compare pre.code{margin:8px 0;max-width:100%}
+.w10-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:23px 0}
+.w10-steps>div{display:grid;gap:13px;background:white;border-top:5px solid var(--accent);border-bottom:1px solid var(--line);padding:18px 17px;font-size:clamp(20px,1.75vw,27px)}
+.w10-steps strong{display:block;font-size:clamp(21px,1.9vw,30px)}
+.w10-steps code{display:block;font:750 clamp(21px,1.95vw,30px)/1.25 monospace;overflow-wrap:anywhere}
+.w10-trace{display:grid;gap:1px;border:1px solid var(--line);background:var(--line);margin:18px 0;max-width:1180px}
+.w10-trace-head,.w10-trace-row{display:grid;grid-template-columns:repeat(var(--trace-cols),minmax(0,1fr));gap:1px}
+.w10-trace-head>span,.w10-trace-row>span{display:block;min-width:0;padding:12px 14px;background:#fff;text-align:center;font:700 clamp(22px,1.95vw,30px)/1.26 "SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere}
+.w10-trace-head>span{background:#eeefeb;color:var(--muted);font:750 clamp(16px,1.4vw,22px)/1.25 ui-sans-serif,system-ui}
+.w10-trace-row:last-child>span{border-bottom:3px solid var(--accent)}
+.w10-cycle{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:22px 0}
+.w10-cycle>span{background:white;border:1px solid var(--line);padding:15px 15px;font-weight:750;font-size:clamp(19px,1.7vw,27px)}
+.w10-cycle>span:last-child{border-left:5px solid var(--accent)}
+.w10-tasks{display:grid;gap:10px;margin:19px 0}
+.w10-tasks>p{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);padding:12px 16px;margin:0;font-size:clamp(21px,1.85vw,29px);line-height:1.35}
+.w10-tasks a{overflow-wrap:anywhere}
+.w10-patterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:18px 0}
+.w10-patterns>div{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);padding:16px;font-size:clamp(19px,1.8vw,27px);font-weight:700;line-height:1.3}
+.w10-patterns b{display:grid;place-items:center;min-width:42px;min-height:42px;background:var(--accent);border-radius:50%;color:white;font-size:22px}
+@media(max-width:850px){
+ .w10-three,.w10-steps,.w10-compare{grid-template-columns:1fr}
+ .w10-patterns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .w10-trace-row>span{padding:8px 6px;font-size:clamp(17px,2.6vw,23px)}
+ .w10-trace-head>span{padding:8px 5px;font-size:clamp(13px,2.1vw,19px)}
+}
