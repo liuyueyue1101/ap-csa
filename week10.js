@@ -209,7 +209,7 @@ function buildTopic28(l){
   w10code(['for (int i = 0; i < 3; i++) {','    System.out.print(i);','}','System.out.println(i);'])+
   '<p class="q">Will this compile? Where was i declared?</p>'+
   w10answer('<b>COMPILE ERROR.</b><p><code>i</code> was declared inside the for header, so it cannot be accessed after the for statement.</p>'),
-  'Scope: supported AP CSA 1.5/1.9 locally, revisit.');
+  'Scope: loop variable scope, revisiting earlier Java variable and method lessons.'));
  s.push(slide('Translate a for into an equivalent while',
   '<p class="q">What while-loop code produces exactly the same values, with no extra body execution?</p>'+
   w10code(['for (int i = 2; i <= 6; i += 2) {','    System.out.print(i);','}'])+
