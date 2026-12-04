@@ -1601,5 +1601,255 @@
         "content": "Actual loop syntax and algorithms not tested until later topics"
       }
     ]
+  },
+  "u2-7": {
+    "officialTopic": "2.7",
+    "officialSource": "https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf",
+    "referenceSource": "https://runestone.academy/ns/books/published/csawesome2/topic-2-7-while-loops.html",
+    "referenceSections": [
+      {
+        "section": "2.7.1 Three Steps to Writing a Loop",
+        "scenes": [
+          "Retrieve: repeating a plan in pseudocode",
+          "An if checks ONCE; a while checks AGAIN",
+          "The first complete while loop",
+          "Three steps prevent most loop mistakes",
+          "Count down: update and condition must agree",
+          "A step larger than one changes the trace"
+        ],
+        "skill": "Initialize, test before every body, update towards termination"
+      },
+      {
+        "section": "2.7.2 Tracing Loops",
+        "scenes": [
+          "Trace each entry and the stop test",
+          "Output is NOT the final counter value",
+          "A while body may execute ZERO times",
+          "An update BEFORE printing changes output",
+          "What happens AFTER the loop?",
+          "Trace practice — count and accumulator"
+        ],
+        "skill": "Track variable values, printed output and final false test separately"
+      },
+      {
+        "section": "2.7.3 Infinite Loops and 2.7.4 Off by One",
+        "scenes": [
+          "An infinite loop never reaches a false test",
+          "Updating in the wrong direction also traps a loop",
+          "Off-by-one: < is not <=",
+          "Change ONLY the boundary operator",
+          "A loop can stop on a different condition"
+        ],
+        "skill": "Classify nontermination, boundary mistakes and int overflow nuances"
+      },
+      {
+        "section": "2.7.5 Turtle square, 2.7.7 AP Practice",
+        "scenes": [
+          "Practice 1 — zero trips",
+          "Practice 2 — final counter",
+          "Practice 3 — off by one",
+          "Coding challenge — safe countdown",
+          "Review — Countdown.java",
+          "Extension — draw a square with Turtle"
+        ],
+        "skill": "Write a real while loop and apply one counter to an external Turtle drawing task"
+      }
+    ],
+    "deferred": [
+      {
+        "topic": "Input-controlled sentinel loops",
+        "content": "Taught as optional reference enrichment; CSAwesome notes these are not AP-exam tested"
+      },
+      {
+        "topic": "2.8",
+        "content": "for-loop header and while-to-for conversion next lesson"
+      },
+      {
+        "topic": "2.11",
+        "content": "Nested iteration deferred"
+      }
+    ]
+  },
+  "u2-8": {
+    "officialTopic": "2.8",
+    "officialSource": "https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf",
+    "referenceSource": "https://runestone.academy/ns/books/published/csawesome2/topic-2-8-for-loops.html",
+    "referenceSections": [
+      {
+        "section": "2.8.1 Three Parts of a For Loop",
+        "scenes": [
+          "Retrieve: while has three separate steps",
+          "One line for all three control steps",
+          "Anatomy of the for loop header",
+          "Execution cycle: initialize, test, body, update",
+          "Trace a whole for loop",
+          "The loop-control update is AFTER the body"
+        ],
+        "skill": "Trace initialize-once, condition-before, update-after execution order"
+      },
+      {
+        "section": "2.8.2 Counting Loops",
+        "scenes": [
+          "Two counting styles can run the same count",
+          "Inclusive counting formula",
+          "Exclusive bound changes body count",
+          "Count backwards with decrement",
+          "Skip values by changing the update",
+          "Count backwards BY TWO",
+          "The body can execute ZERO times",
+          "Changing the wrong direction creates a trap"
+        ],
+        "skill": "Predict boundary-inclusion, iteration count, step size and reverse loops"
+      },
+      {
+        "section": "2.8.1 Equivalent while and scope",
+        "scenes": [
+          "The for variable may have BLOCK scope",
+          "Translate a for into an equivalent while",
+          "If the update is omitted, what happens?",
+          "Loop control variable does not have to start at 0"
+        ],
+        "skill": "Rewrite for/while faithfully and understand for-header variable scope"
+      },
+      {
+        "section": "2.8.3 Turtles Shapes and 2.8.5 AP Practice",
+        "scenes": [
+          "Practice 1 — for iteration count",
+          "Practice 2 — update after body",
+          "Practice 3 — wrong exit condition",
+          "Coding challenge — steps and running total",
+          "Review — StepTotal.java",
+          "CSAwesome challenge — Turtle polygons"
+        ],
+        "skill": "Code a correct full Java for loop and use n sides in external Turtle activity"
+      }
+    ],
+    "deferred": [
+      {
+        "topic": "2.9",
+        "content": "Standard min/max, average and digit algorithms next lesson"
+      },
+      {
+        "topic": "2.11",
+        "content": "Nested for loops deferred to later chapter"
+      }
+    ]
+  },
+  "u2-9": {
+    "officialTopic": "2.9",
+    "officialSource": "https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf",
+    "referenceSource": "https://runestone.academy/ns/books/published/csawesome2/topic-2-9-loop-algorithms.html",
+    "referenceSections": [
+      {
+        "section": "2.9.1 Accumulator Sum and Average",
+        "scenes": [
+          "Retrieve: loops can contain decisions",
+          "The five official standard algorithm families",
+          "An accumulator starts at zero for addition",
+          "Trace the changing sum",
+          "Average needs floating-point division",
+          "An empty set has no meaningful average"
+        ],
+        "skill": "Initialize and update a sum/average accumulator, preserving fractional averages"
+      },
+      {
+        "section": "2.9.3 Min and Max",
+        "scenes": [
+          "Initialize maximum VERY low",
+          "Trace maximum without storing observations",
+          "Initialize minimum VERY high",
+          "Find the reversed-comparison bug",
+          "Empty input: do NOT report the sentinel"
+        ],
+        "skill": "Select a proper tracker initial value and replace it when observation is better"
+      },
+      {
+        "section": "2.9.4 Divisibility and Primes",
+        "scenes": [
+          "Divisibility is remainder zero",
+          "Search for a divisor with a loop",
+          "One is NOT a prime number",
+          "CSAwesome extension — prime finder"
+        ],
+        "skill": "Determine divisibility with nonzero modulus and scan candidate divisors"
+      },
+      {
+        "section": "2.9.5 Finding Digits with / and %",
+        "scenes": [
+          "The ones digit: % 10",
+          "Remove the ones digit: / 10",
+          "Repeat digit extraction",
+          "The number zero is a special case",
+          "Sum the digits with an accumulator"
+        ],
+        "skill": "Extract decimal digits iteratively and handle zero and digit order"
+      },
+      {
+        "section": "2.9.7 Frequency and 2.9.8 Coding Challenge",
+        "scenes": [
+          "Frequency: count matching values",
+          "Sum and frequency are different trackers",
+          "Practice — accumulator",
+          "Practice — zero in the middle of digits",
+          "Coding challenge — count even decimal digits",
+          "Review — DigitCounter.java"
+        ],
+        "skill": "Count criterion matches and combine count with decimal digit extraction"
+      }
+    ],
+    "deferred": [
+      {
+        "topic": "2.10",
+        "content": "String iteration algorithms deferred"
+      },
+      {
+        "topic": "2.11",
+        "content": "Nested loops deferred"
+      },
+      {
+        "topic": "Arrays/data structures",
+        "content": "CED 2.9.A.1 requires standard algorithms without data structures"
+      }
+    ]
+  },
+  "p-10": {
+    "officialTopic": "Practice 2.7–2.9",
+    "officialSource": "https://apclassroom.collegeboard.org/",
+    "referenceSource": "https://runestone.academy/ns/books/published/csawesome2/Exercises-loops.html",
+    "referenceSections": [
+      {
+        "section": "Official College Board Unit 2 Part 2 Progress Check",
+        "scenes": [
+          "Official AP questions — Unit 2 Part 2"
+        ],
+        "skill": "Link official AP Classroom Topics 2.7–2.12, select only topics 2.7–2.9, do not republish secure questions"
+      },
+      {
+        "section": "Public CSAwesome2 chapter and cumulative MCQ sources",
+        "scenes": [
+          "Public textbook practice — select the matched sections"
+        ],
+        "skill": "Provide verified textbook exercises 2.7–2.9 and the cumulative 2.7–2.12 MCQ bank"
+      },
+      {
+        "section": "48 original AP-style MCQs",
+        "scenes": [
+          "Q01 — Zero iterations",
+          "Q17 — Three parts",
+          "Q33 — Sum algorithm"
+        ],
+        "skill": "Sixteen four-choice questions per topic, concealed answer until one reveal"
+      }
+    ],
+    "deferred": [
+      {
+        "topic": "Authenticity",
+        "content": "The 48 in-slide MCQs are originally written AP-style items, not released AP exam questions"
+      },
+      {
+        "topic": "Other Unit 2 topics",
+        "content": "Part 2 external banks cover 2.7–2.12; only 2.7–2.9 is taught in Week 10"
+      }
+    ]
   }
 }
