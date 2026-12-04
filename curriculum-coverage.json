@@ -1636,7 +1636,7 @@
         "scenes": [
           "An infinite loop never reaches a false test",
           "Updating in the wrong direction also traps a loop",
-          "Off-by-one: < is not <=",
+          "Off-by-one: strict vs inclusive bounds",
           "Change ONLY the boundary operator",
           "A loop can stop on a different condition"
         ],
