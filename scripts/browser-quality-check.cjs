@@ -15,7 +15,7 @@ const fixture='<!doctype html><html lang="en"><head><meta charset="utf-8"><link 
 '<button id="completeBtn"></button><button id="notesBtn"></button><button id="fullBtn"></button>'+
 '<aside class="teacher-panel" id="teacherPanel" hidden><p id="teacherText"></p></aside>'+
 '<div class="deck" id="deck"></div><button id="backBtn"></button><span id="counter"></span><button id="nextBtn"></button>'+
-['data.js',...Array.from({length:10},(_,i)=>'data-'+(i+1)+'.js'),'practice-banks.js','week6.js','week7.js','week8.js','week9.js','lesson.js']
+['data.js',...Array.from({length:10},(_,i)=>'data-'+(i+1)+'.js'),'practice-banks.js','week6.js','week7.js','week8.js','week9.js','week10.js','lesson.js']
  .map(f=>'<script src="/'+f+'"></script>').join('')+
 '<script>'+
 '(function(){'+
@@ -492,6 +492,61 @@ const fixture='<!doctype html><html lang="en"><head><meta charset="utf-8"><link 
 '      next();if(i===slides.indexOf(questions[0]))errors.push("Week9 Q1 duplicate answer reveal");}'+
 '    if(slides.some(s=>/^(Homework|Exit check|Summary)/.test(s.querySelector("h2")?.textContent||"")))errors.push("Week9 practice contains non-question teaching slides");'+
 '  }'+
+'} else if(["u2-7","u2-8","u2-9","p-10"].includes(new URLSearchParams(location.search).get("id"))) {'+
+' const id=new URLSearchParams(location.search).get("id");'+
+' const findSlide=title=>slides.findIndex(s=>s.querySelector("h2")?.textContent.trim()===title);'+
+' if(id==="u2-7") {'+
+'   const trace=findSlide("Trace each entry and the stop test");'+
+'   if(trace<0)errors.push("2.7 while trace including failed test is missing");'+
+'   else {i=trace;render();const a=slides[trace].querySelector(".beat");'+
+'     if(!a||getComputedStyle(a).display!=="none")errors.push("2.7 while trace leaked early");'+
+'     else {next();if(getComputedStyle(a).display==="none")errors.push("2.7 trace table not revealed");next();if(i===trace)errors.push("2.7 redundant trace reveal");}}'+
+'   const noTrip=findSlide("A while body may execute ZERO times");'+
+'   if(noTrip<0)errors.push("2.7 initially false zero-iteration lesson missing");'+
+'   const task=findSlide("Coding challenge — safe countdown"),solution=findSlide("Review — Countdown.java");'+
+'   if(task<0||solution<0)errors.push("2.7 independent coding challenge or solution missing");'+
+'   else if(slides[task].querySelector(".beat")||getComputedStyle(slides[solution].querySelector(".beat")).display!=="none")errors.push("2.7 countdown solution leaked");'+
+' }'+
+' if(id==="u2-8") {'+
+'   const convert=findSlide("Translate a for into an equivalent while");'+
+'   if(convert<0)errors.push("2.8 for/while equivalence example missing");'+
+'   else {i=convert;render();const ans=slides[convert].querySelector(".beat");'+
+'     if(!ans||getComputedStyle(ans).display!=="none")errors.push("2.8 equivalent code leaked early");'+
+'     else {next();if(getComputedStyle(ans).display==="none"||!ans.textContent.includes("while"))errors.push("2.8 answer failed to reveal");}}'+
+'   const scope=findSlide("The for variable may have BLOCK scope");'+
+'   if(scope<0)errors.push("2.8 for-variable scope lesson missing");'+
+'   const task=findSlide("Coding challenge — steps and running total"),review=findSlide("Review — StepTotal.java");'+
+'   if(task<0||review<0)errors.push("2.8 program challenge/review missing");'+
+'   else if(slides[task].querySelector(".beat")||getComputedStyle(slides[review].querySelector(".beat")).display!=="none")errors.push("2.8 programming solution leaked");'+
+' }'+
+' if(id==="u2-9") {'+
+'   const digit=findSlide("Repeat digit extraction");'+
+'   if(digit<0)errors.push("2.9 number digit loop trace missing");'+
+'   else {i=digit;render();const steps=[...slides[digit].querySelectorAll(".beat")];'+
+'     if(steps.length!==2||steps.some(a=>getComputedStyle(a).display!=="none"))errors.push("2.9 digit trace/output leaked");'+
+'     else{next();if(getComputedStyle(steps[0]).display==="none"||getComputedStyle(steps[1]).display!=="none")errors.push("2.9 first reveal should show only digit table");'+
+'       next();if(getComputedStyle(steps[1]).display==="none")errors.push("2.9 second reveal should show output");}}'+
+'   const patterns=findSlide("The five official standard algorithm families");'+
+'   if(patterns<0||slides[patterns].querySelectorAll(".w10-patterns>div").length!==5)errors.push("2.9 must cover all five official algorithm types");'+
+'   const task=findSlide("Coding challenge — count even decimal digits"),review=findSlide("Review — DigitCounter.java");'+
+'   if(task<0||review<0)errors.push("2.9 DigitCounter challenge/solution missing");'+
+'   else if(slides[task].querySelector(".beat")||getComputedStyle(slides[review].querySelector(".beat")).display!=="none")errors.push("2.9 DigitCounter reference solution leaked");'+
+' }'+
+' if(id==="p-10") {'+
+'   const questions=slides.filter(s=>/^Q[0-9]+ —/.test(s.querySelector("h2")?.textContent.trim()||""));'+
+'   if(questions.length!==48)errors.push("Week10 practice must contain 48 complete MCQs, found "+questions.length);'+
+'   const sources=slides.filter(s=>/Official AP questions|Public textbook practice/.test(s.querySelector("h2")?.textContent||""));'+
+'   if(sources.length!==2)errors.push("Week10 official and textbook question-source pages missing");'+
+'   for(const [k,scene] of questions.entries()){'+
+'     const answers=scene.querySelectorAll(".beat.week5-answer"),opts=scene.querySelectorAll(".week5-options>div");'+
+'     if(answers.length!==1||getComputedStyle(answers[0]).display!=="none")errors.push("Week10 Q"+(k+1)+" answer missing/leaked");'+
+'     if(opts.length!==4)errors.push("Week10 Q"+(k+1)+" must have four options");'+
+'   }'+
+'   if(questions.length){i=slides.indexOf(questions[0]);render();const a=questions[0].querySelector(".beat");'+
+'     next();if(getComputedStyle(a).display==="none")errors.push("Week10 Q1 did not reveal");'+
+'     next();if(i===slides.indexOf(questions[0]))errors.push("Week10 Q1 duplicate reveal");}'+
+'   if(slides.some(s=>/^(Homework|Exit check|Summary)/.test(s.querySelector("h2")?.textContent||"")))errors.push("Week10 practice contains lecture slides");'+
+' }'+
 '}'+
 '}catch(e){errors.push("browser QA exception: "+e.message)}'+
 'const report={ok:errors.length===0,lessons:new URLSearchParams(location.search).get("id"),slides:slides.length,hiddenElementsChecked:allHidden,errors};'+
