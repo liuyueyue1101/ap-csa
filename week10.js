@@ -257,3 +257,145 @@ function buildTopic28(l){
   'CSAwesome 2.8.1–2.8.5. Includes Turtle polygons and for/while translation.'));
  return s.join('');
 }
+
+function buildTopic29(l){
+ const s=[apCover(l,'2.9','Implementing Selection<br>& Iteration Algorithms',
+   'Combine selection and loops to solve five families of AP algorithms.',
+   'CSAwesome2 Topic 2.9.1 accumulator, 2.9.3 min/max, 2.9.4 divisibility, 2.9.5 digits, 2.9.7 frequency, 2.9.8 prime challenge. CED 2.9.A.1 standard algorithms without data structures.')];
+ const p=[
+ ['Retrieve: loops can contain decisions',
+  w10code(['int matches=0;','for(int n=1;n<=5;n++){','  if(n%2==0)matches++;','}'])+
+  '<p class="q">Which n values cause an update?</p>'+
+  w10answer(w10three([['MATCHES','2, 4'],['COUNT','2']])),
+  'Recall Week 9 conditionals and 2.8 for.'],
+ ['The five official standard algorithm families',
+  '<div class="w10-patterns"><div><b>1</b> Sum / average</div><div><b>2</b> Minimum / maximum</div><div><b>3</b> Divisibility</div><div><b>4</b> Digit extraction</div><div><b>5</b> Counting a criterion</div></div>'+
+  '<p class="scope-note">Use primitive variables, selection and loops; no arrays or other data structures required yet.</p>',
+  'Direct CED 2.9.A.1.'],
+ ['An accumulator starts at zero for addition',
+  w10code(['int sum=0;','for(int i=1;i<=4;i++)sum+=i;','System.out.println(sum);'])+
+  '<p class="q">How does sum accumulate from iteration to iteration?</p>'+
+  w10answer('<div class="console-box">10</div><p>0+1+2+3+4=10. Zero is the additive identity.</p>'),
+  'Source CSAwesome 2.9.1.'],
+ ['Trace the changing sum',
+  w10code(['int sum=0;','for(int n=2;n<=5;n++)sum+=n;'])+
+  '<p class="q">Fill the running total column before revealing it.</p>'+
+  '<div class="beat">'+w10trace(['n added','sum'],[['2','2'],['3','5'],['4','9'],['5','14']])+'</div>',
+  'Accumulate after each addition.'],
+ ['Average needs floating-point division',
+  w10code(['int sum=0;','for(int i=1;i<=4;i++)sum+=i;','double avg=(double)sum/4;'])+
+  '<p class="q">What does the cast preserve that int / int would lose?</p>'+
+  w10answer(w10three([['sum','10'],['int / int','2'],['double average','2.5']])),
+  'Revisit Topic 1.5 casting.'],
+ ['An empty set has no meaningful average',
+  w10code(['int sum=0;','int count=0;','double avg=(double)sum/count;'])+
+  '<p class="q">Does this produce a meaningful average?</p>'+
+  w10answer('<p>No. This exact double expression yields <code>NaN</code>. Guard with <code>count > 0</code> before calculating an average.</p>'),
+  'Do not mislabel this double division as a run-time exception.'],
+ ['Initialize maximum VERY low',
+  w10code(['int max=Integer.MIN_VALUE;','for(int i=1;i<=5;i++){','  int value=(i*7)%10;','  if(value>max)max=value;','}'])+
+  '<p class="q">Why might starting max at 0 produce an incorrect result for negative observations?</p>'+
+  w10answer('<p>Every negative number is below zero, so max would wrongly remain zero. Use a low initial sentinel or the first actual value.</p>'),
+  'Precondition: at least one observation.'],
+ ['Trace maximum without storing observations',
+  '<p class="q">Generated values: 7, 4, 1, 8, 5. When does the best-so-far maximum change?</p>'+
+  '<div class="beat">'+w10trace(['observed','max after test'],[['7','7'],['4','7'],['1','7'],['8','8'],['5','8']])+'</div>',
+  'One table reveal, avoids arrays.'],
+ ['Initialize minimum VERY high',
+  w10code(['int min=Integer.MAX_VALUE;','for(int i=1;i<=5;i++){','  int v=(i*7)%10;','  if(v<min)min=v;','}','System.out.println(min);'])+
+  '<p class="q">Which of the five observations becomes the minimum?</p>'+
+  w10answer('<div class="console-box">1</div><p>Only update when a smaller observation appears.</p>'),
+  'Opposite tracker comparison.'],
+ ['Find the reversed-comparison bug',
+  w10code(['int max=Integer.MIN_VALUE;','for(int i=1;i<=5;i++){','  if(i<max)max=i;','}'])+
+  '<p class="q">Why does max never change?</p>'+
+  w10answer('<p>The test uses <code>&lt;</code> instead of <code>&gt;</code>. Every positive i is greater than MIN_VALUE.</p>'),
+  'A logic bug, not a syntax error.'],
+ ['Empty input: do NOT report the sentinel',
+  '<p class="q">Is Integer.MIN_VALUE genuinely the maximum of zero observations?</p>'+
+  w10answer('<p>No. A maximum/minimum algorithm needs at least one observation or an explicit empty-input outcome.</p>'),
+  'CED skill 4.B initial conditions.'],
+ ['Divisibility is remainder zero',
+  w10code(['int n=24, d=6;','boolean divides=n%d==0;'])+
+  '<p class="q">What is divides? What precondition is required?</p>'+
+  w10answer(w10three([['n % d','0'],['divides','true'],['precondition','d != 0']])),
+  'Integer % cannot divide by zero.'],
+ ['Search for a divisor with a loop',
+  w10code(['int n=21;','boolean found=false;','for(int d=2;d<n;d++){','  if(n%d==0)found=true;','}'])+
+  '<p class="q">Will the algorithm find at least one divisor?</p>'+
+  w10answer('<p>Yes: both 3 and 7 divide 21. This algorithm requires no early break statement.</p>'),
+  'Prime search preview from reference 2.9.4.'],
+ ['One is NOT a prime number',
+  '<p class="q">If the divisor loop finds no divisor of 1, should an isPrime method return true?</p>'+
+  w10answer('<p><b>No.</b> Handle <code>n &lt; 2</code> before searching. Prime numbers must be at least 2.</p>'),
+  'Nontrivial prime edge case.'],
+ ['The ones digit: % 10',
+  w10code(['int n=472;','System.out.println(n%10);'])+
+  '<p class="q">Which decimal digit is printed?</p>'+
+  w10answer('<div class="console-box">2</div><p>For a nonnegative integer, %10 extracts the rightmost digit.</p>'),
+  'First digit technique.'],
+ ['Remove the ones digit: / 10',
+  w10code(['int n=472;','n/=10;','System.out.println(n);'])+
+  '<p class="q">Which part of 472 remains?</p>'+
+  w10answer('<div class="console-box">47</div><p>Integer division by ten drops the rightmost digit.</p>'),
+  'Second digit technique.'],
+ ['Repeat digit extraction',
+  w10code(['int n=472;','while(n>0){','  System.out.print(n%10);','  n/=10;','}'])+
+  '<p class="q">What order do the digits appear in?</p>'+
+  '<div class="beat">'+w10trace(['n before','digit','n after'],[['472','2','47'],['47','7','4'],['4','4','0']])+'</div>'+
+  '<div class="beat console-box">274</div>',
+  'Two reveals: state table then exact printed sequence.'],
+ ['The number zero is a special case',
+  '<p class="q">How many times does while(n>0) execute when n=0?</p>'+
+  w10answer('<p>Zero iterations. If the algorithm must examine the number 0 as one decimal digit, handle it explicitly.</p>'),
+  'Edge condition for digit counting.'],
+ ['Sum the digits with an accumulator',
+  w10code(['int n=472, sum=0;','while(n>0){','  sum+=n%10;','  n/=10;','}','System.out.println(sum);'])+
+  '<p class="q">How does the sum change?</p>'+
+  '<div class="beat">'+w10trace(['digit','sum'],[['2','2'],['7','9'],['4','13']])+'</div>'+
+  '<div class="beat console-box">13</div>',
+  'Combines two standard patterns.'],
+ ['Frequency: count matching values',
+  w10code(['int count=0;','for(int i=1;i<=15;i++){','  if(i%3==0)count++;','}','System.out.println(count);'])+
+  '<p class="q">What contributes to count?</p>'+
+  w10answer('<div class="console-box">5</div><p>Only 3, 6, 9, 12 and 15 match.</p>'),
+  'Standard frequency algorithm.'],
+ ['Sum and frequency are different trackers',
+  w10code(['int count=0,total=0;','for(int i=1;i<=6;i++){','  if(i%2==0){','    count++;','    total+=i;','  }','}'])+
+  '<p class="q">What are count and total?</p>'+
+  w10answer(w10three([['matches','2, 4, 6'],['count','3'],['total','12']])),
+  'Same loop updates two pieces of state.'],
+ ['Practice — accumulator',
+  w10code(['int sum=0;','for(int i=2;i<=8;i+=2)sum+=i;'])+
+  '<p class="q">Predict sum without executing Java.</p>'+
+  w10answer('<p><b>20.</b> 2+4+6+8.</p>'),
+  'AP-style independent short trace.'],
+ ['Practice — zero in the middle of digits',
+  w10code(['int n=305;','while(n>0){','  System.out.print(n%10);','  n/=10;','}'])+
+  '<p class="q">Predict the exact output.</p>'+
+  w10answer('<div class="console-box">503</div><p>Extraction proceeds right to left, including the middle zero.</p>'),
+  'AP-style digit trace.'],
+ ['Coding challenge — count even decimal digits',
+  '<p class="practice-kicker">COMPLETE JAVA PROGRAM · INDEPENDENT · 10 MINUTES</p>'+
+  '<div class="w10-tasks"><p>Create a class <code>DigitCounter</code> with static method <code>countEvenDigits(int n)</code>.</p>'+
+  '<p><b>Precondition:</b> n &gt; 0. Use %10 and /=10, counting digits with digit%2==0.</p>'+
+  '<p>In main, print the returned counts for 48271 and 1357. Predict both first.</p></div>',
+  'Solution must not appear on task slide.'],
+ ['Review — DigitCounter.java',
+  '<p class="q">Compare only after writing and running your own complete class.</p>'+
+  w10answer(w10code(['public class DigitCounter {','  public static int countEvenDigits(int n) {','    int count=0;','    while(n>0){','      int digit=n%10;','      if(digit%2==0)count++;','      n/=10;','    }','    return count;','  }','  public static void main(String[] args) {','    System.out.println(countEvenDigits(48271));','    System.out.println(countEvenDigits(1357));','  }','}'],true)+
+   '<div class="console-box">3<br>0</div>'),
+  'One reveal of complete reference solution.'],
+ ['CSAwesome extension — prime finder',
+  '<p class="q">Open the linked <b>CSAwesome Topic 2.9 Prime Finder</b> challenge. Build isPrime then count prime values in a given interval.</p>'+
+  '<div class="w10-tasks"><p>Reject n below 2.</p><p>Loop over divisor candidates.</p><p>Count values satisfying the resulting Boolean method.</p></div>',
+  'Reference extension, no preemptive solution.'],
+ ['Exit diagnosis — five standard algorithms',
+  '<p class="q">Name the changing variable and update for an average, min/max, a divisibility search, decimal digits, and frequency.</p>',
+  'Teacher diagnostic; no answer on slide.'],
+ ['Topic 2.9 sources & AP practice',
+  resources(l.resources),
+  'CSAwesome2 Topic 2.9 and CED 2.9.A.']
+ ];
+ return s.concat(p.map(item=>slide(item[0],item[1],item[2]))).join('');
+}
