@@ -399,3 +399,130 @@ function buildTopic29(l){
  ];
  return s.concat(p.map(item=>slide(item[0],item[1],item[2]))).join('');
 }
+
+function buildWeek10Practice(l){
+ // Original AP-style MCQ bank. Authentic College Board questions are linked by source only.
+ const questions=[
+ ['2.7','Zero iterations','What is printed?','int n=5;\nwhile(n<5){System.out.print("X");}\nSystem.out.print("Y");',
+  ['X','Y','XY','Nothing'],1,'The test 5<5 is false before the first iteration; Y still prints.'],
+ ['2.7','Basic count','What is printed?','int n=1;\nwhile(n<=3){System.out.print(n);n++;}',
+  ['012','123','1234','234'],1,'The body sees 1,2,3 and stops when n becomes 4.'],
+ ['2.7','Final value','What prints AFTER the loop?','int n=1;\nwhile(n<4){n++;}\nSystem.out.println(n);',
+  ['3','4','5','Infinite loop'],1,'n rises 1→2→3→4, then the test fails.'],
+ ['2.7','Update then print','What is printed?','int n=0;\nwhile(n<3){n++;System.out.print(n);}',
+  ['012','123','1234','234'],1,'The update occurs before each print: 1,2,3.'],
+ ['2.7','Step by two','What is printed?','int n=1;\nwhile(n<8){System.out.print(n);n+=2;}',
+  ['1357','13579','2468','1234567'],0,'The body values are 1,3,5,7; n=9 fails the next test.'],
+ ['2.7','Countdown','What is printed?','int n=4;\nwhile(n>1){System.out.print(n);n--;}',
+  ['4321','432','321','43'],1,'n=4,3,2 enter; n=1 stops.'],
+ ['2.7','Condition-controlled end','How many times does the body execute?','int total=0;\nwhile(total<10){total+=4;}',
+  ['2','3','4','10'],1,'The values after the body are 4,8,12: three iterations.'],
+ ['2.7','Accumulator','What is printed?','int sum=0,n=1;\nwhile(n<=4){sum+=n;n++;}\nSystem.out.println(sum);',
+  ['4','6','10','11'],2,'The accumulator adds 1+2+3+4=10.'],
+ ['2.7','Counter from false','What is the final value of n?','int n=10;\nwhile(n<0){n--;}\nSystem.out.println(n);',
+  ['-1','0','9','10'],3,'The condition is false immediately, so n stays at 10.'],
+ ['2.7','Off-by-one boundary','Which test allows n=0,1,2,3 but NOT n=4, assuming n increments after the body?',null,
+  ['n<3','n<=3','n>=3','n==4'],1,'The inclusive condition n<=3 permits 3, then rejects 4.'],
+ ['2.7','No update','What happens?','int n=1;\nwhile(n<3){System.out.print("A");}',
+  ['One A','Two As','Unbounded repetition of A','Compile-time error'],2,'n never changes and the condition stays true.'],
+ ['2.7','Multiplying updates','What is printed?','int n=2;\nwhile(n<20){n*=2;}\nSystem.out.println(n);',
+  ['16','20','32','64'],2,'Updates are 4,8,16,32; 32 first fails n<20.'],
+ ['2.7','Body statement order','What is printed?','int n=1;\nwhile(n<4){n+=2;System.out.print(n);}',
+  ['13','35','135','123'],1,'n increases to 3 then 5; printing comes after each update.'],
+ ['2.7','Missing braces','What is printed?','int n=5;\nwhile(n<5)\n  n++;\nSystem.out.print("Done");',
+  ['Done','Infinite loop','5','Compile error'],0,'The loop skips its only body and the unconditional print runs.'],
+ ['2.7','First failed test','In the following loop, what n value first makes the condition false?','int n=3;\nwhile(n<12){n+=4;}',
+  ['7','11','12','15'],3,'n reaches 3,7,11,15; at 15 the condition fails.'],
+ ['2.7','While vs if','Which is a true statement about while and if?',null,
+  ['Both always execute exactly once','while checks again after each body; if does not','while body always runs once','if repeats until false'],1,'A while repeatedly checks, while an if checks only for its one selection.'],
+ // 2.8
+ ['2.8','Three parts','Which action happens exactly once in a standard for header?','for(int i=0;i<5;i++){System.out.print(i);}',
+  ['Initialization i=0','Condition i<5','Update i++','Body print'],0,'The initialization executes once before the first condition test.'],
+ ['2.8','Update timing','When does the update i++ execute in a normal for loop?',null,
+  ['Before initializing i','After each complete loop body','Only once before the loop','After the final failed condition test'],1,'The update follows each executed body, then the condition is tested again.'],
+ ['2.8','Basic output','What is printed?','for(int i=0;i<4;i++){System.out.print(i);}',
+  ['1234','0123','01234','123'],1,'i takes 0,1,2,3; i=4 fails the test.'],
+ ['2.8','Inclusive count','How many iterations run?','for(int i=3;i<=8;i++){System.out.print("*");}',
+  ['5','6','7','8'],1,'The inclusive integers 3,4,5,6,7,8 yield six iterations.'],
+ ['2.8','By three','How many iterations run?','for(int i=2;i<=11;i+=3){System.out.print("*");}',
+  ['3','4','5','10'],1,'The body values are 2,5,8,11.'],
+ ['2.8','Descending loop','What is printed?','for(int i=6;i>=2;i-=2){System.out.print(i);}',
+  ['642','6420','246','65432'],0,'6,4,2 meet the condition; the next value 0 does not.'],
+ ['2.8','Zero trips','What prints?','for(int i=5;i<2;i++){System.out.print("A");}\nSystem.out.print("B");',
+  ['A','B','AB','Nothing'],1,'The first condition is false; only B prints.'],
+ ['2.8','For scope','Why does this program fail to compile?','for(int i=0;i<3;i++){System.out.print(i);}\nSystem.out.println(i);',
+  ['The loop is infinite','i was declared in the for header and is out of scope afterward','println cannot print int','The condition is false'],1,'The loop variable declared in the header is not in scope after the statement.'],
+ ['2.8','Equivalent while','Which while form is equivalent to the loop below?','for(int i=2;i<=4;i++){System.out.print(i);}',
+  ['int i=2; while(i<=4){System.out.print(i);i++;}','int i=2; while(i<4){System.out.print(i);i++;}','int i=2; while(i<=4){i++;System.out.print(i);}','int i=2; while(i<=4){System.out.print(i);}'],0,'Initialization outside, same test, same body, update at the end.'],
+ ['2.8','Double update','What is printed?','for(int i=0;i<5;i++){System.out.print(i);i++;}',
+  ['01234','024','013','1234'],1,'One i++ occurs inside the body and one in the header, so body values are 0,2,4.'],
+ ['2.8','Product accumulator','What is printed?','int p=1;\nfor(int i=2;i<=4;i++){p*=i;}\nSystem.out.println(p);',
+  ['9','12','24','16'],2,'2*3*4=24.'],
+ ['2.8','Sum of evens','What is printed?','int s=0;\nfor(int n=2;n<=8;n+=2){s+=n;}\nSystem.out.println(s);',
+  ['8','16','20','24'],2,'2+4+6+8=20.'],
+ ['2.8','Absent update','What is true about this code?','for(int i=0;i<3;){System.out.print(i);}',
+  ['It prints 012','It prints 000 and exits','It runs without reaching a false test','It is invalid because the third header part is missing'],2,'The update is syntactically optional; with no body update, i remains 0.'],
+ ['2.8','Final external counter','What prints?','int i=0;\nfor(;i<3;i++){}\nSystem.out.println(i);',
+  ['2','3','4','Compile error'],1,'i was declared before the loop, so it remains accessible with final value 3.'],
+ ['2.8','Inclusive off by one','Which header visits 1 through 5 inclusive?',null,
+  ['for(int i=1;i<5;i++)','for(int i=0;i<=5;i++)','for(int i=1;i<=5;i++)','for(int i=5;i<1;i--)'],2,'Starting at 1 with <=5 includes exactly 1,2,3,4,5.'],
+ ['2.8','Print before update','What does this print?','for(int i=1;i<7;i*=2){System.out.print(i);}',
+  ['124','248','1248','123456'],0,'Body values are 1,2,4; i becomes 8 and fails.'],
+ // 2.9
+ ['2.9','Sum algorithm','What is printed?','int total=0;\nfor(int i=1;i<=4;i++){total+=i;}\nSystem.out.println(total);',
+  ['4','6','10','12'],2,'The accumulator adds 1+2+3+4=10.'],
+ ['2.9','Average with cast','What is printed?','int sum=10;\ndouble avg=(double)sum/4;\nSystem.out.println(avg);',
+  ['2','2.0','2.5','4.0'],2,'Casting before division preserves 10.0/4=2.5.'],
+ ['2.9','Average after int division','What is printed?','int sum=10;\ndouble avg=(double)(sum/4);\nSystem.out.println(avg);',
+  ['2.0','2.5','3.0','Compile error'],0,'The integer quotient 10/4=2 is cast afterward, yielding 2.0.'],
+ ['2.9','Max tracker','What final max is reported for observations 7,4,1,8,5?','int max=Integer.MIN_VALUE;\n// Update max when each observation is greater',
+  ['1','5','7','8'],3,'Eight is the greatest of the observations.'],
+ ['2.9','Min tracker','What final min is reported for observations 7,4,1,8,5?','int min=Integer.MAX_VALUE;\n// Update min when each observation is smaller',
+  ['1','4','5','8'],0,'One is the smallest observation.'],
+ ['2.9','Bad maximum initialization','Why could max=0 be incorrect for a sequence containing only negative integers?',null,
+  ['Because all negatives are less than zero, so max may never update','Because Java cannot compare negatives','Because max must always start at 100','Because a for loop cannot process negatives'],0,'A tracker must start at an actual value or a suitable low sentinel.'],
+ ['2.9','Divisibility','What is the value of 24 % 6 == 0?',null,
+  ['true','false','4','6'],0,'24 is divisible by 6 with remainder zero.'],
+ ['2.9','Divisor zero','Which input violates the precondition for n % divisor?',null,
+  ['divisor=1','divisor=-1','divisor=0','divisor=6'],2,'Integer remainder by zero throws an ArithmeticException.'],
+ ['2.9','Prime special case','Which is NOT a prime number?',null,
+  ['2','3','5','1'],3,'Primes must be at least 2; 1 is not prime.'],
+ ['2.9','Ones digit','What is printed?','int n=472;\nSystem.out.println(n%10);',
+  ['4','7','2','47'],2,'Remainder 10 extracts rightmost digit 2.'],
+ ['2.9','Remove digit','What prints?','int n=472;\nn/=10;\nSystem.out.println(n);',
+  ['472','47','2','4'],1,'Integer division by 10 discards the units digit.'],
+ ['2.9','Digit order','What is printed?','int n=203;\nwhile(n>0){System.out.print(n%10);n/=10;}',
+  ['203','302','23','320'],1,'Print rightmost to leftmost digits: 3,0,2.'],
+ ['2.9','Sum digits','What is the digit sum of 305 using %10 and /10?',null,
+  ['35','8','305','5'],1,'3+0+5=8.'],
+ ['2.9','Frequency','How many i values cause count++?','int count=0;\nfor(int i=1;i<=15;i++){\n if(i%3==0)count++;\n}',
+  ['3','4','5','6'],2,'3,6,9,12,15: five multiples of three.'],
+ ['2.9','Count even digits','How many even digits are in positive integer 48271?',null,
+  ['2','3','4','5'],1,'Digits 4,8,2 are even; digits 7,1 are odd.'],
+ ['2.9','Count vs sum','For values 2,4,6, how do frequency and sum differ if all three satisfy the criterion?',null,
+  ['frequency=12, sum=3','frequency=3, sum=12','both 12','both 3'],1,'Frequency counts matches (3); sum adds their values (12).']
+ ];
+ const s=[];
+ s.push(slide('Official AP questions — Unit 2 Part 2',
+  '<p class="practice-kicker">OFFICIAL COLLEGE BOARD SOURCE · QUESTIONS NOT REPRODUCED</p>'+
+  '<div class="w10-tasks"><p><a href="https://apclassroom.collegeboard.org/" target="_blank" rel="noopener noreferrer">AP Classroom — Unit 2 Part 2 Progress Check (Topics 2.7–2.12). Choose only 2.7–2.9.</a></p>'+
+  '<p><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf" target="_blank" rel="noopener noreferrer">Official 2025 AP CSA CED and published sample exam questions</a></p>'+
+  '<p><a href="https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam/past-exam-questions" target="_blank" rel="noopener noreferrer">College Board released FRQs and scoring (historical questions can span later topics)</a></p></div>'+
+  '<p class="scope-note">Official question access stays on official sites. All 48 questions in this deck are original AP-style.</p>',
+  'AP Classroom Part 2 2.7–2.12. Do not represent linked older FRQ as 2.7–2.9-specific.'));
+ s.push(slide('Public textbook practice — select the matched sections',
+  '<p class="practice-kicker">CSAWESOME2 · FREE ORIGINAL SOURCE QUESTIONS</p>'+
+  resources([
+   {label:'Topic 2.7 — while Loops AP Practice',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-7-while-loops.html',kind:'Public textbook questions'},
+   {label:'Topic 2.8 — for Loops AP Practice',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-8-for-loops.html',kind:'Public textbook questions'},
+   {label:'Topic 2.9 — Selection/Iteration Algorithm Practice',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-9-loop-algorithms.html',kind:'Public coding and AP-style questions'},
+   {label:'CSAwesome Unit 2 Part 2 Loop MCQ Exercises',url:'https://runestone.academy/ns/books/published/csawesome2/loops-mc.html',kind:'Cumulative 2.7–2.12 source; select matched problems'}
+  ]),'Public textbook items are not official released College Board exam questions.'));
+ for(const [i,x] of questions.entries()){
+  const [topic,title,question,code,opts,key,why]=x;
+  s.push(w6quiz('Q'+String(i+1).padStart(2,'0')+' — '+esc(title),
+   'ORIGINAL AP-STYLE · TOPIC '+topic,question,code,opts,key,why,
+   'Commit to one option and explain the trace before the single answer reveal.'));
+ }
+ return s.join('');
+}
