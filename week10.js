@@ -516,7 +516,7 @@ function buildWeek10Practice(l){
    {label:'Topic 2.7 — while Loops AP Practice',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-7-while-loops.html',kind:'Public textbook questions'},
    {label:'Topic 2.8 — for Loops AP Practice',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-8-for-loops.html',kind:'Public textbook questions'},
    {label:'Topic 2.9 — Selection/Iteration Algorithm Practice',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-9-loop-algorithms.html',kind:'Public coding and AP-style questions'},
-   {label:'CSAwesome Unit 2 Part 2 Loop MCQ Exercises',url:'https://runestone.academy/ns/books/published/csawesome2/loops-mc.html',kind:'Cumulative 2.7–2.12 source; select matched problems'}
+   {label:'CSAwesome Unit 2 Part 2 Loop MCQ Exercises',url:'https://runestone.academy/ns/books/published/csawesome2/Exercises-loops.html',kind:'Cumulative 2.7–2.12 source; select matched problems'}
   ]),'Public textbook items are not official released College Board exam questions.'));
  for(const [i,x] of questions.entries()){
   const [topic,title,question,code,opts,key,why]=x;
