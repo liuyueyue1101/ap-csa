@@ -264,3 +264,132 @@ function buildTopic211(l){
   'CED 2.11.A.1 inner completes before next outer iteration. CSAwesome 2.11 rectangular output, nested Turtle loops and triangle/snowflakes extension.',
   p);
 }
+
+function buildTopic212(l){
+ const p=[
+ ['Retrieve: trace values before counting work',
+  w11code(['int i=1;','while (i<=3) {','    System.out.print("*");','    i++;','}'])+
+  '<p class="q">How many times does the print statement execute?</p>'+
+  w11reveal(w11grid([['BODY TRIPS','3'],['STARS','3'],['STOP TEST','i = 4']])),
+  'Do not count the final failed test as a body execution.'],
+ ['What exactly is a statement execution count?',
+  '<p class="q">If a statement appears inside a loop, is its execution count necessarily the number of lines in the source file?</p>'+
+  w11reveal('<p><b>No.</b> A statement execution count is the number of times that specific statement actually runs. It depends on the path and loop conditions.</p>'),
+  'CED 2.12.A.1 core definition.'],
+ ['Different statements can run different numbers of times',
+  w11code(['int total=0;','for (int i=1;i<=4;i++) {','    total += i;','}','System.out.println(total);'])+
+  '<p class="q">How often does total += i execute? How often does println execute?</p>'+
+  w11reveal(w11grid([['total += i','4 times'],['println','1 time'],['printed','10']])),
+  'Body vs after-loop statement must be counted separately.'],
+ ['Count a for loop: use the actual body values',
+  w11code(['for (int i=2; i<=10; i+=2) {','    System.out.print("*");','}'])+
+  '<p class="q">List all i values BEFORE computing the total work.</p>'+
+  '<div class="beat">'+w10trace(['body visit','1','2','3','4','5'],[['i','2','4','6','8','10']])+'</div>'+
+  '<div class="beat">'+w11grid([['PRINT COUNT','5'],['LAST BODY i','10']])+'</div>',
+  'Use step size 2; simple largest-smallest+1 formula does not apply without adjustment.'],
+ ['A false final test does NOT run the body',
+  w11code(['int n=0;','while (n<3) {','    System.out.print("X");','    n++;','}'])+
+  '<p class="q">How many TRUE checks and how many total condition checks occur?</p>'+
+  w11reveal(w11grid([['BODY TRIPS','3'],['TRUE TESTS','3'],['TOTAL TESTS','4']])),
+  'Differentiate number of evaluations from number of body statements.'],
+ ['An initially false loop still checks once',
+  w11code(['int n=4;','while (n<3) {','    System.out.println("Never");','}'])+
+  '<p class="q">Body execution count? Number of Boolean checks?</p>'+
+  w11reveal(w11grid([['BODY','0'],['TESTS','1']])),
+  'An important edge case when comparing counts.'],
+ ['A conditional body may execute LESS often',
+  w11code(['int count=0;','for (int i=1;i<=6;i++) {','    if (i%2==0) count++;','}'])+
+  '<p class="q">How often is the if condition reached? How often does count++ run?</p>'+
+  w11reveal(w11grid([['if CHECK','6'],['count++','3'],['FINAL count','3']])),
+  'Conditional frequency vs loop iterations.'],
+ ['When an if is skipped, the contained statement is skipped',
+  w11code(['for (int i=0; i<5; i++) {','    if (i>2) System.out.print("Y");','}'])+
+  '<p class="q">Which values execute the print statement?</p>'+
+  w11reveal('<div class="console-box">YY</div><p>Only i=3 and i=4 print: the output statement executes twice.</p>'),
+  '2 of 5 iterations, select statement precise.'],
+ ['Nested rectangular work multiplies',
+  w11code(['for (int r=0;r<3;r++) {','    for (int c=0;c<4;c++) {','        System.out.print("*");','    }','}'])+
+  '<p class="q">How many actual print calls are made?</p>'+
+  w11reveal(w11grid([['OUTER','3'],['INNER PER ROW','4'],['PRINT CALLS','12']])),
+  'For independent bounds, counts multiply.'],
+ ['But different statements have DIFFERENT counts',
+  w11code(['for (int r=0;r<3;r++) {','    for (int c=0;c<4;c++) {','        System.out.print("*");','    }','    System.out.println();','}'])+
+  '<p class="q">How many times does print run versus println?</p>'+
+  w11reveal(w11grid([['print("*")','12'],['println()','3']])),
+  'A newline after inner but inside outer counts rows, not cells.'],
+ ['Double the outer loop, what changes?',
+  '<p class="q">A 3-row by 4-column grid prints 12 stars. Without changing the inner loop, what happens if outer rows become 6?</p>'+
+  w11reveal(w11grid([['BEFORE','3 × 4 = 12'],['AFTER','6 × 4 = 24']])+
+   '<p>Doubling the rows doubles the number of prints for this fixed inner loop.</p>'),
+  'Informal run-time comparison, no formal Big-O requirement.'],
+ ['Doubling BOTH independent bounds',
+  '<p class="q">If an n × n nested-loop program prints n² stars, compare n=3 and n=6.</p>'+
+  w11reveal(w11grid([['n=3','9 prints'],['n=6','36 prints']])+
+   '<p>Doubling both dimensions multiplies the body count by four. This is an informal growth comparison.</p>'),
+  'Avoid suggesting 3 -> 6 is four times for arbitrary conditional dependent loops.'],
+ ['Not every nested loop is rectangular',
+  w11code(['int count=0;','for (int i=1;i<=4;i++) {','    for (int j=1;j<=i;j++) {','        count++;','    }','}'])+
+  '<p class="q">Why is 4 × 4 NOT the answer?</p>'+
+  w11reveal('<p>Inner trips depend on i: 1+2+3+4 = <b>10</b>. The inner count is not constant.</p>'),
+  'Dependent bound exception to the multiplication shortcut.'],
+ ['Trace a triangular work total',
+  '<p class="q">Count each row and the growing total for i=1 through 5, with j=1 through i.</p>'+
+  '<div class="beat">'+w10trace(['outer i','inner trips','running total'],[['1','1','1'],['2','2','3'],['3','3','6'],['4','4','10'],['5','5','15']])+'</div>',
+  'Use table then formula later, not mechanical five separate reveals.'],
+ ['A useful triangular total formula',
+  '<div class="w11-equation">1 + 2 + ... + n = n(n + 1) / 2</div>'+
+  '<p class="q">For n=5, does this agree with the trace table?</p>'+
+  w11reveal('<p>5×6÷2 = <b>15</b> body executions. The formula applies to the specific 1-to-n accumulation, not every nested loop.</p>'),
+  'CSAwesome 2.12.4 nonrectangular loops note; not formal proof.'],
+ ['Another dependent bound can start at zero',
+  w11code(['int work=0;','for (int i=0;i<4;i++) {','    for (int j=0;j<i;j++) work++;','}','System.out.println(work);'])+
+  '<p class="q">How many inner iterations occur for each i?</p>'+
+  w11reveal('<div class="console-box">6</div><p>Inner trips: 0,1,2,3. Their sum is 6.</p>'),
+  'A triangular pattern that begins with zero trips.'],
+ ['A mixed while/for structure still multiplies if rectangular',
+  w11code(['int row=0;','while (row<2) {','    for (int col=0; col<3; col++)','        System.out.print("#");','    row++;','}'])+
+  '<p class="q">How many times is the print statement executed?</p>'+
+  w11reveal(w11grid([['OUTER','2'],['INNER EACH','3'],['PRINTS','6']])),
+  'CED nested iteration is not restricted to for/for.'],
+ ['Trace a loop that stops on TWO Boolean conditions',
+  w11code(['int x=2, y=5;','while (y>2 && x<y) {','    x++;','    y--;','}'])+
+  '<p class="q">Record both variables after each executed body, then stop.</p>'+
+  '<div class="beat">'+w10trace(['before test x','before test y','condition'],[['2','5','true'],['3','4','true'],['4','3','false']])+'</div>'+
+  '<div class="beat">'+w11grid([['BODY TRIPS','2'],['FINAL x','4'],['FINAL y','3']])+'</div>',
+  'Adapted to CSAwesome 2.12.1 complex trace, values altered slightly; both short-circuit and execution count.'],
+ ['This guards division during the final failed test',
+  w11code(['int x=3, divisor=2;','while(divisor!=0 && x/divisor>=0) {','    x++;','    divisor--;','}'])+
+  '<p class="q">Will the third condition evaluation divide by zero?</p>'+
+  w11reveal('<p><b>No.</b> After two body iterations divisor is 0; <code>&amp;&amp;</code> short-circuits before x/divisor. Body count = 2.</p>'),
+  'Connect 2.5 short circuit to run-time tracing.'],
+ ['Informal compare: one loop vs nested loops',
+  '<p class="q">Program A prints n times. Program B prints n times inside an outer loop also running n times. Which scales faster as n grows?</p>'+
+  w11reveal(w11grid([['A','n statements'],['B','n × n statements']])+
+   '<p>Program B grows much faster. For this exam topic, compare actual statement counts informally.</p>'),
+  'Avoid claiming formal Big-O proofs are required by 2.12.'],
+ ['Optional terminology vs required AP skill',
+  '<p class="q">Do students need formal asymptotic proofs to answer Topic 2.12 questions?</p>'+
+  w11reveal('<p><b>No.</b> The CED explicitly emphasizes counting statement executions and informal comparison. A teacher may mention linear/quadratic growth as optional vocabulary, not as a substitute for tracing.</p>'),
+  'Explicit syllabus boundary, no formal O notation requirement stated.'],
+ ['Independent analysis challenge — two patterns',
+  '<p class="practice-kicker">PAPER TRACE + JAVA VERIFICATION · 10 MINUTES</p>'+
+  '<div class="w10-tasks"><p><b>A.</b> Count System.out.print calls when r runs 1–4 and c runs 1–3 for every r.</p>'+
+  '<p><b>B.</b> Count System.out.print calls when r runs 1–4 and c runs 1–r.</p>'+
+  '<p>Write Java that verifies the count by maintaining a counter. Explain which case is rectangular.</p></div>',
+  'Question-only slide; independent tracing required.'],
+ ['Review — counts and reference Java',
+  '<p class="q">Check your count table before revealing the implementation.</p>'+
+  w11reveal(w11code(['public class CountWork {','  public static void main(String[] args) {','    int rectangular=0, triangular=0;','    for(int r=1;r<=4;r++){','      for(int c=1;c<=3;c++) rectangular++;','    }','    for(int r=1;r<=4;r++){','      for(int c=1;c<=r;c++) triangular++;','    }','    System.out.println(rectangular);','    System.out.println(triangular);','  }','}'],true)+
+  '<div class="console-box">12<br>10</div><p>A: 4×3=12. B: 1+2+3+4=10.</p>'),
+  'Counts executed increments, equivalent to a print call at same location.'],
+ ['Unit 2 completion checkpoint',
+  '<p class="q">For an unfamiliar loop: (1) trace the exact condition, (2) count individual statement executions, (3) distinguish rectangular from dependent loops, and (4) state what changes with larger bounds.</p>',
+  'This finishes Unit 2 syllabus topics. Unit 2 integrated MCQ/FRQ still needed.'],
+ ['Topic 2.12 resources and AP Classroom',resources(l.resources),
+  'CSAwesome 2.12 trace, iteration counts, POGIL, Loop Analysis Game and Unit 2 Part 2 official progress check.']
+ ];
+ return w11pages(l,'2.12','Informal Run-Time<br>Analysis',
+  'Count actual statement executions before comparing work.',
+  'CED 2.12.A.1 informal statement execution counts. CSAwesome 2.12.1 traces, 2.12.2 counts, 2.12.3 POGIL, 2.12.5 game, 2.12.6 Unit 2 review.',
+  p);
+}
