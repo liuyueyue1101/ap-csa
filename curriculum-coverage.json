@@ -2077,7 +2077,7 @@
         "section": "35 original current-topic MCQs (70%)",
         "scenes": [
           "Q01 — Substring endpoints",
-          "Q11 — Prepending reverses"
+          "Q11 — Backward traversal"
         ],
         "skill": "String traversal, nested-loop code trace, and informal statement counts"
       },
