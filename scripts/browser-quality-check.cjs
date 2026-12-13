@@ -15,7 +15,7 @@ const fixture='<!doctype html><html lang="en"><head><meta charset="utf-8"><link 
 '<button id="completeBtn"></button><button id="notesBtn"></button><button id="fullBtn"></button>'+
 '<aside class="teacher-panel" id="teacherPanel" hidden><p id="teacherText"></p></aside>'+
 '<div class="deck" id="deck"></div><button id="backBtn"></button><span id="counter"></span><button id="nextBtn"></button>'+
-['data.js',...Array.from({length:10},(_,i)=>'data-'+(i+1)+'.js'),'practice-banks.js','week6.js','week7.js','week8.js','week9.js','week10.js','lesson.js']
+['data.js',...Array.from({length:10},(_,i)=>'data-'+(i+1)+'.js'),'practice-banks.js','week6.js','week7.js','week8.js','week9.js','week10.js','week11.js','lesson.js']
  .map(f=>'<script src="/'+f+'"></script>').join('')+
 '<script>'+
 '(function(){'+
@@ -546,6 +546,71 @@ const fixture='<!doctype html><html lang="en"><head><meta charset="utf-8"><link 
 '     next();if(getComputedStyle(a).display==="none")errors.push("Week10 Q1 did not reveal");'+
 '     next();if(i===slides.indexOf(questions[0]))errors.push("Week10 Q1 duplicate reveal");}'+
 '   if(slides.some(s=>/^(Homework|Exit check|Summary)/.test(s.querySelector("h2")?.textContent||"")))errors.push("Week10 practice contains lecture slides");'+
+' }'+
+'} else if(["u2-10","u2-11","u2-12","p-11"].includes(new URLSearchParams(location.search).get("id"))) {'+
+' const id=new URLSearchParams(location.search).get("id");'+
+' const findSlide=title=>slides.findIndex(s=>s.querySelector("h2")?.textContent.trim()===title);'+
+' const checkSingleReveal=(title,label)=>{'+
+'   const k=findSlide(title);if(k<0){errors.push(label+" slide missing");return;}'+
+'   i=k;render();const ans=slides[k].querySelector(".beat");'+
+'   if(!ans||getComputedStyle(ans).display!=="none"){errors.push(label+" answer leaked or missing");return;}'+
+'   next();if(getComputedStyle(ans).display==="none")errors.push(label+" answer did not reveal");'+
+'   next();if(i===k)errors.push(label+" redundant answer reveal");'+
+' };'+
+' const checkChallenge=(taskTitle,answerTitle,label)=>{'+
+'   const a=findSlide(taskTitle),b=findSlide(answerTitle);'+
+'   if(a<0||b<0){errors.push(label+" coding challenge/review missing");return;}'+
+'   i=a;render();if(slides[a].querySelector(".beat"))errors.push(label+" prompt leaks a solution beat");'+
+'   i=b;render();const ans=slides[b].querySelector(".beat");'+
+'   if(!ans||getComputedStyle(ans).display!=="none")errors.push(label+" reference solution visible before reveal");'+
+' };'+
+' if(id==="u2-10") {'+
+'   checkSingleReveal("Count overlapping substrings explicitly","2.10 overlapping counting");'+
+'   checkSingleReveal("Reverse with a new accumulator","2.10 reverse");'+
+'   const k=findSlide("Find a two-character substring anywhere");'+
+'   if(k<0||!slides[k].textContent.includes("length()-2"))errors.push("2.10 proper length-2 window missing");'+
+'   checkChallenge("Independent FRQ-style challenge: StringAnalyzer","FRQ review — reference implementation and scoring","2.10 mini-FRQ");'+
+'   const q=findSlide("FRQ review — reference implementation and scoring");'+
+'   if(q>=0&&!slides[q].textContent.includes("10 points"))errors.push("2.10 mini-FRQ ten-point rubric missing");'+
+' }'+
+' if(id==="u2-11") {'+
+'   checkSingleReveal("A complete nested for pattern","2.11 rectangular output");'+
+'   checkSingleReveal("An outer variable may control the INNER bound","2.11 triangle");'+
+'   const k=findSlide("The inner loop FINISHES before outer advances");'+
+'   if(k<0)errors.push("2.11 row/col trace missing");'+
+'   else {i=k;render();const ans=slides[k].querySelector(".beat");'+
+'     if(!ans||getComputedStyle(ans).display!=="none")errors.push("2.11 pair trace leaked");'+
+'     else {next();if(getComputedStyle(ans).display==="none"||ans.querySelectorAll(".w10-trace-row").length!==6)errors.push("2.11 trace missing six row/col pairs");}}'+
+'   checkChallenge("Coding challenge — Java triangle printer","Review — TrianglePrinter.java","2.11 nested loop coding");'+
+' }'+
+' if(id==="u2-12") {'+
+'   checkSingleReveal("A false final test does NOT run the body","2.12 final false test");'+
+'   checkSingleReveal("Nested rectangular work multiplies","2.12 rectangular count");'+
+'   const k=findSlide("Trace a triangular work total");'+
+'   if(k<0)errors.push("2.12 triangular count trace missing");'+
+'   else {i=k;render();const a=slides[k].querySelector(".beat");'+
+'      if(!a||getComputedStyle(a).display!=="none")errors.push("2.12 triangle trace leaked");'+
+'      else {next();if(getComputedStyle(a).display==="none"||a.querySelectorAll(".w10-trace-row").length!==5)errors.push("2.12 triangle 5-row trace incorrect");}}'+
+'   checkChallenge("Independent analysis challenge — two patterns","Review — counts and reference Java","2.12 statement count coding");'+
+' }'+
+' if(id==="p-11") {'+
+'   const questions=slides.filter(s=>/^Q[0-9]+ —/.test(s.querySelector("h2")?.textContent.trim()||""));'+
+'   if(questions.length!==50)errors.push("Week11 practice requires 50 MCQs, found "+questions.length);'+
+'   const source=slides.filter(s=>/Official AP CSA Unit 2 question access|CSAwesome chapter and mixed Unit 2 practice sources/.test(s.querySelector("h2")?.textContent||""));'+
+'   if(source.length!==2)errors.push("Week11 requires official and public question-source slides");'+
+'   let current=0,review=0;'+
+'   for(const [k,scene] of questions.entries()) {'+
+'     const ans=scene.querySelectorAll(".beat.week5-answer"),choices=scene.querySelectorAll(".week5-options>div");'+
+'     if(ans.length!==1||getComputedStyle(ans[0]).display!=="none")errors.push("Week11 Q"+(k+1)+" answer missing or leaked");'+
+'     if(choices.length!==4)errors.push("Week11 Q"+(k+1)+" has not exactly four options");'+
+'     const tag=scene.querySelector(".practice-kicker")?.textContent||"";'+
+'     if(tag.includes("SPACED RETRIEVAL"))review++;else if(tag.includes("WEEK 11"))current++;'+
+'   }'+
+'   if(current!==35||review!==15)errors.push("Week11 ratio wrong: new "+current+" spaced "+review);'+
+'   if(questions.length){i=slides.indexOf(questions[0]);render();const a=questions[0].querySelector(".beat");'+
+'     next();if(getComputedStyle(a).display==="none")errors.push("Week11 Q1 did not reveal");'+
+'     next();if(i===slides.indexOf(questions[0]))errors.push("Week11 Q1 redundant reveal");}'+
+'   if(slides.some(s=>/^(Homework|Exit diagnosis|Summary)/.test(s.querySelector("h2")?.textContent||"")))errors.push("Week11 practice contains lecture pages");'+
 ' }'+
 '}'+
 '}catch(e){errors.push("browser QA exception: "+e.message)}'+
