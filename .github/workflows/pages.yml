@@ -34,6 +34,7 @@ jobs:
           node --check week8.js
           node --check week9.js
           node --check week10.js
+          node --check week11.js
       - name: Audit all lesson reveal states
         run: node scripts/lesson-quality-check.cjs
       - name: Test browser reveal states
@@ -71,6 +72,10 @@ jobs:
           node scripts/browser-quality-check.cjs u2-8
           node scripts/browser-quality-check.cjs u2-9
           node scripts/browser-quality-check.cjs p-10
+          node scripts/browser-quality-check.cjs u2-10
+          node scripts/browser-quality-check.cjs u2-11
+          node scripts/browser-quality-check.cjs u2-12
+          node scripts/browser-quality-check.cjs p-11
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload site
