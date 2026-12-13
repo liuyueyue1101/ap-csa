@@ -1851,5 +1851,258 @@
         "content": "Part 2 external banks cover 2.7–2.12; only 2.7–2.9 is taught in Week 10"
       }
     ]
+  },
+  "u2-10": {
+    "officialTopic": "2.10",
+    "officialSource": "https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf",
+    "referenceSource": "https://runestone.academy/ns/books/published/csawesome2/topic-2-10-strings-loops.html",
+    "referenceSections": [
+      {
+        "section": "CSAwesome2 2.10 prelude — required String algorithms",
+        "scenes": [
+          "Retrieve: the index starts at ZERO",
+          "The three AP String algorithm families",
+          "A character is a one-character String here",
+          "Traverse the whole String safely",
+          "An off-by-one String traversal crashes"
+        ],
+        "skill": "Use length/substring positions and avoid an invalid final window"
+      },
+      {
+        "section": "2.10.1 While Find and Replace Loop",
+        "scenes": [
+          "Recognize a substring property",
+          "Find ANY matching character",
+          "Find a two-character substring anywhere",
+          "A Boolean search needs a clear initial state",
+          "String values do not change in place",
+          "Find and replace with indexOf",
+          "A while loop can replace every occurrence",
+          "Failure mode: replacement does not make progress"
+        ],
+        "skill": "Find a substring property, indexOf loops, and termination of replacement"
+      },
+      {
+        "section": "2.10.2 For Loops: Reverse String",
+        "scenes": [
+          "COUNT is different from FIND",
+          "Trace count without confusing index and value",
+          "Count overlapping substrings explicitly",
+          "Why a zero-length search term needs a precondition",
+          "Reverse with a new accumulator",
+          "Trace the reversed accumulator",
+          "A reverse loop can also walk backward",
+          "Practice — substring window edge"
+        ],
+        "skill": "Count criteria with correct sliding-window boundaries and reverse a String with iteration"
+      },
+      {
+        "section": "2.10.3 String Replacement Cats and Dogs / AP practice",
+        "scenes": [
+          "Independent FRQ-style challenge: StringAnalyzer",
+          "FRQ review — reference implementation and scoring",
+          "Unit 2 skill checkpoint — without examples",
+          "Topic 2.10 references and assigned practice"
+        ],
+        "skill": "Independently implement and score overlapping countOccurrences and String reverse"
+      }
+    ],
+    "deferred": [
+      {
+        "topic": "Unit 4 collections",
+        "content": "Arrays and String-to-array algorithms deferred; CED 2.10 requires Strings and loops"
+      },
+      {
+        "topic": "String utilities",
+        "content": "Avoid assuming methods outside the AP Quick Reference are required"
+      },
+      {
+        "topic": "Unit 3",
+        "content": "Writing class state and object-design FRQs later"
+      }
+    ]
+  },
+  "u2-11": {
+    "officialTopic": "2.11",
+    "officialSource": "https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf",
+    "referenceSource": "https://runestone.academy/ns/books/published/csawesome2/topic-2-11-nested-loops.html",
+    "referenceSections": [
+      {
+        "section": "CSAwesome2 Nested Loops — rows, columns and execution order",
+        "scenes": [
+          "Retrieve: one loop prints one row",
+          "How do we print MULTIPLE rows?",
+          "A complete nested for pattern",
+          "The inner loop FINISHES before outer advances",
+          "Why does the inner loop start over?",
+          "Move println INSIDE the inner body",
+          "Move println AFTER the entire outer loop"
+        ],
+        "skill": "Each inner loop finishes before the next outer iteration; newline placement changes output"
+      },
+      {
+        "section": "Rectangular loops, dependent bounds and nested for practice",
+        "scenes": [
+          "Rectangular nested loops: multiply counts",
+          "What happens if the OUTER loop has zero trips?",
+          "An outer variable may control the INNER bound",
+          "Trace a dependent INNER loop",
+          "The row length can DECREASE instead",
+          "Use a conditional INSIDE the inner loop"
+        ],
+        "skill": "Distinguish rectangular row×column counts from triangular dependent inner bounds"
+      },
+      {
+        "section": "Loop nesting order, scope and debugging",
+        "scenes": [
+          "Two independent nested loops produce a rectangle",
+          "Reversing the nesting changes output order",
+          "Nested while and for can work together",
+          "A common bug: update the wrong counter",
+          "Variable scope: col is not available afterward",
+          "Practice — rectangular nested output",
+          "Practice — variable inner bound"
+        ],
+        "skill": "Diagnose wrong counter updates, scope, nesting order and mixed while/for"
+      },
+      {
+        "section": "2.11.1–2.11.2 Turtle snowflake lab and independent method",
+        "scenes": [
+          "Coding challenge — Java triangle printer",
+          "Review — TrianglePrinter.java",
+          "CSAwesome Turtle snowflake extension",
+          "Exit diagnosis — predict what really repeats",
+          "Topic 2.11 references and homework"
+        ],
+        "skill": "Implement a complete nested-loop method, explore external Turtle snowflakes"
+      }
+    ],
+    "deferred": [
+      {
+        "topic": "2D arrays",
+        "content": "Actual 2D array traversal taught later in Unit 4"
+      },
+      {
+        "topic": "Formal analysis",
+        "content": "Execution count formulas developed in Topic 2.12 next"
+      }
+    ]
+  },
+  "u2-12": {
+    "officialTopic": "2.12",
+    "officialSource": "https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf",
+    "referenceSource": "https://runestone.academy/ns/books/published/csawesome2/topic-2-12-loop-analysis.html",
+    "referenceSections": [
+      {
+        "section": "2.12.1 Tracing Loops",
+        "scenes": [
+          "Retrieve: trace values before counting work",
+          "What exactly is a statement execution count?",
+          "Different statements can run different numbers of times",
+          "A false final test does NOT run the body",
+          "An initially false loop still checks once",
+          "Trace a loop that stops on TWO Boolean conditions",
+          "This guards division during the final failed test"
+        ],
+        "skill": "Count actual statement executions, distinguish condition checks and body trips, trace short-circuit paths"
+      },
+      {
+        "section": "2.12.2 Counting Loop Iterations",
+        "scenes": [
+          "Count a for loop: use the actual body values",
+          "A conditional body may execute LESS often",
+          "When an if is skipped, the contained statement is skipped",
+          "Nested rectangular work multiplies",
+          "But different statements have DIFFERENT counts",
+          "Double the outer loop, what changes?",
+          "Doubling BOTH independent bounds"
+        ],
+        "skill": "Separate per-statement execution counts and informally compare scaling"
+      },
+      {
+        "section": "2.12.3 POGIL: non-rectangular and mixed loops",
+        "scenes": [
+          "Not every nested loop is rectangular",
+          "Trace a triangular work total",
+          "A useful triangular total formula",
+          "Another dependent bound can start at zero",
+          "A mixed while/for structure still multiplies if rectangular",
+          "Informal compare: one loop vs nested loops",
+          "Optional terminology vs required AP skill"
+        ],
+        "skill": "Count dependent nested loops as sums and compare counts informally without formal proofs"
+      },
+      {
+        "section": "2.12.5 Loop Analysis Game, 2.12.6 Unit 2 review",
+        "scenes": [
+          "Independent analysis challenge — two patterns",
+          "Review — counts and reference Java",
+          "Unit 2 completion checkpoint",
+          "Topic 2.12 resources and AP Classroom"
+        ],
+        "skill": "Independently verify 4×3 versus 1+2+3+4, finish Unit 2"
+      }
+    ],
+    "deferred": [
+      {
+        "topic": "Formal asymptotic analysis",
+        "content": "CED 2.12 only explicitly requires informal execution counts; formal Big-O proofs not assigned"
+      },
+      {
+        "topic": "Unit 3",
+        "content": "Class creation starts the next learning week"
+      }
+    ]
+  },
+  "p-11": {
+    "officialTopic": "Week 11 (Topics 2.10–2.12) and cumulative retrieval",
+    "officialSource": "https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf",
+    "referenceSource": "https://runestone.academy/ns/books/published/csawesome2/topic-2-10-strings-loops.html",
+    "referenceSections": [
+      {
+        "section": "Official College Board Unit 2 Part 2",
+        "scenes": [
+          "Official AP CSA Unit 2 question access"
+        ],
+        "skill": "Provide authorized AP Classroom question access, not reproduce restricted items"
+      },
+      {
+        "section": "Public CSAwesome 2.10–2.12 and Unit 2 loop bank",
+        "scenes": [
+          "CSAwesome chapter and mixed Unit 2 practice sources"
+        ],
+        "skill": "Link public external textbook sources and Unit 2 review"
+      },
+      {
+        "section": "35 original current-topic MCQs (70%)",
+        "scenes": [
+          "Q01 — Substring endpoints",
+          "Q11 — Prepending reverses"
+        ],
+        "skill": "String traversal, nested-loop code trace, and informal statement counts"
+      },
+      {
+        "section": "15 original spaced prior-topic MCQs (30%)",
+        "scenes": [
+          "Q08 — Integer division retrieval",
+          "Q50 — Digit algorithm retrieval"
+        ],
+        "skill": "Spaced mixed review of Unit 1 and earlier Unit 2 concepts"
+      }
+    ],
+    "deferred": [
+      {
+        "topic": "Provenance",
+        "content": "All 50 deck questions are originally authored AP-style, not official released items"
+      },
+      {
+        "topic": "Authentic FRQ",
+        "content": "Official linked AP Classroom/released FRQs kept separate; original mini-FRQ in Topic 2.10 independent programming challenge"
+      },
+      {
+        "topic": "New unit",
+        "content": "Unit 3 begins next week"
+      }
+    ]
   }
 }
