@@ -471,3 +471,77 @@ function week11CurrentQuestions(){
   ['1','2','3','4'],1,'States after two iterations are (3,4) and (4,3); then x<y is false.']
  ];
 }
+
+function week11CumulativeQuestions(){
+ return [
+  // Four from Unit 1
+  ['1.3','Integer division retrieval','What does Java print?','System.out.println(11 / 4);',
+   ['2.75','2','3','Compile error'],1,'Two int operands use integer division, truncating the fractional portion.'],
+  ['1.5','Casting retrieval','What is stored in n?','int n=(int)7.9;',
+   ['7','8','7.9','Compiler error'],0,'Casting a positive double to int truncates toward zero.'],
+  ['1.11','Math method retrieval','Which result is possible for (int)(Math.random()*4)+2?','',
+   ['1','2','6','7'],1,'Possible integers are 2,3,4,5.'],
+  ['1.15','String index retrieval','What does this print?','String s="ROBOT";\nSystem.out.println(s.substring(2,4));',
+   ['OB','BO','OT','BOT'],1,'Indices 2 and 3 contain B and O.'],
+  // Four from 2.1–2.3
+  ['2.1','Algorithm structure retrieval','Which description represents SELECTION?','',
+   ['Repeat three times','If temperature is below freezing, wear gloves','Print a number twice in sequence','Increase count until 10'],1,'Selection chooses a path based on a condition.'],
+  ['2.2','Comparison retrieval','What does the expression 9 >= 9 evaluate to?','',
+   ['false','true','9','Compiler error'],1,'Greater-than-or-equal includes the boundary.'],
+  ['2.3','Independent if retrieval','What is printed?','int n=3;\nif(n>2)n++;\nif(n==4)n++;\nSystem.out.println(n);',
+   ['3','4','5','Compile error'],2,'Both if statements are independently tested; n reaches 5.'],
+  ['2.3','if-else retrieval','What is printed?','int points=49;\nif(points>=50)System.out.print("Pass");\nelse System.out.print("Try");',
+   ['Pass','Try','PassTry','Nothing'],1,'Only the false branch runs because 49<50.'],
+  // Four from 2.4–2.6
+  ['2.4','Else-if priority retrieval','What is printed?','int x=20;\nif(x>10)System.out.print("A");\nelse if(x>15)System.out.print("B");',
+   ['A','B','AB','Nothing'],0,'The first true branch wins, and the rest of the chain is skipped.'],
+  ['2.5','AND guard retrieval','What is printed?','int d=0;\nSystem.out.println(d!=0 && 10/d>1);',
+   ['true','false','ArithmeticException','Compiler error'],1,'A false left side short-circuits &&, preventing division by zero.'],
+  ['2.6','De Morgan retrieval','Which expression is equivalent to !(a || b) for boolean a,b?','',
+   ['!a || !b','!a && !b','a && b','a || b'],1,'The negation of OR is AND of the negated operands.'],
+  ['2.6','Reference alias retrieval','What is printed?','String a=new String("go");\nString b=a;\nSystem.out.println(a==b);',
+   ['true','false','go','Compile error'],0,'b holds the same object reference as a.'],
+  // Three from 2.7–2.9
+  ['2.7','while endpoint retrieval','What does this print?','int n=1;\nwhile(n<5){n+=2;}\nSystem.out.println(n);',
+   ['3','4','5','6'],2,'n becomes 3 then 5, which fails the next n<5 test.'],
+  ['2.8','for body count retrieval','How many times does the loop body run?','for(int i=2;i<=8;i+=3){System.out.print("*");}',
+   ['2','3','4','6'],1,'i takes 2,5,8, so three iterations.'],
+  ['2.9','Digit algorithm retrieval','What is the value of the sum of decimal digits of positive integer 2403?','',
+   ['9','6','7','2403'],0,'2+4+0+3=9.']
+ ];
+}
+function buildWeek11Practice(l){
+ const current=week11CurrentQuestions(), cumulative=week11CumulativeQuestions();
+ // Five interleaved blocks: 7 new + 3 spaced retrieval, so exactly 35/15.
+ const mixed=[];
+ for(let block=0;block<5;block++){
+   for(const q of current.slice(block*7,block*7+7))mixed.push({q,isReview:false});
+   for(const q of cumulative.slice(block*3,block*3+3))mixed.push({q,isReview:true});
+ }
+ const s=[
+  slide('Official AP CSA Unit 2 question access',
+   '<p class="practice-kicker">OFFICIAL COLLEGE BOARD SOURCES · AUTHENTICITY KEPT SEPARATE</p>'+
+   '<div class="w10-tasks"><p><a href="https://apclassroom.collegeboard.org/" target="_blank" rel="noopener noreferrer">AP Classroom — Unit 2 Part 2 Progress Check, Topics 2.7–2.12 (authorized access required)</a></p>'+
+   '<p><a href="https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf" target="_blank" rel="noopener noreferrer">Official 2025 AP CSA Course and Exam Description — published sample questions and topic objectives</a></p>'+
+   '<p><a href="https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam/past-exam-questions" target="_blank" rel="noopener noreferrer">College Board released AP FRQs and scoring guidelines</a></p></div>'+
+   '<p class="scope-note">The 50 questions on subsequent slides are <b>original AP-style</b>, not copied released or restricted College Board questions. Some linked FRQs require later topics.</p>',
+   'Official questions remain on official provider pages. Practice is question-only.'),
+  slide('CSAwesome chapter and mixed Unit 2 practice sources',
+   '<p class="practice-kicker">PUBLIC TEXTBOOK QUESTION BANKS · ORIGINAL PROVIDER LINKS</p>'+
+   resources([
+     {label:'CSAwesome 2.10 — String Algorithms',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-10-strings-loops.html',kind:'Exact chapter, code tasks and AP-style practice'},
+     {label:'CSAwesome 2.11 — Nested Iteration',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-11-nested-loops.html',kind:'Nested for trace questions and Turtle labs'},
+     {label:'CSAwesome 2.12 — Informal Run-Time Analysis',url:'https://runestone.academy/ns/books/published/csawesome2/topic-2-12-loop-analysis.html',kind:'POGIL, loop counts and Unit 2 review links'},
+     {label:'CSAwesome Unit 2 Loops MCQ bank',url:'https://runestone.academy/ns/books/published/csawesome2/Exercises-loops.html',kind:'Public cumulative textbook questions'}
+   ]),
+   'Assign official Unit 2 Part 2 Check as appropriate; distinguish source-authored questions from on-site originals.')
+ ];
+ mixed.forEach(({q,isReview},i)=>{
+   const [topic,name,prompt,code,options,key,why]=q;
+   const kicker=isReview?'ORIGINAL AP-STYLE · SPACED RETRIEVAL · TOPIC '+topic:
+     'ORIGINAL AP-STYLE · WEEK 11 · TOPIC '+topic;
+   s.push(w11quiz('Q'+String(i+1).padStart(2,'0')+' — '+esc(name),
+       prompt,code,options,key,why,kicker));
+ });
+ return s.join('');
+}
