@@ -66,6 +66,7 @@ vm.runInContext(fs.readFileSync(path.join(root,'week7.js'),'utf8'),context,{file
 vm.runInContext(fs.readFileSync(path.join(root,'week8.js'),'utf8'),context,{filename:'week8.js'});
 vm.runInContext(fs.readFileSync(path.join(root,'week9.js'),'utf8'),context,{filename:'week9.js'});
 vm.runInContext(fs.readFileSync(path.join(root,'week10.js'),'utf8'),context,{filename:'week10.js'});
+vm.runInContext(fs.readFileSync(path.join(root,'week11.js'),'utf8'),context,{filename:'week11.js'});
 const special={
  f1:'buildWhatIsComputer',f2:'buildFilesEnvironment',f3:'buildSourceExecution',
  'p-foundation-1':'buildEarlierPracticeBank',f4:'buildPythonOnRamp',
@@ -73,6 +74,7 @@ const special={
  'p-foundation-2':'buildEarlierPracticeBank',
  'u1-1':'buildTopic11','u1-2':'buildTopic12','u1-3':'buildTopic13','u1-4':'buildTopic14','u1-5':'buildTopic15','u1-6':'buildTopic16',
  'u1-7':'buildTopic17','u1-8':'buildTopic18','u1-9':'buildTopic19','p-1-7-1-9':'buildWeek5Practice','u1-10':'buildTopic110','u1-11':'buildTopic111','u1-12':'buildTopic112','p-1-10-1-12':'buildWeek6Practice','u1-13':'buildTopic113','u1-14':'buildTopic114','u1-15':'buildTopic115','p-1-13-1-15':'buildWeek7Practice','u2-1':'buildTopic21','u2-2':'buildTopic22','u2-3':'buildTopic23','p-2-1-2-3':'buildWeek8Practice','u2-4':'buildTopic24','u2-5':'buildTopic25','u2-6':'buildTopic26','p-2-4-2-6':'buildWeek9Practice','u2-7':'buildTopic27','u2-8':'buildTopic28','u2-9':'buildTopic29','p-10':'buildWeek10Practice',
+ 'u2-10':'buildTopic210','u2-11':'buildTopic211','u2-12':'buildTopic212','p-11':'buildWeek11Practice',
  'p-1-1-1-3':'buildEarlierPracticeBank','p-1-4-1-6':'buildEarlierPracticeBank'
 };
 const reviewMin={'p-foundation-1':24,'p-foundation-2':25,'p-1-1-1-3':38,'p-1-4-1-6':42};
@@ -94,6 +96,17 @@ for(const topic of ['2.1','2.2','2.3']){
  const re=new RegExp("\\['"+topic.replace('.','\\.')+"','","g");
  const n=(week8Practice.match(re)||[]).length;
  if(n!==16)errors.push('Week8 practice '+topic+' must have 16 questions; found '+n);
+}
+// Week 11: enforce 35/15 original AP-style mix and four-choice answer integrity.
+const w11Current=context.week11CurrentQuestions(), w11Review=context.week11CumulativeQuestions();
+const w11Num=(list,topic)=>list.filter(q=>q[0]===topic).length;
+if(w11Current.length!==35||w11Review.length!==15)errors.push('Week11 bank must be exactly 35 current and 15 spaced-review MCQs');
+for(const [topic,expected] of [['2.10',14],['2.11',12],['2.12',9]]){
+ if(w11Num(w11Current,topic)!==expected)errors.push('Week11 current-topic '+topic+' distribution mismatch');
+}
+for(const [idx,q] of [...w11Current,...w11Review].entries()){
+ if(q.length!==7||!Array.isArray(q[4])||q[4].length!==4||!Number.isInteger(q[5])||q[5]<0||q[5]>3||!q[6])
+  errors.push('Week11 question '+(idx+1)+' has invalid four-choice answer schema');
 }
 // Week 10 requires sixteen original four-choice MCQs for each current topic.
 const week10Text=fs.readFileSync(path.join(root,'week10.js'),'utf8');
