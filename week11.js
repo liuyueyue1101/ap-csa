@@ -108,7 +108,7 @@ function buildTopic210(l){
   w11reveal('<div class="console-box">bonono</div><p>Every replacement removes one "a". Eventually indexOf("a") returns -1.</p>'),
   'Replacement text must not contain the search term in a way that recreates it.'],
  ['Failure mode: replacement does not make progress',
-  w11code(['String text="aaa";','while (text.indexOf("a") >= 0) {','    text=text.replace("a","a");','}'])+
+  w11code(['String text="aaa";','while (text.indexOf("a") >= 0) {','    int at=text.indexOf("a");','    text=text.substring(0,at)+"a"+text.substring(at+1);','}'])+
   '<p class="q">Would the loop stop if text never changes?</p>'+
   w11reveal('<p><b>No.</b> The condition stays true because the replacement does not remove any "a". A terminating algorithm must change the condition-relevant state.</p>'),
   'replace method here illustrates immutable returned String but not essential AP API; prefer not teach as required new method.'],
