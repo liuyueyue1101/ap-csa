@@ -2622,6 +2622,10 @@ if(!L){
  else if(L.id==='u2-8') deck.innerHTML=buildTopic28(L);
  else if(L.id==='u2-9') deck.innerHTML=buildTopic29(L);
  else if(L.id==='p-10') deck.innerHTML=buildWeek10Practice(L);
+ else if(L.id==='u2-10') deck.innerHTML=buildTopic210(L);
+ else if(L.id==='u2-11') deck.innerHTML=buildTopic211(L);
+ else if(L.id==='u2-12') deck.innerHTML=buildTopic212(L);
+ else if(L.id==='p-11') deck.innerHTML=buildWeek11Practice(L);
  else if(L.id==='p-1-7-1-9') deck.innerHTML=buildWeek5Practice(L);
  else if(L.id==='p-1-1-1-3') deck.innerHTML=buildEarlierPracticeBank(L);
  else if(L.id==='p-1-4-1-6') deck.innerHTML=buildEarlierPracticeBank(L);
