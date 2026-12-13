@@ -139,3 +139,128 @@ function buildTopic210(l){
   'CED 2.10.A.1: find/identify substrings, count matching substrings, reverse String. CSAwesome 2.10.1 while search/replace; 2.10.2 for/reverse; 2.10.3 Cats/Dogs challenge.',
   p);
 }
+
+function buildTopic211(l){
+ const p=[
+ ['Retrieve: one loop prints one row',
+  w11code(['for (int col=1; col<=4; col++) {','    System.out.print("*");','}','System.out.println();'])+
+  '<p class="q">How many stars appear on ONE line?</p>'+
+  w11reveal('<div class="console-box">****</div><p>A print statement stays on the same line; println moves to a new one.</p>'),
+  'Connect 2.8 counted iteration with console output.'],
+ ['How do we print MULTIPLE rows?',
+  '<p class="q">We already have the code to print one row. What should repeat to create three rows?</p>'+
+  '<div class="w11-nest"><div>OUTER: choose a row</div><div>INNER: print every star of that row</div><div>AFTER inner: move to next line</div></div>'+
+  w11reveal('<p>Put the one-row loop INSIDE an outer row loop. This is nested iteration.</p>'),
+  'Conceptual before presenting code.'],
+ ['A complete nested for pattern',
+  w11code(['for (int row=1; row<=3; row++) {','    for (int col=1; col<=4; col++) {','        System.out.print("*");','    }','    System.out.println();','}'])+
+  '<p class="q">How many lines and how many stars per line?</p>'+
+  w11reveal('<div class="console-box">****<br>****<br>****</div><p>3 outer iterations × 4 inner iterations.</p>'),
+  'Canonical CSAwesome 2.11 rectangle with changed counts.'],
+ ['The inner loop FINISHES before outer advances',
+  '<p class="q">Write the order of (row,col) pairs produced by 2 rows and 3 columns.</p>'+
+  '<div class="beat">'+w10trace(['order','row','col'],[['1','1','1'],['2','1','2'],['3','1','3'],['4','2','1'],['5','2','2'],['6','2','3']])+'</div>',
+  'CED 2.11.A.1 exact execution ordering; six rows of trace in one reveal.'],
+ ['Why does the inner loop start over?',
+  w11code(['for (int row=1; row<=2; row++) {','    for (int col=1; col<=3; col++) {','        System.out.print(col);','    }','    System.out.println();','}'])+
+  '<p class="q">Does the second row begin with col=1 or col=4?</p>'+
+  w11reveal('<div class="console-box">123<br>123</div><p>The inner for initializes <code>col=1</code> again for every new outer row.</p>'),
+  'Prevents failed reinitialization misconception.'],
+ ['Move println INSIDE the inner body',
+  w11code(['for (int row=1; row<=2; row++) {','    for (int col=1; col<=3; col++) {','        System.out.println("*");','    }','}'])+
+  '<p class="q">How does the shape change when each star uses println?</p>'+
+  w11reveal('<div class="console-box">*<br>*<br>*<br>*<br>*<br>*</div><p>Now there are six separate lines, not two rows of three stars.</p>'),
+  'A placement change yields distinct output.'],
+ ['Move println AFTER the entire outer loop',
+  w11code(['for (int row=1; row<=2; row++) {','    for (int col=1; col<=3; col++) {','        System.out.print("*");','    }','}','System.out.println();'])+
+  '<p class="q">Are the stars split into two visual rows?</p>'+
+  w11reveal('<div class="console-box">******</div><p>All six stars print continuously before the single newline.</p>'),
+  'Contrast newline placement.'],
+ ['Rectangular nested loops: multiply counts',
+  w11code(['for (int r=0; r<4; r++) {','    for (int c=0; c<5; c++) {','        System.out.print("#");','    }','}'])+
+  '<p class="q">How many times does the print statement execute?</p>'+
+  w11reveal(w11grid([['OUTER','4'],['INNER PER OUTER','5'],['PRINTS','20']])),
+  'Only rectangular (independent bounds) can multiply counts blindly.'],
+ ['What happens if the OUTER loop has zero trips?',
+  w11code(['for (int r=3; r<3; r++) {','    for (int c=0; c<5; c++) {','        System.out.print("#");','    }','}','System.out.print("Done");'])+
+  '<p class="q">Can the inner loop run even once?</p>'+
+  w11reveal('<div class="console-box">Done</div><p>The outer body is skipped, so the inner loop is never reached.</p>'),
+  'Empty range edge case.'],
+ ['An outer variable may control the INNER bound',
+  w11code(['for (int row=1; row<=4; row++) {','    for (int col=1; col<=row; col++) {','        System.out.print("*");','    }','    System.out.println();','}'])+
+  '<p class="q">Are all rows the same length?</p>'+
+  w11reveal('<div class="console-box">*<br>**<br>***<br>****</div><p>Inner iterations increase as the outer variable grows.</p>'),
+  'Triangular pattern not rectangular; boundary changes every outer iteration.'],
+ ['Trace a dependent INNER loop',
+  '<p class="q">For <code>col &lt;= row</code> with row=1 through 4, how many inner body executions happen per row?</p>'+
+  '<div class="beat">'+w10trace(['row','inner trips','cumulative prints'],[['1','1','1'],['2','2','3'],['3','3','6'],['4','4','10']])+'</div>',
+  'Triangular sum 1+2+3+4=10, not 4*4.'],
+ ['The row length can DECREASE instead',
+  w11code(['for (int row=4; row>=1; row--) {','    for (int col=0; col<row; col++) {','        System.out.print("*");','    }','    System.out.println();','}'])+
+  '<p class="q">What shape prints when outer counts downward?</p>'+
+  w11reveal('<div class="console-box">****<br>***<br>**<br>*</div><p>Four rows with lengths 4, 3, 2 and 1.</p>'),
+  'Reverse triangle and count same 10.'],
+ ['Use a conditional INSIDE the inner loop',
+  w11code(['for (int row=1; row<=3; row++) {','    for (int col=1; col<=3; col++) {','        if (row==col) System.out.print("X");','        else System.out.print(".");','    }','    System.out.println();','}'])+
+  '<p class="q">Where do diagonal Xs appear?</p>'+
+  w11reveal('<div class="console-box">X..<br>.X.<br>..X</div><p>Only cells whose row equals col print X.</p>'),
+  'Applications to grid-shaped output without introducing 2D arrays.'],
+ ['Two independent nested loops produce a rectangle',
+  w11code(['for (int row=1; row<=2; row++) {','    for (int col=1; col<=4; col++) {','        System.out.print(row);','    }','    System.out.println();','}'])+
+  '<p class="q">Which value changes slowly?</p>'+
+  w11reveal('<div class="console-box">1111<br>2222</div><p>row changes only after the inner loop completes.</p>'),
+  'Outer is slower-changing variable, inner changes each character.'],
+ ['Reversing the nesting changes output order',
+  w11code(['for (int col=1; col<=4; col++) {','    for (int row=1; row<=2; row++) {','        System.out.print(row);','    }','    System.out.println();','}'])+
+  '<p class="q">Does swapping loop positions preserve the prior output?</p>'+
+  w11reveal('<div class="console-box">12<br>12<br>12<br>12</div><p>No. Now there are four lines, with two characters on each line.</p>'),
+  'No false equivalence; nested loop order matters.'],
+ ['Nested while and for can work together',
+  w11code(['int row=1;','while (row<=2) {','    for (int col=1; col<=3; col++)','        System.out.print(row);','    System.out.println();','    row++;','}'])+
+  '<p class="q">Must nested loops always be the same kind?</p>'+
+  w11reveal('<div class="console-box">111<br>222</div><p>No. A while can contain a for; the execution rule is the same.</p>'),
+  'CED says nested iteration statements, not only nested for.'],
+ ['A common bug: update the wrong counter',
+  w11code(['for (int row=1; row<=2; row++) {','    for (int col=1; col<=3; row++) {','        System.out.print("*");','    }','}'])+
+  '<p class="q">Why will the inner loop fail to stop normally?</p>'+
+  w11reveal('<p><b>LOGIC ERROR.</b> <code>col</code> never changes, so the inner condition stays true. Java int overflow in row does not repair col; without intervention the loop keeps printing indefinitely.</p>'),
+  'The wrong update is row++, not col++; genuine infinite inner loop because col remains 1.'],
+ ['Variable scope: col is not available afterward',
+  w11code(['for (int row=1; row<=2; row++) {','    for (int col=1; col<=3; col++) {','        System.out.print("*");','    }','    System.out.println(col);','}'])+
+  '<p class="q">Does this compile? Where was col declared?</p>'+
+  w11reveal('<p><b>COMPILATION ERROR.</b> The inner for header declares col within that loop; col is not in scope after its closing brace.</p>'),
+  'Return to 2.8 scope.'],
+ ['Practice — rectangular nested output',
+  w11code(['for (int r=1; r<=2; r++) {','    for (int c=1; c<=3; c++)','        System.out.print(r+c);','    System.out.println();','}'])+
+  '<p class="q">What prints in the first and second rows?</p>'+
+  w11reveal('<div class="console-box">234<br>345</div><p>The expression is evaluated with the current row and col in each inner iteration.</p>'),
+  'Arithmetic-based nested traversal, not a plain star pattern.'],
+ ['Practice — variable inner bound',
+  w11code(['int count=0;','for (int i=1; i<=5; i++) {','    for (int j=1; j<i; j++) {','        count++;','    }','}','System.out.println(count);'])+
+  '<p class="q">Why is the answer NOT 25?</p>'+
+  w11reveal('<div class="console-box">10</div><p>The inner body runs 0,1,2,3,4 times; sum=10.</p>'),
+  'Dependent inner limit. One trace yields 10.'],
+ ['Coding challenge — Java triangle printer',
+  '<p class="practice-kicker">WRITE COMPLETE JAVA · 10 MINUTES</p>'+
+  '<div class="w10-tasks"><p>Create class <code>TrianglePrinter</code>.</p><p>Write <code>public static void draw(int rows)</code> using nested loops.</p><p>On line r, print exactly r copies of <code>#</code>. After each line, print a newline.</p><p>In main call draw(4). Then test draw(0) and draw(1).</p></div>',
+  'Challenge prompt has no solution. Requires 2.11.A nested iteration.'],
+ ['Review — TrianglePrinter.java',
+  '<p class="q">Reveal only after compiling and testing your own method.</p>'+
+  w11reveal(w11code(['public class TrianglePrinter {','  public static void draw(int rows) {','    for(int r=1; r<=rows; r++){','      for(int c=1; c<=r; c++){','        System.out.print("#");','      }','      System.out.println();','    }','  }','  public static void main(String[] args) {','    draw(4);','  }','}'],true)+
+  '<div class="console-box">#<br>##<br>###<br>####</div><p>For rows=0, the outer loop has zero iterations.</p>'),
+  'Compilable reference, zero and one row test.'],
+ ['CSAwesome Turtle snowflake extension',
+  '<p class="q">Use the linked CSAwesome Turtle environment to draw a polygon repeatedly, turning between polygons. Which loop controls the individual sides, and which controls the number of polygons?</p>'+
+  '<div class="w11-nest"><div>OUTER: number of polygons</div><div>INNER: sides per polygon</div></div>'+
+  '<p class="scope-note">Turtle is an external library, not part of plain Java.</p>',
+  'Directly aligned to CSAwesome 2.11.1/2.11.2 extension.'],
+ ['Exit diagnosis — predict what really repeats',
+  '<p class="q">Why is an inner for initialized each time the outer body starts? Which loop must finish before row changes? What changes for a triangular pattern?</p>',
+  'Teacher: inner reinitializes; inner finishes first; bound depends on outer variable.'],
+ ['Topic 2.11 references and homework',resources(l.resources),
+  'Exact CSAwesome chapter, Turtle snowflakes and official CED 2.11.A.']
+ ];
+ return w11pages(l,'2.11','Nested<br>Iteration','An inner loop completes before the outer loop advances.',
+  'CED 2.11.A.1 inner completes before next outer iteration. CSAwesome 2.11 rectangular output, nested Turtle loops and triangle/snowflakes extension.',
+  p);
+}
