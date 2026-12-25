@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson - AP CSA</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<main id="main" class="bleed"></main>
+<script src="assets/js/registry.js"></script>
+<script src="assets/js/java.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/memory.js"></script>
+<script src="assets/js/widgets.js"></script>
+<script src="assets/js/viz.js"></script>
+<script src="content/catalog.js"></script>
+<script src="assets/js/player.js"></script>
+<script>
+(function () {
+  var A = window.APCSA, id = A.param('lesson') || 'u3-1', m = /^u(\d)-(.+)$/.exec(id), main = document.getElementById('main');
+  A.load(m && /^\d+$/.test(m[2]) ? 'content/unit' + m[1] + '/' + m[1] + '-' + m[2] + '.js' : 'content/more/' + id.replace(/[^\w-]/g, '') + '.js')
+    .then(function () { A.player(id, main); })
+    .catch(function () { main.replaceChildren(A.h('div.scene', A.h('h1', 'This lesson does not exist'), A.h('p', 'Pick one from the list.'), A.link('Home', 'index.html', 'main'))); });
+})();
+</script>
+</body>
+</html>

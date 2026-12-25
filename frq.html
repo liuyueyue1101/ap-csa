@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRQ lab - AP CSA</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<main id="main"></main>
+<script src="assets/js/registry.js"></script>
+<script src="assets/js/java.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/memory.js"></script>
+<script src="assets/js/widgets.js"></script>
+<script src="assets/js/viz.js"></script>
+<script src="assets/js/runner.js"></script>
+<script src="assets/js/frqview.js"></script>
+<script src="assets/js/real.js"></script>
+<script src="content/catalog.js"></script>
+<script>
+(function (A) {
+  var h = A.h, id = A.param('q'), main = document.getElementById('main'), T = A.FRQ_TYPE; A.frame('frq.html');
+  if (id && A.cat.frqs.some(function (f) { return f.id === id; })) { A.load('content/frq/' + id + '.js').then(function () { A.frqLab(A.frqs[id], main); }); return; }
+  var R = A.store.get('frq-results', {}), W = { 1: 'w-frq1', 2: 'w-frq2', 3: 'w-frq3', 4: 'w-frq4' };
+  A.mount(h('h1', 'FRQ lab'), h('p.lead', 'The four free-response questions are 45 percent of the score, and you know in advance what kind of question each one is. Learn the form, then practice it with a clock.'),
+    [1, 2, 3, 4].map(function (t) { var w = A.cat.lessons.find(function (l) { return l.id === W[t]; }); return h('section.unit', h('h2', 'Question ' + t + ': ' + T[t][0]), h('p', T[t][1] + ' points. ' + { 1: 'Write two methods, or a constructor and a method. Part A needs a loop and conditions, part B works with a String.', 2: 'Write a complete class from a description and a table of examples.', 3: 'Write one method that filters, changes or summarizes a list of objects.', 4: 'Write one method that walks through a grid.' }[t]),
+      h('ul.sets', w && h('li', h('a.set', { href: w.url }, h('b', w.title), h('span', 'Workshop: how this question works and where the points are'), h('span.num', w.mins + ' minutes'), h('span'))), A.cat.frqs.filter(function (f) { return f.type === t; }).map(function (f) { var r = R[f.id], p = r ? r.pts.reduce(function (a, b) { return a + b; }, 0) : 0; return h('li', h('a.set', { href: 'frq.html?q=' + f.id }, h('b', f.title), h('span', f.about), h('span.num', r ? p + ' of ' + T[t][1] + ' points' : T[t][2] + ' minutes'), h('span.meter', h('i' + (p / T[t][1] >= .8 ? '.good' : ''), { style: 'width:' + p / T[t][1] * 100 + '%' })))); }))); }),
+    h('section.unit', h('h2', 'Real questions from College Board'), h('p', 'Save these for the weeks in which the schedule asks for them. The sample and the questions of 2026 have exactly the form of your exam. The other two years test the same topics, but every question has 9 points, and the questions about lists and grids have two parts.'), A.realList()));
+})(window.APCSA);
+</script>
+</body>
+</html>

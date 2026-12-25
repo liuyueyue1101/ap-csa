@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock exams - AP CSA</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<main id="main"></main>
+<script src="assets/js/registry.js"></script>
+<script src="assets/js/java.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/memory.js"></script>
+<script src="assets/js/widgets.js"></script>
+<script src="assets/js/viz.js"></script>
+<script src="assets/js/runner.js"></script>
+<script src="assets/js/frqview.js"></script>
+<script src="assets/js/exam.js"></script>
+<script src="content/catalog.js"></script>
+<script src="content/plan.js"></script>
+<script src="assets/js/plan.js"></script>
+<script src="assets/js/real.js"></script>
+<script>
+(function (A) {
+  var h = A.h, id = A.param('exam'), main = document.getElementById('main');
+  if (/^[1-4]$/.test(id || '')) {
+    main.className = 'bleed';
+    A.load('content/exams/exam-' + id + '.js').then(function () { return Promise.all(A.exams[id].frq.map(function (f) { return A.load('content/frq/' + f + '.js'); })); }).then(function () { A.exam1(id, main); }).catch(function (e) { main.replaceChildren(h('div.plainp', h('h1', 'This exam could not be loaded'), h('p', e.message), A.link('All exams', 'exam.html'))); });
+    return;
+  }
+  A.frame('exam.html'); var R = A.store.get('exam-results', {});
+  function when(id) { var d = A.plan.when('exam-' + id + '/1'); return d === null ? 'no longer in your plan, because of the weeks off' : 'planned for the week of ' + A.fmtDay(d, { month: 'long', day: 'numeric' }); }
+  main.replaceChildren(h('h1', 'Mock exams'), h('p.lead', 'Four complete exams, same size and same clock as the real one. Take them in order, about two weeks apart: a mock without a careful review afterwards is wasted.'),
+    h('ul.exams', A.cat.exams.map(function (e) { var r = R[e.id], open = A.store.get('exam-' + e.id, null); return h('li', h('a', { href: 'exam.html?exam=' + e.id }, h('b', e.title), h('span', r && r.t !== null ? Math.round(r.t) + ' of 100, about AP ' + r.ap : r && r.ok !== null ? 'Section I: ' + r.ok + ' of 42' : open && open.stage !== 'start' ? 'started' : when(e.id)), h('span.num', r ? A.fmtDay(r.d) : ''), h('span.btn', r && r.t !== null ? 'See the result' : open && open.stage !== 'start' ? 'Continue' : 'Open'))); })),
+    h('section.unit', h('h2', 'What the real exam looks like'), A.block({ table: [['Part', 'Questions', 'Time', 'Weight'], ['Section I', '42 multiple choice, 4 options each', '90 minutes', '55%'], ['Break', '', '10 minutes', ''], ['Section II, question 1', 'Methods and control structures, 7 points', '', ''], ['Section II, question 2', 'Class design, 7 points', '', ''], ['Section II, question 3', 'Data analysis with ArrayList, 5 points', '', ''], ['Section II, question 4', '2D array, 6 points', '90 minutes together', '45%']] }), h('p', 'Wednesday, May 12, 2027, in the afternoon session, fully digital in the Bluebook app. The Java Quick Reference is on the screen all the time.')),
+    h('section.unit', h('h2', 'Real questions from College Board'), h('p', 'These are the originals. The schedule tells you when to use them. Work with a timer and score your answers with the official guide. The sample and the questions of 2026 have exactly the form of your exam. The other two years are longer, with 9 points for every question.'), A.realList(), A.realMcq()));
+})(window.APCSA);
+</script>
+</body>
+</html>

@@ -2,9 +2,11 @@
 
 ## Delivery cadence
 
-- 3 teaching lessons + 1 practice session per week.
-- Sessions are labeled by sequence, not fixed weekdays, so training/travel interruptions can shift the schedule without creating a missed-day problem.
-- Student completion is tracked separately from whether materials are ready.
+- Four sessions per week, about an hour each and up to 90 minutes from the first mock exam on, plus five minutes of review every day. The first week of the plan has five sessions, because it begins with the tests for Units 1 and 2.
+- Warm-up, Unit 1 and Unit 2: 3 teaching lessons + 1 practice session per week.
+- From Unit 3 on, the plan is in `content/plan.js` and on the schedule page: 20 weeks from December 28, 2026 to the exam on May 12, 2027. New topics end in the
+  middle of March, two weeks before the latest good date (March 28). One week is free for catching up. If a week is taken off, the plan drops that free week first, then one week of repetition, then mock exam 3, then the other week of repetition, then mock exam 4.
+- Sessions are labeled by sequence, not fixed weekdays, so training/travel interruptions can shift the schedule without creating a missed-day problem. The schedule page compares the finished sessions with the plan.
 
 ## Phase 1 — Foundation warm-up
 
@@ -21,13 +23,17 @@ The site covers every required topic in the four-unit College Board framework:
 3. **Class Creation** — 10–18% of MCQ
 4. **Data Collections** — 30–40% of MCQ
 
-Every three teaching lessons are followed by a practice session. Practice sessions emphasize retrieval, tracing, debugging, writing code, and error logging instead of adding new content.
+Units 1 and 2 are slides; every three teaching lessons are followed by a practice session. Practice sessions emphasize retrieval, tracing, debugging, writing code, and error logging instead of adding new content.
+
+Units 3 and 4 are interactive: one lesson for each of the 26 topics, in which the student predicts, repairs, orders and writes code that runs in the page. Together they teach all 113 essential knowledge statements of the two units; `scripts/content-check.cjs` compares them with the official list. (`curriculum-coverage.json` covers Units 1 and 2.)
+
+Practice for every unit: 20 sets of multiple-choice questions with a timed test for each unit, 19 kinds of speed drills with new numbers every time, and 8 free-response questions with tests and a scoring guide.
 
 Inheritance is retained only as optional enrichment because it is not a core unit in the current four-unit AP CSA framework.
 
 ## Phase 3 — Exam mode
 
-Eight weeks focus on MCQ analysis, the four FRQ types, timed sections, error repair, Bluebook familiarity, Java Quick Reference familiarity, and pacing.
+Seven weeks, from March 22 on: four full mock exams with the size, the clock, the mix of units and skills and the points of the real one, each followed by a repair session; workshops for multiple choice, typical traps and each free-response question; the official free-response questions of 2025 and 2026 under time; the test preview in Bluebook.
 
 ## Free resources embedded in lessons
 
@@ -40,7 +46,8 @@ Eight weeks focus on MCQ analysis, the four FRQ types, timed sections, error rep
 ## Design principles
 
 - Student-facing materials are in English.
-- Each teaching lesson uses retrieval → mental model → guided explanation → code/model → think question → hands-on activity → AP connection → resources → exit check → homework.
-- Each practice session uses retrieval → trace → debug → write → AP-style reasoning → error log → exit check.
+- In Units 1 and 2, each teaching lesson uses retrieval → mental model → guided explanation → code/model → think question → hands-on activity → AP connection → resources → exit check → homework.
+- In Units 3 and 4, a lesson has 5 to 11 short scenes. Each one shows one idea and asks the student to do something with it. Missed questions come back in the daily review after 1, 3, 7, 16 and 35 days.
+- In Units 1 and 2, each practice session uses retrieval → trace → debug → write → AP-style reasoning → error log → exit check.
 - Teacher Notes can be toggled during presentation.
 - Slides are one-screen-at-a-time and support keyboard navigation and fullscreen mode.

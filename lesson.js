@@ -5,8 +5,8 @@ const L=D.lessons.find(x=>x.id===id)||D.optional.find(x=>x.id===id);
 const deck=document.querySelector('#deck');
 let i=0;
 const progressKey='apcsa-progress';
-const legacyProgressKey='oscar-apcsa-progress';
-if(!localStorage.getItem(progressKey)&&localStorage.getItem(legacyProgressKey)) localStorage.setItem(progressKey,localStorage.getItem(legacyProgressKey));
+const legacyProgressKey=Object.keys(localStorage).find(k=>/-apcsa-progress$/.test(k));
+if(legacyProgressKey&&!localStorage.getItem(progressKey)) localStorage.setItem(progressKey,localStorage.getItem(legacyProgressKey));
 const studentKey='apcsa-student-name';
 function studentName(){return localStorage.getItem(studentKey)?.trim()||'Student';}
 function getProgress(){return new Set(JSON.parse(localStorage.getItem(progressKey)||'[]'));}

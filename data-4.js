@@ -97,39 +97,5 @@ for(const [id,changes] of Object.entries(WEEK11_OVERRIDES)){
  Object.assign(entry,changes);
 }
 
-addWeek(3,"Unit 3",[["3.1","Abstraction and Program Design"],["3.2","Impact of Program Design"],["3.3","Anatomy of a Class"]]);
-addWeek(3,"Unit 3",[["3.4","Constructors"],["3.5","Methods: How to Write Them"],["3.6","Methods: Passing and Returning References of an Object"]]);
-addWeek(3,"Unit 3",[["3.7","Class Variables and Methods"],["3.8","Scope and Access"],["3.9","this Keyword"]]);
-addWeek(4,"Unit 4",[["4.1","Ethical and Social Issues Around Data Collection"],["4.2","Introduction to Using Data Sets"],["4.3","Array Creation and Access"]]);
-addWeek(4,"Unit 4",[["4.4","Array Traversals"],["4.5","Implementing Array Algorithms"],["4.6","Using Text Files"]]);
-addWeek(4,"Unit 4",[["4.7","Wrapper Classes"],["4.8","ArrayList Methods"],["4.9","ArrayList Traversals"]]);
-addWeek(4,"Unit 4",[["4.10","Implementing ArrayList Algorithms"],["4.11","2D Array Creation and Access"],["4.12","2D Array Traversals"]]);
-addWeek(4,"Unit 4",[["4.13","Implementing 2D Array Algorithms"],["4.14","Searching Algorithms"],["4.15","Sorting Algorithms"]]);
-addWeek(4,"Unit 4",[["4.16","Recursion"],["4.17","Recursive Searching and Sorting"],["Unit 4 Synthesis","Data Collections Synthesis"]]);
-const examWeeks=[
- ["Code Tracing Bootcamp","Error Analysis Bootcamp","Equivalent Code & Conditions"],
- ["MCQ Patterns — Objects, Methods & Strings","MCQ Patterns — Selection & Iteration","MCQ Patterns — Data Collections"],
- ["FRQ 1 — Methods & Control Structures","FRQ 1 — String Methods","FRQ 1 — Timed Practice"],
- ["FRQ 2 — Class Design: State","FRQ 2 — Class Design: Behavior","FRQ 2 — Timed Practice"],
- ["FRQ 3 — ArrayList Data Analysis","FRQ 3 — Mutation & Removal","FRQ 3 — Timed Practice"],
- ["FRQ 4 — 2D Array Traversal","FRQ 4 — 2D Array Algorithms","FRQ 4 — Timed Practice"],
- ["Full Timed MCQ — 42 Questions","Full Timed FRQ — 4 Questions","Error Repair Workshop"],
- ["Digital Exam & Bluebook Rehearsal","Java Quick Reference & Pacing","Final Weak-Area Repair"]
-];
-function examLesson(title,label){
- const timed=/Timed|Full/.test(title), blue=/Bluebook/.test(title), error=/Error/.test(title);
- const model=blue?"Exam familiarity reduces avoidable cognitive load: know the interface before exam day.":error?"Every missed question is evidence about a failure mode that can be repaired.":timed?"Timed practice is useful only when followed by careful analysis of errors and pacing.":"AP success combines accurate tracing, specification reading, Java fluency, and deliberate checking.";
- return {id:`r-${seq}`,kind:"lesson",phase:"Exam Mode",unit:5,apTopic:"Exam Prep",title,subtitle:"AP CSA Exam Preparation",model,
- points:["Attempt before reviewing.","Explain every miss in the Error Log.","Separate concept errors, reading errors, Java errors, algorithm errors, and time-pressure errors."],code:"",
- think:`What is the most likely way a careful student could still lose points on “${title}”?`,
- activity:timed?`Complete a timed set focused on ${title}, then spend at least as long reviewing every miss and slow item.`:`Complete a focused drill on ${title}; verbalize reasoning before checking the answer.`,
- homework:"Repair one recurring weakness from today's Error Log with two fresh examples.",resources:R.exam,
- apConnection:"Direct preparation for the current fully digital AP CSA exam: 42 MCQ in 90 minutes and 4 FRQs in 90 minutes.",sequence:seq++,week,sessionInWeek:label};
-}
-examWeeks.forEach((titles,idx)=>{
- const labels=["Lesson A","Lesson B","Lesson C"],made=[];
- titles.forEach((t,i)=>{const l=examLesson(t,labels[i]);D.lessons.push(l);made.push(l);});
- D.lessons.push({id:`p-exam-${idx+1}`,kind:"practice",phase:"Exam Mode",unit:5,apTopic:"Practice",title:`Exam Practice ${idx+1}`,subtitle:"Mixed timed practice + Error Log",covers:made.map(x=>x.title),resources:R.exam,sequence:seq++,week,sessionInWeek:"Practice"});
- week++;
-});
+/* Unit 3, Unit 4 and the exam preparation live in content/ (see content/README.md) */
 })();

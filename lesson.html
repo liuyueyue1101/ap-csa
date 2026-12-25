@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Lesson • AP CSA Foundations</title>
 <link rel="stylesheet" href="styles.css?v=20261212week11a"/>
+<script>
+/* Unit 3, Unit 4 and the exam weeks have new pages: old links lead there */
+(function(){
+ var id=new URLSearchParams(location.search).get('id')||'',to=/^u[34]-\d+$/.test(id)?'learn.html?lesson='+id:/^(u4-unit|p-(1[2-9]|20)$)/.test(id)?'practice.html':/^(r-\d|p-exam)/.test(id)?'exam.html':'';
+ if(to)location.replace(to);
+})();
+</script>
 </head>
 <body class="deckbody">
   <div class="backhome"><a href="index.html">← Course</a></div>

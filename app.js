@@ -1,131 +1,21 @@
-const D=window.COURSE_DATA;
-const lessons=D.lessons;
-const doneKey='apcsa-progress';
-const legacyDoneKey='oscar-apcsa-progress';
-if(!localStorage.getItem(doneKey) && localStorage.getItem(legacyDoneKey)) localStorage.setItem(doneKey,localStorage.getItem(legacyDoneKey));
-const studentKey='apcsa-student-name';
-const getStudentName=()=>localStorage.getItem(studentKey)?.trim()||'';
-const getDone=()=>new Set(JSON.parse(localStorage.getItem(doneKey)||'[]'));
-const saveDone=s=>localStorage.setItem(doneKey,JSON.stringify([...s]));
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-const phaseOrder=['Foundation','Unit 1','Unit 2','Unit 3','Unit 4','Exam Mode'];
-
-function firstIncomplete(done){
-  return lessons.find(x=>!done.has(x.id)) || lessons[lessons.length-1];
-}
-function phaseLabel(phase){
-  if(phase==='Foundation') return 'Foundation warm-up';
-  if(phase==='Exam Mode') return 'Exam mode';
-  const n=phase.split(' ')[1];
-  return `${phase} · ${D.units[n]?.title||''}`;
-}
-function renderNav(){
-  const done=getDone();
-  const current=firstIncomplete(done);
-  const q=(document.querySelector('#navSearch').value||'').trim().toLowerCase();
-  const nav=document.querySelector('#courseNav');
-  nav.innerHTML='';
-
-  phaseOrder.forEach(phase=>{
-    const phaseLessons=lessons.filter(x=>x.phase===phase);
-    if(!phaseLessons.length) return;
-    const phaseMatches=!q || phaseLessons.some(x=>(x.title+' '+x.apTopic+' '+x.subtitle).toLowerCase().includes(q));
-    if(!phaseMatches) return;
-
-    const group=document.createElement('section');
-    group.className='nav-group';
-    const isCurrentPhase=current.phase===phase;
-    const head=document.createElement('button');
-    head.className='nav-group-head'+(isCurrentPhase?' current':'');
-    head.innerHTML=`<span class="chev">${isCurrentPhase||q?'▾':'▸'}</span><span>${esc(phaseLabel(phase))}</span><span class="nav-count">${phaseLessons.filter(x=>done.has(x.id)).length}/${phaseLessons.length}</span>`;
-    group.appendChild(head);
-
-    const body=document.createElement('div');
-    body.className='nav-group-body';
-    if(!isCurrentPhase&&!q) body.hidden=true;
-    const weeks=[...new Set(phaseLessons.map(x=>x.week))];
-
-    weeks.forEach(w=>{
-      const wl=phaseLessons.filter(x=>x.week===w);
-      const matches=!q||wl.some(x=>(x.title+' '+x.apTopic+' '+x.subtitle).toLowerCase().includes(q));
-      if(!matches) return;
-      const week=document.createElement('div');
-      week.className='nav-week';
-      const open=isCurrentPhase && current.week===w || q;
-      const wh=document.createElement('button');
-      wh.className='nav-week-head'+(current.week===w?' current':'');
-      wh.innerHTML=`<span class="chev">${open?'▾':'▸'}</span><span>Week ${w}</span>`;
-      const list=document.createElement('div');
-      list.className='nav-lessons';
-      list.hidden=!open;
-      wl.forEach(x=>{
-        if(q && !(x.title+' '+x.apTopic+' '+x.subtitle).toLowerCase().includes(q)) return;
-        const a=document.createElement('a');
-        a.href=`lesson.html?id=${encodeURIComponent(x.id)}`;
-        a.className='nav-lesson'+(x.id===current.id?' active':'')+(done.has(x.id)?' complete':'');
-        a.innerHTML=`<span class="lesson-status">${done.has(x.id)?'✓':x.id===current.id?'→':'○'}</span><span><b>${esc(x.title)}</b><small>${esc(x.sessionInWeek)} · ${esc(x.apTopic)}</small></span>`;
-        list.appendChild(a);
-      });
-      wh.onclick=()=>{list.hidden=!list.hidden;wh.querySelector('.chev').textContent=list.hidden?'▸':'▾';};
-      week.append(wh,list); body.appendChild(week);
-    });
-    head.onclick=()=>{body.hidden=!body.hidden;head.querySelector('.chev').textContent=body.hidden?'▸':'▾';};
-    group.appendChild(body); nav.appendChild(group);
-  });
-}
-function renderMain(){
-  const done=getDone(), current=firstIncomplete(done);
-  const doneCount=done.size;
-  document.querySelector('#progressText').textContent=`${doneCount} / ${lessons.length} completed`;
-  document.querySelector('#progressFill').style.width=`${Math.round(doneCount/lessons.length*100)}%`;
-  document.querySelector('#todayLabel').textContent=phaseLabel(current.phase).toUpperCase();
-  document.querySelector('#currentTitle').textContent='Continue learning';
-
-  const cp=document.querySelector('#continuePanel');
-  cp.innerHTML=`
-    <div class="continue-copy">
-      <p class="lesson-kicker">Week ${current.week} · ${esc(current.sessionInWeek)} · ${esc(current.apTopic)}</p>
-      <h2>${esc(current.title)}</h2>
-      <p>${esc(current.subtitle||'')}</p>
-      <div class="continue-actions">
-        <a class="primary-action" href="lesson.html?id=${encodeURIComponent(current.id)}">Start lesson <span>→</span></a>
-        <span class="muted">Continue in sequence; weekdays can move.</span>
-      </div>
-    </div>`;
-
-  document.querySelector('#weekTitle').textContent=`Week ${current.week} · ${phaseLabel(current.phase)}`;
-  const list=document.querySelector('#currentWeekList');
-  const weekLessons=lessons.filter(x=>x.week===current.week);
-  list.innerHTML=weekLessons.map((x,idx)=>`
-    <a class="lesson-row ${done.has(x.id)?'done':''} ${x.id===current.id?'current':''}" href="lesson.html?id=${encodeURIComponent(x.id)}">
-      <span class="row-index">${done.has(x.id)?'✓':String(idx+1).padStart(2,'0')}</span>
-      <span class="row-main"><b>${esc(x.title)}</b><small>${esc(x.sessionInWeek)} · ${esc(x.apTopic)}</small></span>
-      <span class="row-arrow">→</span>
-    </a>`).join('');
-}
-function renderResources(){
- const core=[
-  ['Official AP CSA Course & Exam Description',D.resources.ced,'Official'],
-  ['AP CSA exam page & current format',D.resources.exam,'Official'],
-  ['CSAwesome2 — free curriculum',D.resources.csawesome,'Free course'],
-  ['Current-framework video tutorials',D.resources.codehs,'Free video'],
-  ['Official 2026 released FRQs',D.resources.frq2026,'Official practice'],
-  ['Past FRQs & scoring information',D.resources.frq,'Official practice'],
-  ['Bluebook',D.resources.bluebook,'Official'],
-  ['Java Quick Reference / reference information',D.resources.reference,'Official']
- ];
- document.querySelector('#resourcesList').innerHTML=core.map(r=>`<a class="plain-resource" target="_blank" rel="noopener" href="${r[1]}"><span><b>${esc(r[0])}</b><small>${r[2]}</small></span><span>↗</span></a>`).join('');
-}
-function init(){
-  renderNav(); renderMain(); renderResources();
-  const studentInput=document.querySelector('#studentNameInput');
-  studentInput.value=getStudentName();
-  studentInput.addEventListener('change',()=>localStorage.setItem(studentKey,studentInput.value.trim()));
-  document.querySelector('#navSearch').addEventListener('input',renderNav);
-  document.querySelector('#showResources').onclick=()=>{document.querySelector('#resourcesDrawer').hidden=false;document.querySelector('#resourcesDrawer').scrollIntoView({behavior:'smooth'});};
-  document.querySelector('#closeResources').onclick=()=>document.querySelector('#resourcesDrawer').hidden=true;
-  document.querySelector('#markReset').onclick=()=>{if(confirm('Clear completion marks saved in this browser?')){localStorage.removeItem(doneKey);renderNav();renderMain();}};
-  document.querySelector('#mobileMenu').onclick=()=>document.querySelector('#sidebar').classList.toggle('open');
-}
-init();
+/* app.js - home page: the track, the next session, all lessons */
+(function (A) {
+  'use strict';
+  const h = A.h, P = A.plan, C = A.cat, main = document.getElementById('main'), s = P.status(), next = s.next, nm = A.name(); A.frame('index.html');
+  const U = { 1: 'Using Objects and Methods', 2: 'Selection and Iteration', 3: 'Class Creation', 4: 'Data Collections' }, has = A.progress.has, nextLesson = C.lessons.find(l => !l.old && l.unit < 9 && !has(l.id));
+  const lane = u => { const ls = C.lessons.filter(l => l.unit === u && l.topic); return h('div.lane', h('div.lane-n', h('b', String(u)), h('span', U[u])), h('div.tcells', ls.map(l => { const on = nextLesson && l.id === nextLesson.id, done = u < 3 || has(l.id); return h('a.tcell' + (done ? '.done' : '') + (on ? '.on' : ''), { href: l.url, title: l.topic + ' ' + l.title + (done ? ' (done)' : ''), 'aria-label': l.topic + ' ' + l.title + (done ? ', done' : on ? ', next' : '') }, on && A.creature(A.creatureName(), A.stage()), h('span', l.topic)); }))); };
+  const item = i => h('li' + (i.done ? '.done' : ''), h('a', Object.assign({ href: i.url || 'schedule.html' }, /^http/.test(i.url || '') ? { target: '_blank', rel: 'noopener' } : {}), i.t), h('span.num', i.m + ' min'));
+  const due = A.review.due().length, D = A.store.get('drills', {}), learned = C.drills.filter(d => +d.t[0] < 3 || has('u' + d.t.replace('.', '-'))), pick = learned.filter(d => !D[d.id] || D[d.id].m !== 'gold'), drill = pick.length ? pick[A.day() % pick.length] : null, first = next && (next.items.find(i => !i.done) || next.items[0]);
+  const row = l => h('li' + (has(l.id) ? '.done' : ''), h('span.tick', has(l.id) ? A.icon('check') : ''), h('a', { href: l.url }, l.topic && h('b', l.topic), ' ' + l.title), !l.old && h('span.num', l.mins + ' min'));
+  const list = u => h('ol.les', C.lessons.filter(l => l.unit === u).map(row)), [k, say] = P.say(s);
+  const low = t => (nm ? nm + ', ' + t.charAt(0).toLowerCase() + t.slice(1) : t);
+  const hero = s.daysLeft > 0 ? [A.plural(s.daysLeft, 'day') + ' to the exam', low(s.started ? say : 'Units 1 and 2 are behind you. ' + say), first && first.url && A.link('Start: ' + first.t, first.url, 'go')]
+    : s.daysLeft === 0 ? ['Exam day', low('It starts in the afternoon. Bring the charged device and its power cord. Take the easy points first.'), A.link('Read the trap list once', 'learn.html?lesson=w-traps&s=1', 'go')]
+    : ['The exam is over', low('Well done. The scores come out in July.'), null];
+  main.replaceChildren(h('div.hero', h('div', h('h1', hero[0]), h('p.lead', hero[1])), hero[2] && h('div.bar', hero[2])),
+    h('div.trackw', h('div.trk', [1, 2, 3, 4].map(lane)), h('div.finish', h('span', 'May 12'))),
+    h('div.home2', h('section', h('h2', next ? 'Next session' : 'Everything is done'), next && h('p.quiet', next.w.t + ', about ' + next.m + ' minutes'), next && h('ul.todo', next.items.map(item)), h('p', h('a', { href: 'schedule.html' }, 'Whole schedule'))), h('section', h('h2', 'Five minutes a day'), h('ul.todo', h('li', due ? h('a', { href: 'practice.html?review=1' }, 'Review ' + A.plural(due, 'missed question')) : h('span', 'No missed questions to review today'), h('span.num', due ? Math.max(3, Math.round(due * 1.2)) + ' min' : '')), drill && h('li', h('a', { href: 'practice.html?drill=' + drill.id }, 'Speed drill: ' + drill.name), h('span.num', '5 min'))), h('p', h('a', { href: 'practice.html' }, 'All practice')))),
+    h('section.unit', h('h2', 'Unit 3: ' + U[3]), list(3)), h('section.unit', h('h2', 'Unit 4: ' + U[4]), list(4)), h('section.unit', h('h2', 'Exam workshops'), h('ol.les', C.lessons.filter(l => l.unit === 9).map(row))),
+    h('section.unit', h('h2', 'Units 1 and 2'), h('p', 'Finished before this plan. The ', h('a', { href: 'practice.html?set=1t' }, 'Unit 1 test'), ' and the ', h('a', { href: 'practice.html?set=2t' }, 'Unit 2 test'), ' show which topics need another look.'), h('details', h('summary', 'Unit 1: ' + U[1]), list(1)), h('details', h('summary', 'Unit 2: ' + U[2]), list(2)), h('details', h('summary', 'First steps'), list(0))),
+    h('footer.foot', h('a', { href: 'parents.html' }, 'For parents'), h('a', { href: 'https://apcentral.collegeboard.org/courses/ap-computer-science-a/exam', target: '_blank', rel: 'noopener' }, 'Official exam page'), h('a', { href: 'https://apcentral.collegeboard.org/media/pdf/ap-computer-science-a-course-and-exam-description.pdf', target: '_blank', rel: 'noopener' }, 'Course description (PDF)'), h('a', { href: 'https://runestone.academy/ns/books/published/csawesome2/csawesome2.html', target: '_blank', rel: 'noopener' }, 'CSAwesome textbook'), h('a', { href: 'https://bluebook.collegeboard.org/students', target: '_blank', rel: 'noopener' }, 'Bluebook')));
+})(window.APCSA);

@@ -1,0 +1,6 @@
+The fonts in this folder are licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org). They are unmodified Latin subsets served by Google Fonts.
+
+archivo.woff2               Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+atkinson-next*.woff2        Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)
+jetbrains-mono.woff2        Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
