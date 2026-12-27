@@ -3,7 +3,7 @@
  */
 (function (A) {
   'use strict';
-  const h = A.h, W = A.W = {}, once = o => { let u = false; return ok => { if (!u) { u = true; if (o.done) o.done(ok); } }; };
+  const h = A.h, W = A.W = {}, once = o => { let u = false; return (ok, k) => { if (!u) { u = true; if (o.done) o.done(ok, k); } }; };
   const fbBox = () => h('div.feedback', { 'aria-live': 'polite' });
   const say = (box, ok, html) => { box.className = 'feedback show ' + (ok ? 'yes' : 'no'); box.replaceChildren(A.icon(ok ? 'check' : 'x'), h('div', { html })); };
   const files = f => h('div.files', Object.entries(f).map(([n, t]) => h('figure', h('figcaption', n), h('pre', t))));
@@ -69,7 +69,7 @@
     o = o || {}; const fin = once(o), t0 = Date.now(), order = A.optionOrder(q, o.seed), right = A.rightIndex(q), fb = fbBox(), codey = x => /\n/.test(x) || /^```/.test(x); let first = true, solved = false;
     const opts = order.map((k, i) => { const x = q.o[k], b = h('button.opt', { type: 'button', onclick: () => pick(k, b) }, h('span.let', 'ABCD'[i]), codey(x) ? A.code(x.replace(/^```\n?/, ''), { nonum: 1 }) : h('span', { html: A.inline(x) })); return b; });
     function pick(k, b) {
-      if (solved) return; const ok = k === right; if (first) { first = false; const s = (Date.now() - t0) / 1000; A.review.log(q, ok, Math.min(s, 600), o.mode); fin(ok); }
+      if (solved) return; const ok = k === right; if (first) { first = false; const s = (Date.now() - t0) / 1000; A.review.log(q, ok, Math.min(s, 600), o.mode); fin(ok, k); }
       if (ok) { solved = true; b.classList.add('yes'); opts.forEach(x => { x.disabled = true; }); say(fb, true, A.md(q.why)); } else { b.classList.add('no'); b.disabled = true; const r = q.no && q.no[q.a === undefined ? k - 1 : k]; say(fb, false, A.md(r || 'Not this one. Check the code again.')); }
     }
     const given = [q.uml && A.viz.uml(q.uml), q.table && A.table(q.table), q.files && files(q.files), q.code && A.code(q.code)].filter(Boolean), wide = q.o.some(codey);
