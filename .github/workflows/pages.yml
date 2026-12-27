@@ -1,4 +1,4 @@
-name: Deploy AP CSA Site
+name: Deploy AP course site
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
           node --check week9.js
           node --check week10.js
           node --check week11.js
-          for f in assets/js/*.js content/*.js content/*/*.js scripts/*.cjs; do node --check "$f"; done
+          for f in assets/js/*.js content/*.js content/*/*.js physics/js/*.js physics/content/*.js physics/content/*/*.js scripts/*.cjs; do node --check "$f"; done
       - name: Audit all lesson reveal states
         run: node scripts/lesson-quality-check.cjs
       - name: Test browser reveal states
@@ -78,8 +78,16 @@ jobs:
         run: |
           node scripts/content-check.cjs
           node scripts/build-catalog.cjs --check
+      - name: Prove the answer keys of the physics course
+        run: |
+          node scripts/physics-check.cjs
+          node scripts/physics-catalog.cjs --check
       - name: Solve every new lesson in a browser
-        run: node scripts/browser-lesson-check.cjs
+        run: |
+          node scripts/browser-lesson-check.cjs
+          node scripts/attempts-check.cjs
+          node scripts/exam-check.cjs
+          node scripts/physics-browser-check.cjs
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload site

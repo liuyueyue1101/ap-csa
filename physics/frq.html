@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRQ lab - AP Physics 1</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/phys.css">
+</head>
+<body>
+<main id="main"></main>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/js/registry.js"></script>
+<script src="js/course.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="js/mathx.js"></script>
+<script src="js/fig.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/sim.js"></script>
+<script src="../assets/js/runner.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/frq.js"></script>
+<script src="content/catalog.js"></script>
+<script src="js/real.js"></script>
+<script>
+(function (A) {
+  var id = (A.param('q') || '').replace(/[^\w-]/g, ''), main = document.getElementById('main'); A.frame('frq.html');
+  if (id) { A.load('content/frq/' + id + '.js').then(function () { A.frqLab(A.frqs[id], main); }).catch(function (e) { console.error(e); main.replaceChildren(A.h('h1', 'This question does not exist'), A.link('FRQ lab', 'frq.html', 'main')); }); return; }
+  A.frqHome(main);
+})(window.APCSA);
+</script>
+</body>
+</html>

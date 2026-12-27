@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson - AP Physics 1</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/phys.css">
+</head>
+<body>
+<main id="main" class="bleed"></main>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/js/registry.js"></script>
+<script src="js/course.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="js/mathx.js"></script>
+<script src="js/fig.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/sim.js"></script>
+<script src="content/catalog.js"></script>
+<script src="../assets/js/player.js"></script>
+<script>
+(function () {
+  var A = window.APCSA, id = A.param('lesson') || 'u1-1', m = /^u(\d)-(\d+)$/.exec(id), main = document.getElementById('main');
+  (m ? A.load('js/sims-' + m[1] + '.js') : Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return A.load('js/sims-' + n + '.js'); })))
+    .then(function () { return A.load(m ? 'content/unit' + m[1] + '/' + m[1] + '-' + m[2] + '.js' : 'content/more/' + id.replace(/[^\w-]/g, '') + '.js'); })
+    .then(function () { A.player(id, main); })
+    .catch(function (e) { console.error(e); main.replaceChildren(A.h('div.scene', A.h('h1', 'This lesson does not exist'), A.h('p', 'Pick one from the list.'), A.link('All lessons', 'index.html', 'main'))); });
+})();
+</script>
+</body>
+</html>

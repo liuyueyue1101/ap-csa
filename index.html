@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AP CSA</title>
+<title>AP Physics 1 and AP CSA</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
@@ -12,9 +12,13 @@
 <script src="assets/js/registry.js"></script>
 <script src="assets/js/core.js"></script>
 <script src="assets/js/viz.js"></script>
+<script src="assets/js/plan.js"></script>
 <script src="content/catalog.js"></script>
 <script src="content/plan.js"></script>
-<script src="assets/js/plan.js"></script>
-<script src="app.js"></script>
+<script>APCSA.csa = { P: APCSA.plan, C: APCSA.cat, CO: APCSA.course };</script>
+<script src="physics/js/course.js"></script>
+<script src="physics/content/catalog.js"></script>
+<script src="physics/content/plan.js"></script>
+<script src="assets/js/hub.js"></script>
 </body>
 </html>

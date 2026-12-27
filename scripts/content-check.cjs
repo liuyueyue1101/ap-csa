@@ -168,13 +168,14 @@ for (const f of Object.values(A.frqs)) if (want(f.id)) frq(f);
 if (!only.length) { coverage(); schedule(); }
 /* the schedule: whatever weeks are taken off, each week of the plan is planned once, dropped or reported as lost, in the right order, with the exam week at the end */
 function schedule() {
-  let off = []; globalThis.window = globalThis; A.store = { get: (k, d) => k === 'weeks-off' ? off : d }; A.progress = { has: () => false };
+  let off = []; globalThis.window = globalThis; A.store = { get: (k, d) => k === 'weeks-off' ? off : d }; A.makeProgress = () => ({ has: () => false }); A.course = { pre: 'apcsa-', mcq: 5400, frq: 5400 };
   for (const f of ['content/catalog.js', 'content/plan.js', 'assets/js/plan.js']) require(path.join(root, f));
+  A.plan.weeks.forEach((w, i) => { if (w.d && (w.d.length !== w.s.length || w.d.some((x, j) => x < 0 || x > 6 || x < w.d[j - 1]))) fail('plan', 'week ' + i + ': the days do not fit the sessions'); });
   const P = A.plan, all = P.weeks.length, tries = [[]]; for (let a = 0; a < all - 1; a++) { for (let b = a; b < all - 1; b++) tries.push(a === b ? [a] : [a, b]); for (let k = 3; k < 9 && a + k < all; k++) tries.push([...Array(k)].map((x, i) => a + i)); }
   for (off of tries) {
     const b = P.build(), got = b.weeks.filter(w => !w.off).map(w => w.n), say = m => fail('plan', m + ' with weeks off ' + JSON.stringify(off)); n.schedules = (n.schedules || 0) + 1;
     if (got.some((x, i) => i && x <= got[i - 1]) || got[got.length - 1] !== all - 1) say('wrong order'); if (got.length + b.dropped.length + b.lost !== all) say('a week is missing');
-    if (P.weeks.some((w, i) => w.p === 'learn' && !got.includes(i)) && !b.lost) say('new topics are dropped'); if (b.lost > Math.max(0, off.length - 1)) say('too many lost weeks');
+    if (P.weeks.some((w, i) => w.p === 'learn' && !got.includes(i)) && !b.lost) say('new topics are dropped'); if (b.lost && b.weeks.some(w => !w.off && P.flex.includes(w.n) && w.c > Math.max(...off))) say('a week is lost, but a flexible one is left'); if (b.lost > off.length) say('too many lost weeks');
   }
 }
 

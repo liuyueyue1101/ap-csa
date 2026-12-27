@@ -1,6 +1,6 @@
 (function () {
 APCSA.lesson('w-mcq', {
-  topic: 'Section I', title: '42 questions, 90 minutes', mins: 60,
+  topic: 'Section I', title: 'How to do 42 questions in 90 minutes', mins: 60,
   goal: 'Have a plan for every type of multiple-choice question, and a plan for the clock.',
   art: { table: [['Question', 'Minutes used'], ['14', '28'], ['28', '56'], ['42', '84'], ['marked ones', '90']] },
   recap: ['Where should you be after 28 minutes and after 56 minutes?', 'What do you read first: the code or the question?', 'How do you count the passes of a loop without writing all of them down?', 'Which test values do you use for "Which of the following is equivalent"?', 'Why do you never leave a question empty?'],

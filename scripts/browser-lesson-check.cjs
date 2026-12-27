@@ -7,10 +7,8 @@
  * No packages needed. CHROME_BIN names the browser if it is not on the PATH, SIZE=500x900 sets the window.
  */
 'use strict';
-const fs = require('fs'), http = require('http'), path = require('path'), os = require('os'), { spawn, spawnSync } = require('child_process');
+const fs = require('fs'), path = require('path'), { run } = require('./browser-run.cjs');
 const root = path.resolve(__dirname, '..'), only = process.argv.slice(2);
-const chrome = [process.env.CHROME_BIN, 'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser'].filter(Boolean).find(b => spawnSync(b, ['--version'], { stdio: 'ignore' }).status === 0);
-if (!chrome) { console.error('FAIL: headless Chrome or Chromium is required (set CHROME_BIN)'); process.exit(1); }
 
 /* ---- runs inside the page ---- */
 function qa() {
@@ -68,28 +66,7 @@ function qa() {
   })();
 }
 
-/* ---- server and browser ---- */
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
-const server = http.createServer((req, res) => {
-  const u = new URL(req.url, 'http://127.0.0.1'), file = path.join(root, decodeURIComponent(u.pathname));
-  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
-  let body = fs.readFileSync(file); if (file.endsWith('.html')) body = String(body).replace('<body>', "<body><script>window.qaErrors=[];addEventListener('error',function(e){qaErrors.push('page error: '+(e.message||'could not load '+(e.target.src||e.target.href)));},true);</script>").replace('</body>', '<script>(' + qa + ')();</script></body>');
-  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body);
-});
 const list = d => fs.readdirSync(path.join(root, 'content', d)).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 const lessons = [...list('unit3').map(x => 'u' + x), ...list('unit4').map(x => 'u' + x), ...list('more')];
-const pages = only.length ? only.map(x => 'learn.html?lesson=' + x) : [...lessons.map(x => 'learn.html?lesson=' + x), 'index.html', 'practice.html', 'exam.html', 'frq.html', 'playground.html', 'schedule.html', 'parents.html', ...list('practice').map(x => 'practice.html?set=' + x), ...list('exams').map(x => 'exam.html?exam=' + x.replace('exam-', '')), ...list('frq').map(x => 'frq.html?q=' + x), 'practice.html?drill=sort'];
-
-const open = (port, page) => new Promise(done => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'apcsa-qa-')), size = (process.env.SIZE || '1440x900').replace('x', ',');
-  const p = spawn(chrome, ['--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--user-data-dir=' + dir, '--window-size=' + size, '--virtual-time-budget=120000', '--dump-dom', 'http://127.0.0.1:' + port + '/' + page], { stdio: ['ignore', 'pipe', 'ignore'] });
-  let out = ''; p.stdout.on('data', d => { out += d; }); const timer = setTimeout(() => p.kill('SIGKILL'), 90000);
-  p.on('close', () => { clearTimeout(timer); fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 }); const m = /QA_RESULT:([A-Za-z0-9+/=]+)/.exec(out); done(m ? JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')) : { bad: ['no result from the browser'], solved: 0 }); });
-});
-server.listen(0, '127.0.0.1', async () => {
-  const port = server.address().port, queue = pages.slice(); let failed = 0, solved = 0;
-  await Promise.all(Array.from({ length: Math.min(+process.env.JOBS || Math.max(2, Math.min(6, os.cpus().length - 1)), queue.length) }, async () => {
-    while (queue.length) { const page = queue.shift(), r = await open(port, page); if (/lesson=/.test(page)) solved += r.solved; if (r.bad.length) { failed++; console.error('FAIL ' + page + '\n  ' + r.bad.join('\n  ')); } }
-  }));
-  server.close(); console.log(pages.length + ' pages opened, ' + solved + ' activities solved, ' + (failed ? failed + ' pages with problems' : 'all good')); process.exitCode = failed ? 1 : 0;
-});
+const pages = only.length ? only.map(x => 'learn.html?lesson=' + x) : [...lessons.map(x => 'learn.html?lesson=' + x), 'index.html', 'csa.html', 'practice.html', 'exam.html', 'frq.html', 'playground.html', 'schedule.html', 'parents.html', ...list('practice').map(x => 'practice.html?set=' + x), ...list('exams').map(x => 'exam.html?exam=' + x.replace('exam-', '')), ...list('frq').map(x => 'frq.html?q=' + x), 'practice.html?drill=sort'];
+run(pages, qa, /lesson=/);

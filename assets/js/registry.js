@@ -10,10 +10,10 @@
   const A = root.APCSA = root.APCSA || {};
   A.lessons = {}; A.sets = {}; A.exams = {}; A.frqs = {}; A.cat = A.cat || {};
   A.lesson = (id, d) => { A.lessons[id] = Object.assign({ id }, d); };
-  A.set = (id, d) => { d.qs.forEach((q, i) => { q.id = id + '-' + String(i + 1).padStart(2, '0'); }); A.sets[id] = Object.assign({ id }, d); };
+  A.set = (id, d) => { d.qs.forEach((q, i) => { q.id = id + '-' + String(i + 1).padStart(2, '0'); if (d.mix) q.mix = d.mix; }); A.sets[id] = Object.assign({ id }, d); };
   /* two neighbours with the same `pair` text form a question set, as on the real exam: "Questions 17 and 18 refer to the following class." */
   A.exam = (id, d) => {
-    d.mcq.forEach((q, i) => { q.id = id + '-' + String(i + 1).padStart(2, '0'); if (q.pair) { const p = d.mcq[i - 1], n = p && p.pair === q.pair ? i : i + 1; q.q = 'Questions ' + n + ' and ' + (n + 1) + ' refer to the ' + q.pair + '.'; } });
+    d.mcq.forEach((q, i) => { q.id = id + '-' + String(i + 1).padStart(2, '0'); if (d.mix) q.mix = d.mix; if (q.pair) { const p = d.mcq[i - 1], n = p && p.pair === q.pair ? i : i + 1; q.q = 'Questions ' + n + ' and ' + (n + 1) + ' refer to the ' + q.pair + '.'; } });
     A.exams[id] = Object.assign({ id }, d);
   };
   A.frq = (id, d) => { A.frqs[id] = Object.assign({ id }, d); };
@@ -22,13 +22,14 @@
   A.rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   A.shuffle = (list, rnd) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  /* display order of the options: numbers ascending, authored order when `a` is set, otherwise shuffled by id and seed */
+  /* display order of the options: numbers ascending, authored order when `a` is set, otherwise shuffled by id, seed and `mix` of the set.
+   * A.optNums (physics) also reads numbers with units: a list of numbers, or null */
   A.optionOrder = (q, seed) => {
     const idx = q.o.map((_, i) => i);
     if (q.a !== undefined) return idx;
-    const num = q.o.map(x => /^`?-?\d+(\.\d+)?`?$/.test(x) ? parseFloat(x.replace(/`/g, '')) : NaN);
+    const num = A.optNums ? A.optNums(q.o) || [NaN] : q.o.map(x => /^`?-?\d+(\.\d+)?`?$/.test(x) ? parseFloat(x.replace(/`/g, '')) : NaN);
     if (num.every(x => !Number.isNaN(x))) return idx.sort((x, y) => num[x] - num[y]);
-    return A.shuffle(idx, A.rng(A.hash(q.id + '|' + (seed || ''))));
+    return A.shuffle(idx, A.rng(A.hash(q.id + '|' + (seed || '') + (q.mix || ''))));
   };
   A.rightIndex = q => q.a === undefined ? 0 : q.a;
 

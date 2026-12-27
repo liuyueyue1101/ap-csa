@@ -1,11 +1,14 @@
 # AP CSA Foundations Course — Curriculum Map
 
+This page is about the CSA course. The physics course is described in [physics/content/README.md](physics/content/README.md).
+
 ## Delivery cadence
 
 - Four sessions per week, about an hour each and up to 90 minutes from the first mock exam on, plus five minutes of review every day. The first week of the plan has five sessions, because it begins with the tests for Units 1 and 2.
 - Warm-up, Unit 1 and Unit 2: 3 teaching lessons + 1 practice session per week.
 - From Unit 3 on, the plan is in `content/plan.js` and on the schedule page: 20 weeks from December 28, 2026 to the exam on May 12, 2027. New topics end in the
-  middle of March, two weeks before the latest good date (March 28). One week is free for catching up. If a week is taken off, the plan drops that free week first, then one week of repetition, then mock exam 3, then the other week of repetition, then mock exam 4.
+  middle of March, two weeks before the latest good date (March 28). One week is free for catching up. If a week is taken off, the plan drops that free week first, then a week of repetition, then the light week before the physics exam, then the other week of repetition, then the week with the official questions of 2025.
+- The weeks are the same as in the physics plan (`physics/content/plan.js`), because the same student takes AP Physics 1 on May 5. From April 26 to May 5 this course has only two short sessions. The official questions of 2026 and mock exam 3 follow from May 6 to May 9.
 - Sessions are labeled by sequence, not fixed weekdays, so training/travel interruptions can shift the schedule without creating a missed-day problem. The schedule page compares the finished sessions with the plan.
 
 ## Phase 1 — Foundation warm-up
@@ -33,7 +36,7 @@ Inheritance is retained only as optional enrichment because it is not a core uni
 
 ## Phase 3 — Exam mode
 
-Seven weeks, from March 22 on: four full mock exams with the size, the clock, the mix of units and skills and the points of the real one, each followed by a repair session; workshops for multiple choice, typical traps and each free-response question; the official free-response questions of 2025 and 2026 under time; the test preview in Bluebook.
+Seven weeks, from March 22 on: three full mock exams with the size, the clock, the mix of units and skills and the points of the real one, each followed by a repair session (a fourth one is ready as a spare); workshops for multiple choice, typical traps and each free-response question; the official free-response questions of 2025 and 2026 under time; the test preview in Bluebook.
 
 ## Free resources embedded in lessons
 

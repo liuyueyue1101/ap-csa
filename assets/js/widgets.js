@@ -8,6 +8,7 @@
   const say = (box, ok, html) => { box.className = 'feedback show ' + (ok ? 'yes' : 'no'); box.replaceChildren(A.icon(ok ? 'check' : 'x'), h('div', { html })); };
   const files = f => h('div.files', Object.entries(f).map(([n, t]) => h('figure', h('figcaption', n), h('pre', t))));
   const stem = (q, kind) => h('div.stem', h('span.kind', kind), h('div', { html: A.md(q) }));
+  A.ui = { once, fbBox, say, stem };
 
   /* ---------------------------------------------------------------- editor */
   A.editor = o => {
@@ -66,16 +67,16 @@
 
   /* ------------------------------------------------------- multiple choice */
   W.mcq = (q, o) => {
-    o = o || {}; const fin = once(o), t0 = Date.now(), order = A.optionOrder(q, o.seed), right = A.rightIndex(q), fb = fbBox(), codey = x => /\n/.test(x) || /^```/.test(x); let first = true, solved = false;
-    const opts = order.map((k, i) => { const x = q.o[k], b = h('button.opt', { type: 'button', onclick: () => pick(k, b) }, h('span.let', 'ABCD'[i]), codey(x) ? A.code(x.replace(/^```\n?/, ''), { nonum: 1 }) : h('span', { html: A.inline(x) })); return b; });
+    o = o || {}; const fin = once(o), t0 = Date.now(), order = A.optionOrder(q, o.seed), right = A.rightIndex(q), fb = fbBox(), codey = x => typeof x === 'string' && (/\n/.test(x) || /^```/.test(x)); let first = true, solved = false;
+    const opts = order.map((k, i) => { const x = q.o[k], b = h('button.opt', { type: 'button', onclick: () => pick(k, b) }, h('span.let', 'ABCD'[i]), codey(x) ? A.code(x.replace(/^```\n?/, ''), { nonum: 1 }) : typeof x !== 'string' ? A.fig(x) : q.cols ? A.optCols(x) : h('span', { html: A.inline(x) })); return b; });
     function pick(k, b) {
       if (solved) return; const ok = k === right; if (first) { first = false; const s = (Date.now() - t0) / 1000; A.review.log(q, ok, Math.min(s, 600), o.mode); fin(ok, k); }
-      if (ok) { solved = true; b.classList.add('yes'); opts.forEach(x => { x.disabled = true; }); say(fb, true, A.md(q.why)); } else { b.classList.add('no'); b.disabled = true; const r = q.no && q.no[q.a === undefined ? k - 1 : k]; say(fb, false, A.md(r || 'Not this one. Check the code again.')); }
+      if (ok) { solved = true; b.classList.add('yes'); opts.forEach(x => { x.disabled = true; }); say(fb, true, A.md(q.why)); } else { b.classList.add('no'); b.disabled = true; const r = q.no && q.no[q.a === undefined ? k - 1 : k]; say(fb, false, A.md(r || 'Not this one. ' + (q.code ? 'Check the code again.' : 'Try again.'))); }
     }
-    const given = [q.uml && A.viz.uml(q.uml), q.table && A.table(q.table), q.files && files(q.files), q.code && A.code(q.code)].filter(Boolean), wide = q.o.some(codey);
+    const given = [q.uml && A.viz.uml(q.uml), q.table && A.table(q.table), q.files && files(q.files), q.code && A.code(q.code), q.fig && A.fig(q.fig)].filter(Boolean), wide = q.o.some(codey), figs = q.o.some(x => typeof x !== 'string');
     const steps = q.code && o.step !== false && /^(out|rt)$/.test(String(q.v)) ? h('details.stepme', { ontoggle: e => { const d = e.target; if (d.open && d.childNodes.length === 1) d.append(A.stepper((q.pre ? q.pre + '\n' : '') + q.code, { files: q.files })); } }, h('summary', 'Step through this code')) : null;
-    const answer = [q.after && A.text(q.after), h('div.opts' + (wide ? '.wide' : ''), opts), fb], broad = Math.max(0, ...(q.code || '').split('\n').map(l => l.length)) > 54;
-    return h('div.w.mcq', stem(q.q, o.kind || 'Question'), given.length && !wide && !broad ? h('div.mq', h('div', given), h('div', answer)) : [given, answer], steps);
+    const answer = [q.after && A.text(q.after), h('div.opts' + (wide ? '.wide' : figs ? '.figs' : q.cols ? '.cols' : ''), q.cols && A.colsHead(q), opts), fb], broad = Math.max(0, ...(q.code || '').split('\n').map(l => l.length)) > 54;
+    return h('div.w.mcq', stem(q.q, o.kind || 'Question'), given.length && !wide && !figs && !broad && !o.stack ? h('div.mq', h('div', given), h('div', answer)) : [given, answer], steps);
   };
 
   /* --------------------------------------------------------------- predict */
@@ -103,7 +104,7 @@
     [bank, mine].forEach(z => { z.addEventListener('dragover', e => { e.preventDefault(); if (drag && !z.contains(drag)) { z.append(drag); lay(); } }); z.addEventListener('drop', e => { e.preventDefault(); drag = null; }); });
     const lay = () => { let d = 0; [...mine.children].forEach(b => { const t = b._l.trim(); if (t.startsWith('}')) d--; b.style.marginLeft = Math.max(0, d) * 1.6 + 'em'; b.classList.remove('yes', 'no'); if (t.endsWith('{')) d++; }); [...bank.children].forEach(b => { b.style.marginLeft = 0; b.classList.remove('yes', 'no'); }); };
     const orders = [good].concat((o.alt || []).map(a => a.map(g => good[g]))), fits = (list, x) => { let i = 0; while (i < list.length && x[i] !== undefined && list[i].trim() === x[i].trim()) i++; return i; }, same = list => list.length === good.length && orders.some(x => fits(list, x) === good.length);
-    const check = () => { const l = [...mine.children].map(b => b._l); if (!l.length) return; tries++; const ok = same(l); fin(ok && tries === 1); if (ok) { [...mine.children].forEach(b => b.classList.add('yes')); say(fb, true, A.md(o.why || 'That order works.')); return; } const i = Math.max(...orders.map(x => fits(l, x))); if (mine.children[i]) mine.children[i].classList.add('no'); say(fb, false, l.length !== good.length && i === l.length ? 'Good so far. Some lines are still missing.' : (o.extra || []).some(x => l[i] && x.trim() === l[i].trim()) ? 'The marked line does not belong in this program.' : 'The first ' + A.plural(i, 'line') + (i === 1 ? ' is' : ' are') + ' right. Look again at the marked line.'); };
+    const check = () => { const l = [...mine.children].map(b => b._l); if (!l.length) return; tries++; const ok = same(l); fin(ok && tries === 1); if (ok) { [...mine.children].forEach(b => b.classList.add('yes')); say(fb, true, A.md(o.why || 'That order works.')); return; } const i = Math.max(...orders.map(x => fits(l, x))); if (mine.children[i]) mine.children[i].classList.add('no'); say(fb, false, l.length !== good.length && i === l.length ? 'Good so far. Some lines are still missing.' : (o.extra || []).some(x => l[i] && x.trim() === l[i].trim()) ? 'The marked line does not belong in this program.' : (i ? 'The first ' + A.plural(i, 'line') + (i === 1 ? ' is' : ' are') + ' right. ' : '') + 'Look again at the marked line.'); };
     all.forEach(l => bank.append(chip(l)));
     return h('div.w.order', stem(o.q, 'Build'), h('div.two', h('div', h('div.mem-h', (o.words ? 'Steps' : 'Lines') + (o.extra ? ' (some do not belong)' : '')), bank), h('div', h('div.mem-h', o.words ? 'Your order' : 'Your program'), mine)), h('div.bar', A.btn('Check', check, { cls: 'main' }), h('span.quiet', 'Click a line to move it. Drag, or use the up and down keys, to reorder.')), fb);
   };
@@ -143,6 +144,7 @@
     if (b.code) return h('div', A.code(b.code, b), b.cap && h('p.cap', { html: A.inline(b.cap) }));
     if (b.step) return h('div.w', b.q && stem(b.q, 'Watch'), A.stepper((b.pre ? b.pre + '\n' : '') + b.step, Object.assign({}, b, { quiz: b.quiz, onquiz: null, onend: (r, n) => { if (o.done && n) o.done(r === n); } })), b.cap && h('p.cap', { html: A.inline(b.cap) }));
     if (b.run) return W.run(w(b)); if (b.predict) return W.predict(w(b)); if (b.fill) return W.fill(w(b)); if (b.order) return W.order(w(b)); if (b.bug) return W.bug(w(b)); if (b.sort) return W.sort(w(b)); if (b.pairs) return W.pairs(w(b)); if (b.think) return W.think(w(b));
+    for (const k in A.moreBlocks || {}) if (b[k] !== undefined) return A.moreBlocks[k](w(b), o);      // physics: figures, simulations, numbers ...
     for (const k in NOTE) if (b[k]) return W.note(k, b[k]);
     if (b.cmp) return h('div.cmp', b.cmp.map(c => h('section' + (c.ok === true ? '.yes' : c.ok === false ? '.no' : ''), c.h && h('h3', { html: A.inline(c.h) }), c.code && A.code(c.code, c), c.p && A.text(c.p), (c.b || []).map(x => A.block(x, o)))));
     if (b.table) return A.table(b.table, b.nohead);
@@ -151,5 +153,5 @@
     if (b.html) return h('div', { html: b.html });
     return h('pre', JSON.stringify(b));
   };
-  A.blockKind = b => typeof b === 'string' ? 'text' : ['run', 'ask', 'predict', 'fill', 'order', 'bug', 'sort', 'pairs', 'think', 'viz', 'step', 'code', 'cmp', 'table'].find(k => b[k]) || 'note';
+  A.blockKind = b => typeof b === 'string' ? 'text' : Object.keys(A.moreBlocks || {}).find(k => b[k] !== undefined) || ['run', 'ask', 'predict', 'fill', 'order', 'bug', 'sort', 'pairs', 'think', 'viz', 'step', 'code', 'cmp', 'table'].find(k => b[k]) || 'note';
 })(window.APCSA);

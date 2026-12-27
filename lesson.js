@@ -2582,7 +2582,7 @@ function buildPractice(l){
 }
 
 if(!L){
- deck.innerHTML='<section class="slide active"><div class="slidecontent"><h1>Lesson not found</h1><p><a href="index.html">Return to course</a></p></div></section>';
+ deck.innerHTML='<section class="slide active"><div class="slidecontent"><h1>Lesson not found</h1><p><a href="csa.html">Return to course</a></p></div></section>';
 }else{
  document.title=L.title+' • AP CSA Foundations';
  if(L.id==='f1') deck.innerHTML=buildWhatIsComputer(L);

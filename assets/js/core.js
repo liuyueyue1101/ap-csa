@@ -1,10 +1,23 @@
-/* core.js - page helpers: DOM building, text formatting, Java highlighting, saved progress, page frame */
+/* core.js - page helpers: DOM building, text formatting, Java highlighting, saved progress, page frame.
+ * A.course holds what differs between the two courses. Without it this is the AP CSA course; physics/js/course.js sets the other one.
+ */
 (function (A) {
   'use strict';
-  const NS = 'http://www.w3.org/2000/svg';
+  const CO = A.course = Object.assign({
+    id: 'csa', name: 'AP CSA', pre: 'apcsa-', home: 'csa.html', hub: 'index.html', day: 'Wednesday, May 12', short: 'May 12',
+    nav: [['index.html', 'Today'], ['csa.html', 'AP CSA'], ['practice.html', 'Practice'], ['exam.html', 'Mock exams'], ['frq.html', 'FRQ lab'], ['playground.html', 'Playground'], ['schedule.html', 'Schedule']],
+    units: { 1: 'Using Objects and Methods', 2: 'Selection and Iteration', 3: 'Class Creation', 4: 'Data Collections', 0: 'Units 1 and 2 together' },
+    order: [1, 2, 0, 3, 4], drillText: 'Ten questions with new numbers every time. This is how tracing becomes automatic.',
+    nq: 42, mcq: 90 * 60, frq: 90 * 60, wM: 55, wF: 45, maxF: 25, bands: [76, 60, 45, 35], ref: 'Java reference', setNote: '', frqNote: 'About 22 minutes per question. No compiler and no color in the editor, as in the real exam.',
+    tags: [['concept', 'I did not know it'], ['read', 'I misread it'], ['trace', 'I slipped while tracing'], ['time', 'I ran out of time or guessed']],
+    tips: { concept: 'Open the lesson again before the next set.', read: 'Underline what is asked before you look at the code.', trace: 'Make a trace table for every loop. Speed drills help most.', time: 'Do the next set timed and mark hard questions for later.' }
+  }, A.course);
+  /* the pages about both courses */
+  A.HUB = { name: 'AP 2027', home: 'index.html', nav: [['index.html', 'Today'], ['physics/index.html', 'AP Physics 1'], ['csa.html', 'AP CSA'], ['parents.html', 'For parents']] };
+  const NS = 'http://www.w3.org/2000/svg', SVG = new Set(['svg', 'path', 'g', 'rect', 'circle', 'line', 'text', 'title', 'polyline', 'polygon', 'ellipse', 'tspan', 'defs', 'clipPath']);
   /* h('div.card#x', {attrs}, children...) */
   const h = A.h = (sel, at, ...kids) => {
-    const m = /^([a-z0-9]*)(#[\w-]+)?((?:\.[\w-]+)*)$/i.exec(sel), svg = ['svg', 'path', 'g', 'rect', 'circle', 'line', 'text', 'title', 'polyline'].includes(m[1]);
+    const m = /^([a-z0-9]*)(#[\w-]+)?((?:\.[\w-]+)*)$/i.exec(sel), svg = SVG.has(m[1]);
     const el = svg ? document.createElementNS(NS, m[1]) : document.createElement(m[1] || 'div');
     if (m[2]) el.id = m[2].slice(1); if (m[3]) el.setAttribute('class', m[3].slice(1).replace(/\./g, ' '));
     if (at && (typeof at !== 'object' || at instanceof Node || Array.isArray(at))) { kids.unshift(at); at = null; }
@@ -20,6 +33,7 @@
   /* small markdown: `code`, **bold**, *italic*, [text](url), lists, blank-line paragraphs */
   const inline = A.inline = s => {
     const keep = [];
+    if (A.tex) s = A.nbsp(String(s)).replace(/\$\$([^$]+)\$\$|([(“]?)\$([^$]+)\$(\u00a0[^\s<*|$]+|[.,;:!?)”]*)/g, (m, d, y, t, z) => { const x = A.tex(d || t, !!d); keep.push(y || z ? t.length < 32 ? '<span class="nw">' + y + x + z + '</span>' : y + x + z : t && t.length < 20 ? '<span class="nw">' + x + '</span>' : x); return '\u0001' + (keep.length - 1) + '\u0002'; });   // formulas: physics only
     s = String(s).replace(/`([^`]+)`/g, (m, c) => { keep.push('<code>' + esc(c) + '</code>'); return '\u0001' + (keep.length - 1) + '\u0002'; });
     s = esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*]*)\*(?!\w)/g, '$1<em>$2</em>')
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+|[\w./#?=&-]+)\)/g, (m, t, u) => '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>');
@@ -61,34 +75,40 @@
     return h('div.code' + (o.plain ? '.plain' : '') + (o.nonum ? '.nonum' : ''), o.file && h('div.file', o.file), h('div.lines', { tabindex: '0', role: 'group', 'aria-label': o.file || 'Java code' }, rows));
   };
 
-  /* saved data */
-  const S = A.store = {
-    get(k, d) { try { const v = localStorage.getItem('apcsa-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem('apcsa-' + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-  };
+  /* saved data. Every course has its own keys; the hub reads both */
+  A.makeStore = pre => ({
+    get(k, d) { try { const v = localStorage.getItem(pre + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(pre + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  });
+  const S = A.store = A.makeStore(CO.pre);
   try { if (localStorage.getItem('apcsa-progress') === null) for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/-apcsa-progress$/.test(k)) { localStorage.setItem('apcsa-progress', localStorage.getItem(k)); break; } } } catch (e) { /* storage blocked */ }
   A.day = d => { d = d || new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
   A.dayDate = n => { const d = new Date(n * 864e5); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
   A.fmtDay = (n, o) => A.dayDate(n).toLocaleDateString('en-US', o || { month: 'short', day: 'numeric' });
   A.name = () => { try { return (localStorage.getItem('apcsa-student-name') || '').trim(); } catch (e) { return ''; } };
-  A.progress = {
-    all: () => { const v = S.get('progress', []); return Array.isArray(v) ? v : []; },
-    has: id => A.progress.all().includes(id),
-    mark(id, on) { let v = A.progress.all().filter(x => x !== id); if (on !== false) { v.push(id); const d = S.get('done-days', {}); if (!d[id]) { d[id] = A.day(); S.set('done-days', d); } } S.set('progress', v); }
+  A.makeProgress = S => {
+    const p = {
+      all: () => { const v = S.get('progress', []); return Array.isArray(v) ? v : []; },
+      has: id => p.all().includes(id),
+      mark(id, on) { let v = p.all().filter(x => x !== id); if (on !== false) { v.push(id); const d = S.get('done-days', {}); if (!d[id]) { d[id] = A.day(); S.set('done-days', d); } } S.set('progress', v); }
+    };
+    return p;
   };
-  /* spaced review: a missed question comes back after 1, 3, 7, 16 and 35 days */
-  const GAP = [1, 3, 7, 16, 35];
+  A.progress = A.makeProgress(S);
+  /* spaced review: a missed question comes back after 1, 3, 7, 16 and 35 days. The physics unit checks (1c-01 ...) come before the lessons: a miss there is no weakness yet */
+  const GAP = [1, 3, 7, 16, 35], check = id => CO.id === 'phys' && /^\dc-/.test(id);
+  A.dueIn = S => { const v = S.get('review', {}), t = A.day(); return Object.keys(v).filter(k => v[k].due <= t).sort((a, b) => v[a].due - v[b].due); };
   A.review = {
     all: () => S.get('review', {}),
-    due: () => { const v = A.review.all(), t = A.day(); return Object.keys(v).filter(k => v[k].due <= t).sort((a, b) => v[a].due - v[b].due); },
+    due: () => A.dueIn(S),
     log(q, ok, secs, mode) {
       const v = A.review.all(), r = v[q.id], t = A.day();
-      if (!ok) v[q.id] = { b: 0, due: t + GAP[0], t: q.t }; else if (r && r.due <= t) { r.b++; if (r.b >= GAP.length) delete v[q.id]; else r.due = t + GAP[r.b]; }
+      if (!ok) { if (!check(q.id) || A.progress.has('u' + q.t.replace('.', '-'))) v[q.id] = { b: 0, due: t + GAP[0], t: q.t }; } else if (r && r.due <= t) { r.b++; if (r.b >= GAP.length) delete v[q.id]; else r.due = t + GAP[r.b]; }
       S.set('review', v); const a = S.get('attempts', []); a.push([q.id, q.t, ok ? 1 : 0, Math.round(secs || 0), t, mode || 'l']); S.set('attempts', a.slice(-4000));
     }
   };
   /* topic -> {n, ok, secs} */
-  A.topicStats = (from, modes) => { const out = {}; for (const [, t, ok, s, d, m] of S.get('attempts', [])) { if (from && d < from || modes && !modes.includes(m)) continue; const o = out[t] = out[t] || { n: 0, ok: 0, s: 0 }; o.n++; o.ok += ok; o.s += s; } return out; };
+  A.topicStats = (from, modes) => { const out = {}; for (const [id, t, ok, s, d, m] of S.get('attempts', [])) { if (check(id) || from && d < from || modes && !modes.includes(m)) continue; const o = out[t] = out[t] || { n: 0, ok: 0, s: 0 }; o.n++; o.ok += ok; o.s += s; } return out; };
 
   A.load = src => new Promise((ok, no) => { const have = document.querySelector('script[data-src="' + src + '"]'); if (have) { if (have.dataset.ready) ok(); else { have.addEventListener('load', ok); have.addEventListener('error', no); } return; } const s = h('script', { src: src + (A.version ? '?v=' + A.version : ''), 'data-src': src }); s.addEventListener('load', () => { s.dataset.ready = '1'; ok(); }); s.addEventListener('error', () => no(new Error('Could not load ' + src))); document.head.append(s); });
   A.param = k => new URLSearchParams(location.search).get(k);
@@ -106,12 +126,16 @@
   /* first row = column heads, first cell of each row = row head (unless nohead) */
   A.table = (rows, nohead) => h('div.tw', h('table.t', h('thead', h('tr', rows[0].map(c => h('th', { html: A.inline(c), scope: 'col' })))), h('tbody', rows.slice(1).map(r => h('tr', r.map((c, i) => h(i || nohead ? 'td' : 'th', { html: A.inline(c), scope: i || nohead ? null : 'row' })))))));
 
+  /* options with two columns ("0.5v | 2K" under two heads) and options that are figures: used by physics */
+  A.optCols = x => h('span.oc', x.split(' | ').map(c => h('span', { html: A.inline(c) })));
+  A.colsHead = q => h('div.oc-h', { 'aria-hidden': 'true' }, h('span'), h('span.oc', q.cols.map(c => h('span', { html: A.inline(c) }))));
+  A.optsCls = q => q.o.some(x => typeof x !== 'string') ? '.figs' : q.cols ? '.cols' : '';
+
   /* page frame */
-  const NAV = [['index.html', 'Home'], ['practice.html', 'Practice'], ['exam.html', 'Mock exams'], ['frq.html', 'FRQ lab'], ['playground.html', 'Playground'], ['schedule.html', 'Schedule']];
   A.logo = () => h('svg.logo', { viewBox: '0 0 48 32', 'aria-hidden': 'true' }, [0, 1, 2, 3].map(i => h('rect', { x: 1.5 + i * 3.4, y: 1.5 + i * 3.4, width: 45 - i * 6.800, height: 29 - i * 6.800, rx: 14.5 - i * 3.400 })), h('circle', { cx: 24, cy: 30.4 - 5.1, r: 0 }));
-  A.frame = cur => {
-    const nav = h('nav', { 'aria-label': 'Main' }, NAV.map(([u, t]) => h('a', { href: u, 'aria-current': u === cur ? 'page' : null }, t)));
-    document.body.prepend(h('a.skip', { href: '#main' }, 'Skip to content'), h('header.top', h('a.brand', { href: 'index.html' }, A.logo(), h('span', 'AP CSA')), nav));
+  A.frame = (cur, o) => {
+    o = o || CO; const nav = h('nav', { 'aria-label': 'Main' }, o.nav.map(([u, t]) => h('a', { href: u, 'aria-current': u === cur ? 'page' : null }, t)));
+    document.body.prepend(h('a.skip', { href: '#main' }, 'Skip to content'), h('header.top', h('a.brand', { href: o.home }, A.logo(), h('span', o.name)), nav));
   };
   A.mount = (...k) => { const m = document.getElementById('main'); m.replaceChildren(...k.flat().filter(Boolean)); return m; };
 })(window.APCSA);

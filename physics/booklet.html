@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer booklet - AP Physics 1</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/phys.css">
+</head>
+<body>
+<main id="main"></main>
+<script src="../assets/vendor/katex/katex.min.js"></script>
+<script src="../assets/js/registry.js"></script>
+<script src="js/course.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="js/mathx.js"></script>
+<script src="js/fig.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/sim.js"></script>
+<script src="../assets/js/runner.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/frq.js"></script>
+<script src="content/catalog.js"></script>
+<script>
+(function (A) {
+  var ex = A.param('exam'), q = (A.param('q') || '').replace(/[^\w-]/g, ''), main = document.getElementById('main'), all = function (l) { return Promise.all(l.map(function (f) { return A.load('content/frq/' + f + '.js'); })).then(function () { return l.map(function (f) { return A.frqs[f]; }); }); };
+  A.frame('frq.html');
+  (/^[1-9]$/.test(ex || '') ? A.load('content/exams/exam-' + ex + '.js').then(function () { return all(A.exams[ex].frq); }).then(function (l) { A.booklet(main, l, { exam: 1, title: 'Answer booklet for ' + A.exams[ex].title, back: 'exam.html?exam=' + ex }); }) : all([q]).then(function (l) { A.booklet(main, l, { q: 1, title: 'Answer sheet: ' + l[0].title, back: 'frq.html?q=' + q }); }))
+    .catch(function (e) { console.error(e); main.replaceChildren(A.h('h1', 'This page does not exist'), A.link('FRQ lab', 'frq.html', 'main')); });
+})(window.APCSA);
+</script>
+</body>
+</html>

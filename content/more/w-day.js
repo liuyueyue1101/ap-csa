@@ -1,6 +1,6 @@
 (function () {
 APCSA.lesson('w-day', {
-  topic: 'Exam day', title: 'Wednesday, May 12', mins: 40,
+  topic: 'Exam day', title: 'What happens on exam day', mins: 40,
   goal: 'Know exactly what will happen on exam day, so that nothing but the questions needs your attention.',
   art: { table: [['Part', 'What', 'Time'], ['Section I', '42 multiple-choice questions', '90 min'], ['break', '', ''], ['Section II', '4 free-response questions', '90 min']] },
   recap: ['What do you bring, and what stays at home?', 'In which order will you do the four free-response questions?', 'What do you do in the last five minutes of each section?'],
@@ -26,7 +26,7 @@ APCSA.lesson('w-day', {
       { exam: 'Write the header, the variables, the loops and the calls of **every** question, even of the one that you cannot finish. Points are given for parts.' }] },
 
     { h: 'The last ten days', b: [
-      { table: [['When', 'What'], ['May 3 to 9', 'mock exam 4, then only short repetitions'], ['May 10', 'Bluebook check, bag, way to school'], ['May 11', 'read the trap list once, go outside, sleep early'], ['May 12', 'eat before noon, be there early, breathe']] },
+      { table: [['When', 'What'], ['May 3 to 5', 'only physics, that exam is on Wednesday'], ['May 6 and 7', 'the official questions of 2026 with their scoring guide'], ['May 8 and 9', 'mock exam 3 on Saturday, the missed questions on Sunday'], ['May 10', 'Bluebook check, bag, way to school'], ['May 11', 'read the trap list once, go outside, sleep early'], ['May 12', 'eat before noon, be there early, breathe']] },
       { sort: ['Helps', 'Hurts'], q: 'The evening before. What helps?', items: [['reading your card with your own three traps', 0], ['doing another complete mock exam', 1, 'You will not learn anything new, and you will be tired.'], ['eight hours of sleep', 0], ['starting a topic you have never understood', 1], ['checking the battery and the password', 0]], why: 'The work is done. Now protect it.' }] },
 
     { h: 'One last thing', b: [

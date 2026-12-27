@@ -76,31 +76,31 @@
       {"id":"w-frq2","unit":9,"topic":"","title":"Question 2: write a whole class","mins":75,"url":"learn.html?lesson=w-frq2","n":10,"next":{"title":"FRQ “Parking meter”","url":"frq.html?q=parking-meter"}},
       {"id":"w-frq3","unit":9,"topic":"","title":"Question 3: one question about a list","mins":65,"url":"learn.html?lesson=w-frq3","n":8,"next":{"title":"FRQ “Study group”","url":"frq.html?q=study-group"}},
       {"id":"w-frq4","unit":9,"topic":"","title":"Question 4: walk the grid","mins":70,"url":"learn.html?lesson=w-frq4","n":8,"next":{"title":"FRQ “Garden beds”","url":"frq.html?q=garden-beds"}},
-      {"id":"w-mcq","unit":9,"topic":"","title":"42 questions, 90 minutes","mins":60,"url":"learn.html?lesson=w-mcq","n":10,"next":{"title":"Mock exam 1","url":"exam.html?exam=1"}},
+      {"id":"w-mcq","unit":9,"topic":"","title":"How to do 42 questions in 90 minutes","mins":60,"url":"learn.html?lesson=w-mcq","n":10,"next":{"title":"Mock exam 1","url":"exam.html?exam=1"}},
       {"id":"w-traps","unit":9,"topic":"","title":"The trap list","mins":60,"url":"learn.html?lesson=w-traps","n":9,"next":{"title":"4D: The algorithm mix","url":"practice.html?set=4d"}},
-      {"id":"w-day","unit":9,"topic":"","title":"Wednesday, May 12","mins":40,"url":"learn.html?lesson=w-day","n":7,"next":{"title":"Speed drills: turn two more into gold","url":"schedule.html","today":1}}
+      {"id":"w-day","unit":9,"topic":"","title":"What happens on exam day","mins":40,"url":"learn.html?lesson=w-day","n":7,"next":{"title":"Mock exam 3","url":"exam.html?exam=3"}}
     ],
     sets: [
       {"id":"1a","unit":1,"title":"1A: Values and expressions","about":"Types, arithmetic, casting, assignment, Math","n":13,"kind":""},
       {"id":"1b","unit":1,"title":"1B: Objects, methods and Strings","about":"Signatures, constructors, references, String methods","n":13,"kind":""},
       {"id":"1c","unit":1,"title":"1C: Unit 1 at exam level","about":"Longer code, traps from real exams, mixed topics","n":12,"kind":""},
-      {"id":"1t","unit":1,"title":"Unit 1 test","about":"All of Unit 1, exam style. Do it with the clock.","n":21,"kind":"test"},
+      {"id":"1t","unit":1,"title":"Unit 1 test","about":"All of Unit 1, exam style. Do it timed.","n":21,"kind":"test"},
       {"id":"2a","unit":2,"title":"2A: Decisions","about":"Boolean expressions, if chains, nested if, De Morgan","n":12,"kind":""},
       {"id":"2b","unit":2,"title":"2B: Loops","about":"while, for, nested loops, counting passes, String loops","n":12,"kind":""},
       {"id":"2c","unit":2,"title":"2C: Unit 2 at exam level","about":"Longer traces, equivalent code, broken loops","n":12,"kind":""},
-      {"id":"2t","unit":2,"title":"Unit 2 test","about":"All of Unit 2, exam style. Do it with the clock.","n":20,"kind":"test"},
+      {"id":"2t","unit":2,"title":"Unit 2 test","about":"All of Unit 2, exam style. Do it timed.","n":20,"kind":"test"},
       {"id":"3a","unit":3,"title":"3A: All of Unit 3, slowly","about":"One or two questions on every topic from 3.1 to 3.9","n":12,"kind":""},
       {"id":"3b","unit":3,"title":"3B: Trace the object","about":"Follow the state of objects through several method calls","n":12,"kind":""},
       {"id":"3c","unit":3,"title":"3C: Design and repair","about":"Choose the right design, find the error, complete the class","n":12,"kind":""},
-      {"id":"3t","unit":3,"title":"Unit 3 test","about":"All of Unit 3, exam style. Do it with the clock.","n":16,"kind":"test"},
+      {"id":"3t","unit":3,"title":"Unit 3 test","about":"All of Unit 3, exam style. Do it timed.","n":16,"kind":"test"},
       {"id":"4a","unit":4,"title":"4A: Data and arrays","about":"Data ethics, arrays, traversals, array algorithms, text files","n":12,"kind":""},
       {"id":"4b","unit":4,"title":"4B: ArrayList","about":"Wrapper classes, ArrayList methods, traversals, removing, algorithms","n":12,"kind":""},
       {"id":"4c","unit":4,"title":"4C: Grids","about":"2D arrays: access, row by row, column by column, algorithms","n":12,"kind":""},
       {"id":"4d","unit":4,"title":"4D: The algorithm mix","about":"Arrays, lists and grids in turn. First decide what the code is for.","n":12,"kind":""},
       {"id":"4e","unit":4,"title":"4E: Trace and repair","about":"Long traces and code with one mistake","n":12,"kind":""},
       {"id":"4f","unit":4,"title":"4F: Search, sort, recursion","about":"Linear and binary search, selection, insertion and merge sort, recursive traces","n":12,"kind":""},
-      {"id":"4t","unit":4,"title":"Unit 4 test","about":"All of Unit 4, exam style. Do it with the clock.","n":20,"kind":"test"},
-      {"id":"c12","unit":0,"title":"Checkpoint for Units 1 and 2","about":"Both units mixed, shortly before the first mock exam. Do it with the clock.","n":21,"kind":"test"}
+      {"id":"4t","unit":4,"title":"Unit 4 test","about":"All of Unit 4, exam style. Do it timed.","n":20,"kind":"test"},
+      {"id":"c12","unit":0,"title":"Checkpoint for Units 1 and 2","about":"Both units mixed, shortly before the first mock exam. Do it timed.","n":21,"kind":"test"}
     ],
     exams: [
       {"id":"1","title":"Mock exam 1"},

@@ -24,9 +24,11 @@ node scripts/content-check.cjs u4-9 3a    only these lessons, sets, exams or que
 node scripts/content-check.cjs --jdk      the same with a real JDK as a second opinion (needs java 17)
 node scripts/java-differential.cjs        compare the Java engine of the site with a real JDK (needs java 17)
 node scripts/browser-lesson-check.cjs     open every page in headless Chrome and solve every activity
+node scripts/attempts-check.cjs           take practice sets of both courses and open the finished attempts again
+node scripts/exam-check.cjs               take whole mock exams of both courses: clock, reload, break, scoring, result
 ```
 
-The deployment runs the first two and the last one. A wrong key or a broken page stops it.
+The deployment runs the first two and the last three. A wrong key or a broken page stops it.
 
 ## Rules
 
@@ -138,5 +140,6 @@ expected result.
 
 `plan.js` has one entry per week and one list per session. An entry is a lesson (`'u4-9'`), the first half of one (`'u4-5/1'`), a set (`'set-4b'`),
 a free-response question (`'frq-study-group'`), a speed drill (`'drill-sort'`), a section of a mock exam (`'exam-1/2'`) or a task of its
-own (`{ do: 'id', t: 'text', m: minutes }`). `flex` names the weeks that may be dropped, in this order, when a week off is entered
-on the schedule page.
+own (`{ do: 'id', s: 'short name', t: 'text', m: minutes }`). `d` gives the days of the sessions of a week, Monday = 0; without it they are
+spread over the week. The weeks are the same as in `physics/content/plan.js`, and the home page puts both plans together.
+`flex` names the weeks that may be dropped, in this order, when a week off is entered on the schedule page.

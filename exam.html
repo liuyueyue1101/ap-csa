@@ -23,20 +23,12 @@
 <script src="assets/js/plan.js"></script>
 <script src="assets/js/real.js"></script>
 <script>
-(function (A) {
-  var h = A.h, id = A.param('exam'), main = document.getElementById('main');
-  if (/^[1-4]$/.test(id || '')) {
-    main.className = 'bleed';
-    A.load('content/exams/exam-' + id + '.js').then(function () { return Promise.all(A.exams[id].frq.map(function (f) { return A.load('content/frq/' + f + '.js'); })); }).then(function () { A.exam1(id, main); }).catch(function (e) { main.replaceChildren(h('div.plainp', h('h1', 'This exam could not be loaded'), h('p', e.message), A.link('All exams', 'exam.html'))); });
-    return;
-  }
-  A.frame('exam.html'); var R = A.store.get('exam-results', {});
-  function when(id) { var d = A.plan.when('exam-' + id + '/1'); return d === null ? 'no longer in your plan, because of the weeks off' : 'planned for the week of ' + A.fmtDay(d, { month: 'long', day: 'numeric' }); }
-  main.replaceChildren(h('h1', 'Mock exams'), h('p.lead', 'Four complete exams, same size and same clock as the real one. Take them in order, about two weeks apart: a mock without a careful review afterwards is wasted.'),
-    h('ul.exams', A.cat.exams.map(function (e) { var r = R[e.id], open = A.store.get('exam-' + e.id, null); return h('li', h('a', { href: 'exam.html?exam=' + e.id }, h('b', e.title), h('span', r && r.t !== null ? Math.round(r.t) + ' of 100, about AP ' + r.ap : r && r.ok !== null ? 'Section I: ' + r.ok + ' of 42' : open && open.stage !== 'start' ? 'started' : when(e.id)), h('span.num', r ? A.fmtDay(r.d) : ''), h('span.btn', r && r.t !== null ? 'See the result' : open && open.stage !== 'start' ? 'Continue' : 'Open'))); })),
-    h('section.unit', h('h2', 'What the real exam looks like'), A.block({ table: [['Part', 'Questions', 'Time', 'Weight'], ['Section I', '42 multiple choice, 4 options each', '90 minutes', '55%'], ['Break', '', '10 minutes', ''], ['Section II, question 1', 'Methods and control structures, 7 points', '', ''], ['Section II, question 2', 'Class design, 7 points', '', ''], ['Section II, question 3', 'Data analysis with ArrayList, 5 points', '', ''], ['Section II, question 4', '2D array, 6 points', '90 minutes together', '45%']] }), h('p', 'Wednesday, May 12, 2027, in the afternoon session, fully digital in the Bluebook app. The Java Quick Reference is on the screen all the time.')),
-    h('section.unit', h('h2', 'Real questions from College Board'), h('p', 'These are the originals. The schedule tells you when to use them. Work with a timer and score your answers with the official guide. The sample and the questions of 2026 have exactly the form of your exam. The other two years are longer, with 9 points for every question.'), A.realList(), A.realMcq()));
-})(window.APCSA);
+APCSA.examPage({
+  lead: 'Four complete exams with the same length and timing as the real one. Three are in your schedule, and the fourth is a spare. A mock exam without a careful review afterward is wasted.',
+  look: [['Part', 'Questions', 'Time', 'Weight'], ['Section I', '42 multiple choice, 4 options each', '90 min', '55%'], ['Break', '', '10 min', ''], ['Section II', '4 free response, 25 points', '90 min', '45%'], ['Question 1', 'Methods and control structures, 7 points', '', ''], ['Question 2', 'Class design, 7 points', '', ''], ['Question 3', 'Data analysis with ArrayList, 5 points', '', ''], ['Question 4', '2D array, 6 points', '', '']],
+  after: 'Wednesday, May 12, 2027, in the afternoon session, fully digital in the Bluebook app. You can open the Java Quick Reference at any time.',
+  real: 'These are the originals. The schedule tells you when to use them. Work with a timer and score your answers with the official guide. The sample and the questions of 2026 have exactly the form of your exam. The other two years are longer, with 9 points for every question.'
+});
 </script>
 </body>
 </html>
