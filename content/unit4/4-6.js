@@ -2,11 +2,12 @@
 const RUNS = { 'runs.txt': 'Ana 24 5.0\nBo 31 5.0\nCy 12 2.5\n' };
 const PLAY = { 'playlist.csv': 'Neon Rain,Kite,201\nPaper Moon,Vela,188\nLow Tide,Kite,340\n' };
 APCSA.lesson('u4-6', {
-  topic: '4.6', title: 'Data that outlives the program', mins: 65,
+  topic: '4.6', title: 'Data that outlives the program', full: 'Using Text Files', mins: 65,
   goal: 'Read a text file with `Scanner`, word by word or line by line, and turn the text into values.',
   art: { code: 'Scanner in = new Scanner(\n    new File("runs.txt"));\nwhile (in.hasNext()) {', frag: 1 },
   recap: ['What does `hasNext()` protect you from?', 'What is the difference between `next()` and `nextLine()`?', 'What does `"a,b,c".split(",")` give back?', 'Why does the header say `throws IOException`?', 'How do you turn the text `"201"` into an `int`?'],
   home: 'Write a five-line text file of your own on paper, for example game results. Write the loop that reads it and computes one total.',
+  sum: ['`Scanner in = new Scanner(new File("runs.txt"));` opens a file. The method header needs `throws IOException`, and `in.close();` comes at the end.', '`while (in.hasNext())` stops before the program reads past the end.', '`next()` takes the next token, `nextLine()` the rest of the line. `nextInt()`, `nextDouble()` and `nextBoolean()` also convert the token.', 'Wrong type, or a number that is too large for an `int`: `InputMismatchException`. Nothing left: `NoSuchElementException`. (The Java Quick Reference names the first one for a missing number, too. On the exam, follow the reference.)', '`line.split(",")` returns a `String[]`. Turn a piece into a number with `Integer.parseInt` or `Double.parseDouble`.', 'Do not mix `nextLine()` with `next()` or `nextInt()` on the same file.'],
   scenes: [
     { b: ['Variables vanish when a program ends. A **file** stays. Real data sets live in files, so a program has to walk through text and pick out the pieces.'], n: 'This topic is new in the 2025 course, so older books do not have it. Warm-up: which array pattern uses `return false` inside the loop?' },
 
@@ -110,7 +111,7 @@ System.out.println(countBy("playlist.csv", "Kite"));
 System.out.println(countBy("playlist.csv", "Vela"));
 System.out.println(countBy("playlist.csv", "Nobody"));`, hint: ['Read with `nextLine()` and split at `","`.', 'The artist is `parts[1]`. Compare with `equals`.'], win: 'A file, a loop, a split and a count: this is a complete data program.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Ask for the wrong type'], b: [
       { ask: 'The file `temps.txt` is shown below. What is printed by the code segment?', code: `Scanner scan = new Scanner(new File("temps.txt"));
 int sum = 0;
 int n = 0;
@@ -121,9 +122,9 @@ while (scan.hasNext()) {
         n++;
     }
 }
-System.out.println(sum / n);`, files: { 'temps.txt': '68 71 65\n80\n' }, t: '4.6', sk: '3.C', o: ['68', '71', '204', '3'], why: 'The values below 75 are 68, 71 and 65. Their sum is 204, and 204 / 3 is 68.', no: ['71 is the average of all four values. 80 is not below 75.', '204 is the sum before dividing.', '3 is only the count.'], v: 'out' },
-      { ask: 'Each line of `members.txt` has a last name, a first name and an age, separated by semicolons, for example `Lee;Cindy;16`. `line` holds one such line. Which expression gives the first letter of the first name?', t: '4.6', sk: '2.C', pre: 'String line = "Lee;Cindy;16";', o: ['`line.split(";")[1].substring(0, 1)`', '`line.split(";")[0].substring(0, 1)`', '`line.split(";").substring(1, 2)`', '`line.split(";")[1][0]`'], why: 'The first name is at index 1 of the array, and `substring(0, 1)` is its first letter.', no: ['Index 0 is the last name.', '`split` returns an array, and an array has no `substring` method.', 'A `String` cannot be indexed with brackets.'], v: { own: 1, each: 'System.out.print(#);', b: 'String line = "Lee;Cindy;16";', x: 'C' } },
-      { ask: 'Why does the header of a method that opens a file with `new Scanner(new File(name))` usually include `throws IOException`?', t: '4.6', sk: '4.B', o: ['Opening the file can fail, and the compiler wants a plan for that.', 'It creates the file if the file does not exist.', 'It prevents an exception when the file name is wrong.', 'It closes the file when the method ends.'], why: 'Without it (or another way to handle the problem) the code does not compile.', no: ['Nothing is created. A missing file still leads to an exception.', 'The program still stops. The header only announces that it can happen.', 'Closing is the job of `close()`.'], v: 'man' }] }
+System.out.println(sum / n);`, files: { 'temps.txt': '68 71 65\n80\n' }, t: '4.6', sk: '3.C', look: ['A cursor moves through the text'], o: ['68', '71', '204', '3'], why: 'The values below 75 are 68, 71 and 65. Their sum is 204, and 204 / 3 is 68.', no: ['71 is the average of all four values. 80 is not below 75.', '204 is the sum before dividing.', '3 is only the count.'], v: 'out' },
+      { ask: 'Each line of `members.txt` has a last name, a first name and an age, separated by semicolons, for example `Lee;Cindy;16`. `line` holds one such line. Which expression gives the first letter of the first name?', t: '4.6', sk: '2.C', look: ['Lines with commas', 'Split and check', 'u4-3/3 When you know the values'], pre: 'String line = "Lee;Cindy;16";', o: ['`line.split(";")[1].substring(0, 1)`', '`line.split(";")[0].substring(0, 1)`', '`line.split(";").substring(1, 2)`', '`line.split(";")[1][0]`'], why: 'The first name is at index 1 of the array, and `substring(0, 1)` is its first letter.', no: ['Index 0 is the last name.', '`split` returns an array, and an array has no `substring` method.', 'A `String` cannot be indexed with brackets.'], v: { own: 1, each: 'System.out.print(#);', b: 'String line = "Lee;Cindy;16";', x: 'C' } },
+      { ask: 'Why does the header of a method that opens a file with `new Scanner(new File(name))` usually include `throws IOException`?', t: '4.6', sk: '4.B', look: ['The reading ritual'], o: ['Opening the file can fail, and the compiler wants a plan for that.', 'It creates the file if the file does not exist.', 'It prevents an exception when the file name is wrong.', 'It closes the file when the method ends.'], why: 'Without it (or another way to handle the problem) the code does not compile.', no: ['Nothing is created. A missing file still leads to an exception.', 'The program still stops. The header only announces that it can happen.', 'Closing is the job of `close()`.'], v: 'man' }] }
   ]
 });
 })();

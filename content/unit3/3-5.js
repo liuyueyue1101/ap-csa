@@ -7,7 +7,7 @@ const H = `private int hunger;
         energy = e;
     }`;
 APCSA.lesson('u3-5', {
-  topic: '3.5', title: 'Methods that do one job', mins: 90,
+  topic: '3.5', title: 'Methods that do one job', full: 'Methods: How to Write Them', mins: 90,
   goal: 'Write `void` and non-`void` methods from a description, and predict exactly what a call does.',
   art: { code: `public int feed(int amount) {
     hunger -= amount;
@@ -15,6 +15,7 @@ APCSA.lesson('u3-5', {
 }`, frag: 1, cap: 'access, return type, name, parameters' },
   recap: ['What does `return` do besides giving back a value?', 'Accessor and mutator: what is the difference, and which one is usually `void`?', 'Why does changing an `int` parameter never change the caller’s variable?', 'What must be true about every path through a non-`void` method?'],
   home: 'Write three methods for your creature class: one accessor, one mutator that respects a limit, one that returns a `boolean`.',
+  sum: ['The header is a contract: who may call the method, what comes back, and what it needs. `void` gives nothing back.', '**Accessor**: reports a value and changes nothing. **Mutator**: changes the state of the object, and is often `void`.', '`return` hands back a value **and** ends the method at once, even in the middle of a loop.', 'In a non-`void` method, **every path** has to reach a `return` with a value of the right type.', 'True for all? `return false;` at the first bad example, `return true;` after the loop. At least one? The other way around.', 'A primitive argument is copied into the parameter. The caller’s variable never changes.', 'A **precondition** is the caller’s job. On the exam, do not write code that checks it.'],
   scenes: [
     { b: ['A constructor gives an object its first state. **Methods** are everything it does afterwards.\n\nThis is the most tested skill of the unit: two of the four free-response questions are built on it.'], n: 'Two sessions of 45 minutes work well. Split after scene 6. Warm-up: "What are the default values?" from 3.4.' },
 
@@ -188,14 +189,14 @@ if (d.roll() > 3) {
 }`, q: 'Careful: how many times is `roll` called?', why: 'Two calls, two different values: the test sees 4, the print shows 5. When a method changes something, call it **once** and store the result: `int r = d.roll();`' },
       { exam: 'Calling a changing method twice in one pass of the loop is a classic lost point on free-response question 1.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Returning from inside a loop', 'Every path must deliver', 'Call a method once, keep the answer'], b: [
       { ask: 'Consider the following method. What value is returned by the call `trace(3, 10)`?', code: `public static int trace(int a, int b) {
     while (a < b) {
         a += 3;
         b--;
     }
     return a - b;
-}`, t: '3.5', sk: '3.C', o: ['1', '0', '2', '3'], why: '`(3, 10)` becomes `(6, 9)`, then `(9, 8)`. The loop stops and `9 - 8` is 1.', no: ['`a` and `b` are never equal here: they go from 6 and 9 to 9 and 8.', 'That would need one more change to `b`. It is 8 when the loop ends.', '`6 - 9` is negative. Check when the loop stops.'], v: { e: 'System.out.println(trace(3, 10));' } },
+}`, t: '3.5', sk: '3.C', look: ['u2-7/2 An `if` that comes back'], o: ['1', '0', '2', '3'], why: '`(3, 10)` becomes `(6, 9)`, then `(9, 8)`. The loop stops and `9 - 8` is 1.', no: ['`a` and `b` are never equal here: they go from 6 and 9 to 9 and 8.', 'That would need one more change to `b`. It is 8 when the loop ends.', '`6 - 9` is negative. Check when the loop stops.'], v: { e: 'System.out.println(trace(3, 10));' } },
       { ask: 'Consider the following class. What is printed by the code segment `Counter c = new Counter(); int n = 4; c.add(n); c.add(n); System.out.println(n + " " + c.getTotal());`?', code: `public class Counter {
     private int total;
 
@@ -207,7 +208,7 @@ if (d.roll() > 3) {
     public int getTotal() {
         return total;
     }
-}`, t: '3.5', sk: '3.C', o: ['`4 8`', '`0 4`', '`4 4`', '`0 8`'], why: 'Setting the parameter to 0 changes only the copy. The caller’s `n` stays 4, so 4 is added twice.', no: ['The caller’s `n` is never changed, so the second call also adds 4.', '`total` keeps its value between calls: 4, then 8.', '`n = 0` affects the parameter only.'], v: { e: 'Counter c = new Counter(); int n = 4; c.add(n); c.add(n); System.out.println(n + " " + c.getTotal());' } },
+}`, t: '3.5', sk: '3.C', look: ['Parameters get copies', 'u1-14/3 Every object for itself'], o: ['`4 8`', '`0 4`', '`4 4`', '`0 8`'], why: 'Setting the parameter to 0 changes only the copy. The caller’s `n` stays 4, so 4 is added twice.', no: ['The caller’s `n` is never changed, so the second call also adds 4.', '`total` keeps its value between calls: 4, then 8.', '`n = 0` affects the parameter only.'], v: { e: 'Counter c = new Counter(); int n = 4; c.add(n); c.add(n); System.out.println(n + " " + c.getTotal());' } },
       { ask: 'The method below should return the number of digits in `num`. For which value does it return an incorrect result?', code: `/** Precondition: num >= 0 */
 public static int digits(int num) {
     int count = 0;
@@ -216,7 +217,7 @@ public static int digits(int num) {
         count++;
     }
     return count;
-}`, t: '3.5', sk: '3.D', o: ['0', '7', '10', '999'], why: '0 has one digit, but the loop never runs, so the method returns 0.', no: ['One pass: returns 1, which is right.', 'Two passes: 10, 1, then 0. Returns 2.', 'Three passes. Returns 3.'], v: { each: 'System.out.print(digits(#) == ("" + #).length());', x: 'false' } }] }
+}`, t: '3.5', sk: '3.D', look: ['u2-9/2 Eat a number, digit by digit', 'Know what must be true first'], o: ['0', '7', '10', '999'], why: '0 has one digit, but the loop never runs, so the method returns 0.', no: ['One pass: returns 1, which is right.', 'Two passes: 10, 1, then 0. Returns 2.', 'Three passes. Returns 3.'], v: { each: 'System.out.print(digits(#) == ("" + #).length());', x: 'false' } }] }
   ]
 });
 })();

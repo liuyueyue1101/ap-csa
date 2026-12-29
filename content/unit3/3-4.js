@@ -6,11 +6,12 @@ const SPOT = `class Spot {
     public void move(int d) { x += d; }
 }`;
 APCSA.lesson('u3-4', {
-  topic: '3.4', title: 'A good start in life', mins: 60,
+  topic: '3.4', title: 'A good start in life', full: 'Constructors', mins: 60,
   goal: 'Write **constructors** that give every new object a complete, correct starting state.',
   art: { viz: 'creature', label: 'A new creature is about to be constructed' },
   recap: ['What three things happen when `new` runs?', 'What are the default values of `int`, `double`, `boolean` and `String` instance variables?', 'When does Java stop giving you the free no-parameter constructor?', 'Why is `int hunger = h;` inside a constructor a disaster?', 'When should a constructor copy its parameter?'],
   home: 'Write two constructors for your own creature on paper: one with all values as parameters, one with only the name. Trace `new` for each.',
+  sum: ['`new` sets aside memory, the **constructor** gives the instance variables their first values, and a **reference** to the object comes back.', 'Instance variables start with a default: `0`, `0.0`, `false` or `null`. Local variables start with nothing.', 'A class without a constructor gets one for free, with no parameters: the **default constructor**. Write your own, and the free one is gone.', '`int hunger = h;` inside a constructor makes a new local variable. Write `hunger = h;` to set the attribute.', 'If a parameter is an object that can change (**mutable**), store a copy of it. Otherwise anyone who holds the original can change your object from outside.', 'A `String` can never change, so `name = n;` is always safe.', 'The **state** of an object is its attributes and their values right now. The object **has a** name and **has a** hunger: that is a has-a relationship.'],
   scenes: [
     { b: ['An object’s **state** is its attributes and their values right now. A **constructor** sets the first state. If it forgets one attribute, the object starts life broken.'], n: 'Warm-up: "Name the parts of a class." Then ask what value hunger has before anyone assigns it. Collect guesses, the answer comes in scene 3.' },
 
@@ -200,7 +201,7 @@ System.out.println(momo.homeX());`, q: 'Momo’s home is at 10. Then someone mov
     }
 }`, win: 'Two parameters, three variables, all set. That is the constructor point on the exam.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Three constructors that do nothing', 'Read a specification, write the constructor'], b: [
       { ask: 'Consider the following class. What is printed by `new Lamp(3).show();`?', code: `public class Lamp {
     private int level;
     private boolean on;
@@ -213,7 +214,7 @@ System.out.println(momo.homeX());`, q: 'Momo’s home is at 10. Then someone mov
     public void show() {
         System.out.println(level + " " + on + " " + color);
     }
-}`, t: '3.4', sk: '3.B', o: ['`6 false null`', '`6 true null`', '`3 false null`', '`6 false `'], why: '`level` is set to 6. The other two keep their defaults, `false` and `null`, and `null` prints as the word null.', no: ['The default for `boolean` is `false`.', 'The constructor stores `n * 2`, not `n`.', 'A `String` variable defaults to `null`, not to an empty string.'], v: { e: 'new Lamp(3).show();' } },
+}`, t: '3.4', sk: '3.B', look: ['What you get for free', 'What `new` really does'], o: ['`6 false null`', '`6 true null`', '`3 false null`', '`6 false `'], why: '`level` is set to 6. The other two keep their defaults, `false` and `null`, and `null` prints as the word null.', no: ['The default for `boolean` is `false`.', 'The constructor stores `n * 2`, not `n`.', 'A `String` variable defaults to `null`, not to an empty string.'], v: { e: 'new Lamp(3).show();' } },
       { ask: 'Consider the following class declaration. Which code segment, in another class, creates a `Ticket` object without an error?', code: `public class Ticket {
     private String row;
     private int seat;
@@ -227,7 +228,7 @@ System.out.println(momo.homeX());`, q: 'Momo’s home is at 10. Then someone mov
         row = "GA";
         seat = s;
     }
-}`, t: '3.4', sk: '3.D', o: ['`Ticket t = new Ticket(14);`', '`Ticket t = new Ticket();`', '`Ticket t = new Ticket(14, "C");`', '`Ticket t = Ticket("C", 14);`'], why: 'It matches the constructor with one `int` parameter.', no: ['Because constructors were written, there is no no-parameter constructor.', 'The order must be `String` first, then `int`.', 'The keyword `new` is missing.'], v: { p: 1 } },
+}`, t: '3.4', sk: '3.D', look: ['Write one, lose the free one', 'u1-13/4 Does it fit?'], o: ['`Ticket t = new Ticket(14);`', '`Ticket t = new Ticket();`', '`Ticket t = new Ticket(14, "C");`', '`Ticket t = Ticket("C", 14);`'], why: 'It matches the constructor with one `int` parameter.', no: ['Because constructors were written, there is no no-parameter constructor.', 'The order must be `String` first, then `int`.', 'The keyword `new` is missing.'], v: { p: 1 } },
       { ask: 'The class `Clock` is mutable. Which constructor stores the start time so that code outside the class `Timer` cannot change it later through the argument?', pre: 'class Clock { private int m; public Clock(int m) { this.m = m; } public int getMinutes() { return m; } public void add(int k) { m += k; } }', code: `public class Timer {
     private Clock start;
 
@@ -236,7 +237,7 @@ System.out.println(momo.homeX());`, q: 'Momo’s home is at 10. Then someone mov
     public int begin() {
         return start.getMinutes();
     }
-}`, t: '3.4', sk: '2.B', o: ['```\npublic Timer(Clock c) {\n    start = new Clock(c.getMinutes());\n}', '```\npublic Timer(Clock c) {\n    start = c;\n}', '```\npublic Timer(Clock c) {\n    Clock copy = c;\n    start = copy;\n}', '```\npublic Timer(Clock c) {\n    c = new Clock(c.getMinutes());\n}'], why: '`new Clock(...)` makes a separate object with the same minutes. Later changes to the argument cannot reach it.', no: ['Both names now refer to the same `Clock`.', '`copy` is another reference to the same object, not a new object.', 'The new object is stored in the parameter, and `start` stays `null`.'], v: { x: '30', w: 'Clock k = new Clock(30); Timer t = new Timer(k); k.add(5); System.out.println(t.begin());' } }] }
+}`, t: '3.4', sk: '2.B', look: ['Make your own copy', 'When the parameter is an object'], o: ['```\npublic Timer(Clock c) {\n    start = new Clock(c.getMinutes());\n}', '```\npublic Timer(Clock c) {\n    start = c;\n}', '```\npublic Timer(Clock c) {\n    Clock copy = c;\n    start = copy;\n}', '```\npublic Timer(Clock c) {\n    c = new Clock(c.getMinutes());\n}'], why: '`new Clock(...)` makes a separate object with the same minutes. Later changes to the argument cannot reach it.', no: ['Both names now refer to the same `Clock`.', '`copy` is another reference to the same object, not a new object.', 'The new object is stored in the parameter, and `start` stays `null`.'], v: { x: '30', w: 'Clock k = new Clock(30); Timer t = new Timer(k); k.add(5); System.out.println(t.begin());' } }] }
   ]
 });
 })();

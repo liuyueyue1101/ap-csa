@@ -1,11 +1,12 @@
 (function () {
 const MAKE = 'public static ArrayList<Integer> make(int[] a) { ArrayList<Integer> r = new ArrayList<Integer>(); for (int x : a) { r.add(x); } return r; }';
 APCSA.lesson('u4-9', {
-  topic: '4.9', title: 'The list that skips', mins: 60,
+  topic: '4.9', title: 'The list that skips', full: 'ArrayList Traversals', mins: 60,
   goal: 'Traverse an `ArrayList`, and remove or insert elements during the walk **without** skipping any.',
   art: { code: 'for (int i = 0; i < list.size(); i++) {\n    if (list.get(i) == 0) {\n        list.remove(i);\n    }\n}', cap: 'looks right, is wrong', frag: 1 },
   recap: ['Why does removing inside a forward loop skip an element?', 'Name two ways to fix it.', 'What does Java throw if you remove inside an enhanced `for` loop?', 'Why does inserting inside a forward loop sometimes never end?'],
   home: 'Write "remove all negative numbers" twice: once with a backward loop, once with a `while` loop.',
+  sum: ['The walks are the same as with an array: `list.get(i)` while `i < list.size()`, or `for (String s : list)`.', 'After `remove(i)` the next element slides into place `i`, and `i++` jumps over it.', 'Three cures: walk backward, move on only when nothing was removed, or step back with `i--` after removing.', 'Never add or remove in an enhanced loop: Java can throw a `ConcurrentModificationException`.', '`add(i, x)` pushes the current element to `i + 1`, so a forward loop meets it again. Add an extra `i++` after the insertion.', 'Index too large: a list throws an `IndexOutOfBoundsException`, an array an `ArrayIndexOutOfBoundsException`.'],
   scenes: [
     { b: ['Walking along a list works like walking along an array. The trouble starts when the list **changes under your feet**.'], n: 'Warm-up: what happens to the elements after a removed one? Use the cards from last time.' },
 
@@ -117,15 +118,15 @@ public static void removeRepeats(ArrayList<String> chat) {
     }
 }`, win: 'No one gets skipped. This is the heart of many ArrayList questions.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Inserting is just as tricky'], b: [
       { ask: 'Consider the following method. `list` contains `[1, 3, 3, 2, 3]`. What does it contain after the call `prune(list, 3)`?', pre: MAKE, code: `public static void prune(ArrayList<Integer> list, int k) {
     for (int i = 0; i < list.size(); i++) {
         if (list.get(i) == k) {
             list.remove(i);
         }
     }
-}`, t: '4.9', sk: '3.C', o: ['`[1, 3, 2]`', '`[1, 2]`', '`[1, 3, 2, 3]`', '`[1, 3, 3, 2, 3]`'], why: 'Removing the 3 at index 1 lets the next 3 slide into its place, and `i++` skips it. The last 3 is found and removed.', no: ['This is what the method was meant to do. One 3 is skipped.', 'The last 3 is not skipped, because a 2 stands before it.', 'Two elements are removed.'], v: { e: 'ArrayList<Integer> l = make(new int[] {1, 3, 3, 2, 3}); prune(l, 3); System.out.println(l);' } },
-      { ask: 'Which loop removes **all** strings of length 1 from `ArrayList<String> w`, whatever it contains?', t: '4.9', sk: '3.D', pre: 'ArrayList<String> w = new ArrayList<String>(); w.add("a"); w.add("b"); w.add("cc"); w.add("d");', o: ['```\nfor (int i = w.size() - 1; i >= 0; i--) {\n    if (w.get(i).length() == 1) {\n        w.remove(i);\n    }\n}', '```\nfor (int i = 0; i < w.size(); i++) {\n    if (w.get(i).length() == 1) {\n        w.remove(i);\n    }\n}', '```\nfor (String s : w) {\n    if (s.length() == 1) {\n        w.remove(0);\n    }\n}', '```\nfor (int i = w.size(); i > 0; i--) {\n    if (w.get(i).length() == 1) {\n        w.remove(i);\n    }\n}'], why: 'Going backwards, a removal only moves elements that were already checked.', no: ['It skips the element after each removed one.', 'It removes the wrong element and changes the size inside an enhanced loop.', '`w.get(w.size())` is out of bounds in the first pass.'], v: { x: '[cc]', w: 'System.out.println(w);' } },
+}`, t: '4.9', sk: '3.C', look: ['Remove, and watch who gets away'], o: ['`[1, 3, 2]`', '`[1, 2]`', '`[1, 3, 2, 3]`', '`[1, 3, 3, 2, 3]`'], why: 'Removing the 3 at index 1 lets the next 3 slide into its place, and `i++` skips it. The last 3 is found and removed.', no: ['This is what the method was meant to do. One 3 is skipped.', 'The last 3 is not skipped, because a 2 stands before it.', 'Two elements are removed.'], v: { e: 'ArrayList<Integer> l = make(new int[] {1, 3, 3, 2, 3}); prune(l, 3); System.out.println(l);' } },
+      { ask: 'Which loop removes **all** strings of length 1 from `ArrayList<String> w`, whatever it contains?', t: '4.9', sk: '3.D', look: ['Three cures', 'Remove, and watch who gets away', 'Never change the size in an enhanced loop'], pre: 'ArrayList<String> w = new ArrayList<String>(); w.add("a"); w.add("b"); w.add("cc"); w.add("d");', o: ['```\nfor (int i = w.size() - 1; i >= 0; i--) {\n    if (w.get(i).length() == 1) {\n        w.remove(i);\n    }\n}', '```\nfor (int i = 0; i < w.size(); i++) {\n    if (w.get(i).length() == 1) {\n        w.remove(i);\n    }\n}', '```\nfor (String s : w) {\n    if (s.length() == 1) {\n        w.remove(0);\n    }\n}', '```\nfor (int i = w.size(); i > 0; i--) {\n    if (w.get(i).length() == 1) {\n        w.remove(i);\n    }\n}'], why: 'Going backwards, a removal only moves elements that were already checked.', no: ['It skips the element after each removed one.', 'It removes the wrong element and changes the size inside an enhanced loop.', '`w.get(w.size())` is out of bounds in the first pass.'], v: { x: '[cc]', w: 'System.out.println(w);' } },
       { ask: 'Consider the following code segment. What is the result of executing it?', code: `ArrayList<Integer> v = new ArrayList<Integer>();
 v.add(2);
 v.add(5);
@@ -135,7 +136,7 @@ for (int x : v) {
         v.add(9);
     }
 }
-System.out.println(v);`, t: '4.9', sk: '3.D', o: ['A `ConcurrentModificationException` is thrown.', '`[2, 5, 8, 9]` is printed.', 'An `IndexOutOfBoundsException` is thrown.', 'The code does not compile.'], why: 'The list grows while the enhanced loop is walking through it. The next step of the loop notices and throws.', no: ['The loop never finishes, so the print statement is not reached.', 'No index is used here.', 'The compiler cannot see this problem.'], v: 'rt' }] }
+System.out.println(v);`, t: '4.9', sk: '3.D', look: ['Never change the size in an enhanced loop'], o: ['A `ConcurrentModificationException` is thrown.', '`[2, 5, 8, 9]` is printed.', 'An `IndexOutOfBoundsException` is thrown.', 'The code does not compile.'], why: 'The list grows while the enhanced loop is walking through it. The next step of the loop notices and throws.', no: ['The loop never finishes, so the print statement is not reached.', 'No index is used here.', 'The compiler cannot see this problem.'], v: 'rt' }] }
   ]
 });
 })();

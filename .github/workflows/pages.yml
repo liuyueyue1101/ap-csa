@@ -74,7 +74,7 @@ jobs:
           node scripts/browser-quality-check.cjs u2-11
           node scripts/browser-quality-check.cjs u2-12
           node scripts/browser-quality-check.cjs p-11
-      - name: Prove the answer keys of Units 3 and 4, practice and exams
+      - name: Prove the answer keys of the CSA lessons, practice and exams
         run: |
           node scripts/content-check.cjs
           node scripts/build-catalog.cjs --check

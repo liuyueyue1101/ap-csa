@@ -1,5 +1,5 @@
 APCSA.lesson('u3-7', {
-  topic: '3.7', title: 'What the whole class shares', mins: 60,
+  topic: '3.7', title: 'What the whole class shares', full: 'Class Variables and Methods', mins: 60,
   goal: 'Use `static` variables and methods for things that belong to the **class**, and `final` for values that never change.',
   art: { code: `public class Creature {
     private static int count = 0;
@@ -7,6 +7,7 @@ APCSA.lesson('u3-7', {
 }`, hl: [2], cap: 'one of these is shared' },
   recap: ['How many copies of a `static` variable exist after 100 objects are created?', 'Why can a `static` method not use an instance variable directly?', 'How do you call a public static method from another class?', 'What does `final` prevent?'],
   home: 'Add a class variable that counts your creatures and a constant for the highest energy. Decide for each one: public or private?',
+  sum: ['`static` means: belongs to the class. A **class variable** exists once, no matter how many objects there are.', 'To count objects, make the counter a class variable and add 1 in the constructor. `b = a;` copies a reference and creates nothing.', 'A **class method** has no object. It can use class variables. It reaches instance variables only through an object, for example one that it gets as a parameter.', 'From another class, write the class name first: `Math.sqrt(2)`, `Creature.MAX_ENERGY`.', '`final`: the value is set once and never changes. Constants are usually `public static final` and written in capitals.'],
   scenes: [
     { b: ['On your paper design you wrote one fact that **all** creatures share. Who should store "how many creatures exist"? Not Momo. Not Pixel. The **class** itself.'], n: 'Warm-up: go back to the sorting activity in 3.1, "one per creature or one for the whole class". Today that question gets its Java keyword.' },
 
@@ -52,7 +53,8 @@ System.out.println(c.getCount());`, q: 'Same idea without the word `static`. Wha
     { h: 'Class methods have no object', ek: ['3.7.A.1', '3.7.A.2'], b: [
       { sort: ['Allowed', 'Does not compile'], q: 'You are writing the body of `public static void report()` inside `Creature`. Which lines are allowed?', items: [
         ['`System.out.println(count);` where `count` is static', 0], ['`System.out.println(name);` where `name` is an instance variable', 1, 'Whose name? A class method has no current object.'], ['`eat(3);` where `eat` is an instance method', 1, 'Who should eat? There is no object.'], ['`count = 0;`', 0], ['`getCount();` where `getCount` is static', 0], ['`Creature c = new Creature("Bo"); c.eat(3);`', 0, 'Now there is an object to use.']], why: 'A `static` method sees class variables and other class methods. To touch instance data it needs an **object**, usually one passed in as a parameter.' },
-      { trap: 'The compiler’s sentence for this is: *non-static variable name cannot be referenced from a static context*. Read it as "whose name?"' }] },
+      { trap: 'If a class method uses `name`, the compiler says: *non-static variable name cannot be referenced from a static context*. It means the variable called `name`. Read the sentence as "Whose name?"' },
+      'The other way around there is no problem: a method without `static` may use both kinds, here `name` and `count`. It has an object, and there is only one copy of the class variable. So Java always knows which one is meant.'] },
 
     { h: 'Give it objects, and it can compare them', ek: ['3.7.A.1'], b: [
       { run: `public class Creature {
@@ -133,7 +135,7 @@ System.out.println(half);`, pre: 'class Creature { public static final int MAX_E
     }
 }`, win: 'A shared counter plus a private copy: this is how a class numbers its own objects. In free-response question 2, never make the data of each object `static`: that loses the point.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Hand out ID numbers'], b: [
       { ask: 'Consider the following class. What is printed by the code segment `Pen a = new Pen(3); Pen b = new Pen(4); a.use(); System.out.println(a.info() + " " + b.info());`?', code: `public class Pen {
     private static int total = 0;
     private int ink;
@@ -151,7 +153,7 @@ System.out.println(half);`, pre: 'class Creature { public static final int MAX_E
     public String info() {
         return ink + "/" + total;
     }
-}`, t: '3.7', sk: '3.B', o: ['`2/6 4/6`', '`2/6 4/7`', '`2/2 4/4`', '`2/7 4/7`'], why: '`total` is shared: 0 + 3 + 4 - 1 is 6, and both objects report the same 6.', no: ['There is only one `total`, so both pens must show the same number after the slash.', 'That would be right if `total` were an instance variable.', '`use` also lowers `total`.'], v: { e: 'Pen a = new Pen(3); Pen b = new Pen(4); a.use(); System.out.println(a.info() + " " + b.info());' } },
+}`, t: '3.7', sk: '3.B', look: ['One shared copy', 'Forget `static` and see'], o: ['`2/6 4/6`', '`2/6 4/7`', '`2/2 4/4`', '`2/7 4/7`'], why: '`total` is shared: 0 + 3 + 4 - 1 is 6, and both objects report the same 6.', no: ['There is only one `total`, so both pens must show the same number after the slash.', 'That would be right if `total` were an instance variable.', '`use` also lowers `total`.'], v: { e: 'Pen a = new Pen(3); Pen b = new Pen(4); a.use(); System.out.println(a.info() + " " + b.info());' } },
       { ask: 'In the following class, which method does not compile?', code: `public class Shop {
     private static double taxRate = 0.05;
     private double price;
@@ -171,7 +173,7 @@ System.out.println(half);`, pre: 'class Creature { public static final int MAX_E
     public static double cost() {
         return price + taxRate;
     }
-}`, t: '3.7', sk: '3.D', o: ['`cost`', '`withTax`', '`setRate`', '`taxOn`'], why: '`cost` is a class method that uses the instance variable `price` without an object.', no: ['An instance method may use both kinds of variables.', 'A class method may change a class variable.', 'It uses the `price` of the object passed as a parameter, which is allowed.'], v: 'ce' },
-      { ask: 'A `Library` class should let other classes read the maximum number of loans, which is always 10, but never change it. Which declaration is best?', t: '3.7', sk: '2.B', o: ['`public static final int MAX_LOANS = 10;`', '`public static int MAX_LOANS = 10;`', '`private static final int MAX_LOANS = 10;`', '`private int MAX_LOANS = 10;`'], why: 'Public so that others can read it, static because one copy is enough, final so that nobody can change it.', no: ['Without `final`, any class can assign a new value.', 'Other classes could not read it.', 'Private, one copy per object, and changeable inside the class.'], v: 'man' }] }
+}`, t: '3.7', sk: '3.D', look: ['Class methods have no object', 'Give it objects, and it can compare them'], o: ['`cost`', '`withTax`', '`setRate`', '`taxOn`'], why: '`cost` is a class method that uses the instance variable `price` without an object.', no: ['An instance method may use both kinds of variables.', 'A class method may change a class variable.', 'It uses the `price` of the object passed as a parameter, which is allowed.'], v: 'ce' },
+      { ask: 'A `Library` class should let other classes read the maximum number of loans, which is always 10, but never change it. Which declaration is best?', t: '3.7', sk: '2.B', look: ['Use the class name'], o: ['`public static final int MAX_LOANS = 10;`', '`public static int MAX_LOANS = 10;`', '`private static final int MAX_LOANS = 10;`', '`private int MAX_LOANS = 10;`'], why: 'Public so that others can read it, static because one copy is enough, final so that nobody can change it.', no: ['Without `final`, any class can assign a new value.', 'Other classes could not read it.', 'Private, one copy per object, and changeable inside the class.'], v: 'man' }] }
   ]
 });

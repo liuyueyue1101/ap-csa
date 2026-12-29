@@ -6,9 +6,9 @@
 <title>Lesson • AP CSA Foundations</title>
 <link rel="stylesheet" href="styles.css?v=20261212week11a"/>
 <script>
-/* Unit 3, Unit 4 and the exam weeks have new pages: old links lead there */
+/* All topics and the exam weeks have new pages: old links lead there. The older slides of Units 1 and 2 open with &old=1 */
 (function(){
- var id=new URLSearchParams(location.search).get('id')||'',to=/^u[34]-\d+$/.test(id)?'learn.html?lesson='+id:/^(u4-unit|p-(1[2-9]|20)$)/.test(id)?'practice.html':/^(r-\d|p-exam)/.test(id)?'exam.html':'';
+ var q=new URLSearchParams(location.search),id=q.get('id')||'',to=(/^u[34]-\d+$/.test(id)||/^u[12]-\d+$/.test(id)&&!q.get('old'))?'learn.html?lesson='+id:/^(u4-unit|p-(1[2-9]|20)$)/.test(id)?'practice.html':/^(r-\d|p-exam)/.test(id)?'exam.html':'';
  if(to)location.replace(to);
 })();
 </script>

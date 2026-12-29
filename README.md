@@ -28,8 +28,9 @@ No framework, no build step. Open `index.html`, also directly from the disk.
 | Page | What it is for |
 |---|---|
 | `csa.html` | home of the course: what comes next, all lessons |
-| `lesson.html` | warm-up, Unit 1 and Unit 2: slides with reveals |
-| `learn.html` | Units 3 and 4 and the exam workshops: interactive lessons. Java runs in the browser and can be watched step by step |
+| `unit.html?u=2` | one unit in short: what to remember from every lesson, and its practice. Good for review, also on paper |
+| `learn.html` | 53 interactive lessons, one per topic of Units 1 to 4, and 7 workshops for the exam. Java runs in the browser and can be watched step by step |
+| `lesson.html` | older slides: the warm-up, and an earlier version of Units 1 and 2 |
 | `practice.html` | daily review of missed questions, practice sets for every unit, speed drills, accuracy by topic |
 | `frq.html` | free-response lab with a clock, tests and the scoring guide, and links to the official questions |
 | `exam.html` | four full mock exams: 42 questions in 90 minutes, a break, 4 free-response questions in 90 minutes |

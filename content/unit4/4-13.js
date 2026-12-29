@@ -1,11 +1,12 @@
 (function () {
 const SHOW = 'public static void show(String[][] g) { for (String[] row : g) { for (String s : row) { System.out.print(s); } System.out.println(); } }\npublic static String[][] pic(String s) { String[] p = s.split("/"); String[][] g = new String[p.length][p[0].length()]; for (int r = 0; r < p.length; r++) { for (int c = 0; c < p[0].length(); c++) { g[r][c] = p[r].substring(c, c + 1); } } return g; }';
 APCSA.lesson('u4-13', {
-  topic: '4.13', title: 'Grid workout', mins: 100,
+  topic: '4.13', title: 'Grid workout', full: 'Implementing 2D Array Algorithms', mins: 100,
   goal: 'Compute with a whole grid, one row, one column or a part of it, and change pictures with loops.',
   art: { pixels: '..KKKK....\n.KYYYYK...\nKYKYYKYK..\nKYYYYYYK..\nKYKKKKYK..\n.KYYYYK...\n..KKKK....' },
   recap: ['Sum of one column: which index stays fixed?', 'Where must the row total be set back to 0?', 'How do you find the row with the largest sum?', 'Which cells have a neighbor on the right?'],
   home: 'On paper and without help: write a method that returns the largest row sum of a grid. Then test it in the playground, also with a grid that has only negative numbers.',
+  sum: ['One row: the row index stays, the column moves. One column: the column index stays, the row moves.', 'One answer for the grid: start the sum or the counter before both loops. One answer per row: start it **inside** the outer loop.', 'Best row: compare the total **after** the inner loop, and remember the index of the row.', 'Neighbor on the right: go on while `c < g[0].length - 1`. Neighbor below: go on while `r < g.length - 1`.', 'Mirror a row: `g[r][c]` and `g[r][g[0].length - 1 - c]` trade places, up to the middle.'],
   scenes: [
     { b: ['The fourth free-response question is about a 2D array: 6 points, one method, two loops. The patterns are the ones you know. The question is only **where** to walk.'], n: 'Two sessions. Part A: scenes 1 to 5. Part B: scenes 6 to 10.' },
 
@@ -40,7 +41,8 @@ for (int r = 0; r < g.length; r++) {
     }
     System.out.println("row " + r + ": " + sum);
 }` },
-      { key: 'One answer for the grid: start the accumulator before both loops. One answer per row: start it inside the outer loop.' }] },
+      { key: 'One answer for the grid: start the accumulator before both loops. One answer per row: start it inside the outer loop.' },
+      'How many rows contain a negative number? Decide once per row: `boolean found = false;` at the start of the row, `if (g[r][c] < 0) { found = true; }` in the inner loop, and after the inner loop `if (found) { count++; }`. With `count++` in the first `if`, a row with two negative numbers would count twice.'] },
 
     { h: 'Best row', ek: ['4.13.A.1'], b: [
       { order: ['int best = 0;', 'int max = Integer.MIN_VALUE;', 'for (int r = 0; r < g.length; r++) {', 'int sum = 0;', 'for (int x : g[r]) {', 'sum += x;', '}', 'if (sum > max) {', 'max = sum;', 'best = r;', '}', '}', 'return best;'], alt: [[1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [0, 1, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12], [1, 0, 2, 3, 4, 5, 6, 7, 9, 8, 10, 11, 12]], frag: 1, q: 'Return the index of the row with the largest sum.', why: 'A sum inside, a maximum outside. `Integer.MIN_VALUE` is the smallest `int`, so the first row always beats it.' }] },
@@ -175,7 +177,7 @@ public static boolean columnHasDuplicate(int[][] g, int col) {
     return false;
 }`, win: 'Constructing a correct new 2D array is a point that two out of three students missed in 2025.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Look at the neighbor', 'Let it fall', 'Part B: build a new grid'], b: [
       { ask: 'Consider the following method. What is returned by `find(new int[][] {{4, 9}, {7, 3}, {8, 8}})`?', code: `public static int find(int[][] m) {
     int result = m[0][0];
     for (int r = 0; r < m.length; r++) {
@@ -190,7 +192,7 @@ public static boolean columnHasDuplicate(int[][] g, int col) {
         }
     }
     return result;
-}`, t: '4.13', sk: '3.C', o: ['8', '3', '9', '4'], why: 'The inner part finds the smallest value of each row: 4, 3, 8. The outer part keeps the largest of those.', no: ['3 is the smallest value of the grid. The method keeps the largest of the row minimums.', '9 is the largest value of the grid.', '4 is only the minimum of the first row.'], v: { e: 'System.out.println(find(new int[][] {{4, 9}, {7, 3}, {8, 8}}));' } },
+}`, t: '4.13', sk: '3.C', look: ['Best row', 'One total per row'], o: ['8', '3', '9', '4'], why: 'The inner part finds the smallest value of each row: 4, 3, 8. The outer part keeps the largest of those.', no: ['3 is the smallest value of the grid. The method keeps the largest of the row minimums.', '9 is the largest value of the grid.', '4 is only the minimum of the first row.'], v: { e: 'System.out.println(find(new int[][] {{4, 9}, {7, 3}, {8, 8}}));' } },
       { ask: 'The method should return the number of rows of `g` that contain at least one 0. Which statement describes it?', code: `public static int rowsWithZero(int[][] g) {
     int count = 0;
     for (int[] row : g) {
@@ -201,8 +203,8 @@ public static boolean columnHasDuplicate(int[][] g, int col) {
         }
     }
     return count;
-}`, t: '4.13', sk: '3.D', o: ['It can count the same row more than once.', 'It works as intended.', 'It counts only the first row that contains a zero.', 'It counts columns instead of rows.'], why: 'It counts zeros, not rows. A `boolean` per row would solve it.', no: ['For `{{0, 0}}` it returns 2 instead of 1.', 'Nothing stops the loop after the first row.', 'The outer variable is a row.'], v: { same: ['zeros(g)', 'rows(g)', 'rows(g) > 0 ? 1 : 0', 'rows(turn(g))'], is: 'rowsWithZero(g)', in: ['int[][] g = {{0, 0, 1}, {1, 2, 3}, {4, 0, 0}};', 'int[][] g = {{0, 1}, {0, 2}, {0, 0}};', 'int[][] g = {{1, 2}, {3, 4}};'], help: 'static int[][] turn(int[][] g) { int[][] t = new int[g[0].length][g.length]; for (int r = 0; r < g.length; r++) { for (int c = 0; c < g[0].length; c++) { t[c][r] = g[r][c]; } } return t; } static int zeros(int[][] g) { int n = 0; for (int[] row : g) { for (int x : row) { if (x == 0) { n++; } } } return n; } static int rows(int[][] g) { int n = 0; for (int r = 0; r < g.length; r++) { int[][] one = {g[r]}; if (zeros(one) > 0) { n++; } } return n; }' } },
-      { ask: 'Which code segment stores in `total` the sum of the elements in the **last column** of `int[][] g`?', t: '4.13', sk: '2.B', pre: 'int[][] g = {{1, 2, 3}, {4, 5, 6}}; int total = 0;', o: ['```\nfor (int r = 0; r < g.length; r++) {\n    total += g[r][g[0].length - 1];\n}', '```\nfor (int r = 0; r < g.length; r++) {\n    total += g[r][g.length - 1];\n}', '```\nfor (int c = 0; c < g[0].length; c++) {\n    total += g[g.length - 1][c];\n}', '```\nfor (int r = 0; r < g.length; r++) {\n    total += g[r][g[0].length];\n}'], why: 'The column index is fixed at the last column, `g[0].length - 1`, and the row index moves.', no: ['`g.length - 1` is the last **row** index. It fits only by luck in a square grid.', 'This adds the last row.', 'The column index is one too large.'], v: { x: '9', w: 'System.out.println(total);' } }] }
+}`, t: '4.13', sk: '3.D', look: ['One total per row', 'Best row'], o: ['It can count the same row more than once.', 'It works as intended.', 'It counts only the first row that contains a zero.', 'It counts columns instead of rows.'], why: 'It counts zeros, not rows. A `boolean` per row would solve it.', no: ['For `{{0, 0}}` it returns 2 instead of 1.', 'Nothing stops the loop after the first row.', 'The outer variable is a row.'], v: { same: ['zeros(g)', 'rows(g)', 'rows(g) > 0 ? 1 : 0', 'rows(turn(g))'], is: 'rowsWithZero(g)', in: ['int[][] g = {{0, 0, 1}, {1, 2, 3}, {4, 0, 0}};', 'int[][] g = {{0, 1}, {0, 2}, {0, 0}};', 'int[][] g = {{1, 2}, {3, 4}};'], help: 'static int[][] turn(int[][] g) { int[][] t = new int[g[0].length][g.length]; for (int r = 0; r < g.length; r++) { for (int c = 0; c < g[0].length; c++) { t[c][r] = g[r][c]; } } return t; } static int zeros(int[][] g) { int n = 0; for (int[] row : g) { for (int x : row) { if (x == 0) { n++; } } } return n; } static int rows(int[][] g) { int n = 0; for (int r = 0; r < g.length; r++) { int[][] one = {g[r]}; if (zeros(one) > 0) { n++; } } return n; }' } },
+      { ask: 'Which code segment stores in `total` the sum of the elements in the **last column** of `int[][] g`?', t: '4.13', sk: '2.B', look: ['Fix one index', 'u4-12/5 The bounds trap'], pre: 'int[][] g = {{1, 2, 3}, {4, 5, 6}}; int total = 0;', o: ['```\nfor (int r = 0; r < g.length; r++) {\n    total += g[r][g[0].length - 1];\n}', '```\nfor (int r = 0; r < g.length; r++) {\n    total += g[r][g.length - 1];\n}', '```\nfor (int c = 0; c < g[0].length; c++) {\n    total += g[g.length - 1][c];\n}', '```\nfor (int r = 0; r < g.length; r++) {\n    total += g[r][g[0].length];\n}'], why: 'The column index is fixed at the last column, `g[0].length - 1`, and the row index moves.', no: ['`g.length - 1` is the last **row** index. It fits only by luck in a square grid.', 'This adds the last row.', 'The column index is one too large.'], v: { x: '9', w: 'System.out.println(total);' } }] }
   ]
 });
 })();

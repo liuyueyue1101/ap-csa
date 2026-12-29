@@ -1,10 +1,11 @@
 (function () {
 APCSA.lesson('u4-4', {
-  topic: '4.4', title: 'Walk the whole row', mins: 60,
+  topic: '4.4', title: 'Walk the whole row', full: 'Array Traversals', mins: 60,
   goal: 'Traverse an array with an indexed loop or an enhanced `for` loop, and choose the right one.',
   art: { code: 'for (int i = 0; i < a.length; i++)\n\nfor (int value : a)', frag: 1, cap: 'two ways to walk' },
   recap: ['Say the header of an indexed traversal from memory.', 'What does the enhanced `for` variable hold: the element or a copy?', 'Name two jobs an enhanced `for` loop cannot do.', 'How can an enhanced `for` loop still change objects?'],
   home: 'Write both loops that print every element of `double[] prices`. Then write the version that prints them backwards.',
+  sum: ['**Traversal** means visiting every element. With an index: `for (int i = 0; i < a.length; i++)`, and `a[i]` inside.', 'Enhanced loop: `for (int x : a)`. The variable `x` is a **copy** of the element, so a new value for `x` leaves the array alone.', 'Take the index when you want to change elements, compare neighbors, report a position, or walk in another order.', 'With an enhanced loop you can call methods on the objects and change them. You cannot put different objects into the array.'],
   scenes: [
     { b: ['**Traversing** means visiting every element, in order. It is the engine of Unit 4: sums, searches, sorting, all of it rides on this loop.'], n: 'Warm-up: last valid index? What does new String[3] contain?' },
 
@@ -99,18 +100,18 @@ public static void fixNegatives(int[] a) {
     }
 }`, win: 'One reads, one writes. That difference decides the loop.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Copies of arrows can still reach objects'], b: [
       { ask: 'Consider the following code segment. What is printed?', code: `int[] a = {2, 4, 6, 8, 10};
 for (int i = 1; i < a.length; i += 2) {
     a[i] = a[i - 1] + a[i];
 }
 for (int x : a) {
     System.out.print(x + " ");
-}`, t: '4.4', sk: '3.B', o: ['`2 6 6 14 10 `', '`2 6 12 20 30 `', '`2 4 6 8 10 `', '`6 4 14 8 10 `'], why: '`i` is 1 and 3 only. `a[1]` becomes 2 + 4 and `a[3]` becomes 6 + 8.', no: ['That would be the result with `i++`: a running total.', 'The loop stores into `a[i]`, so the array does change.', 'The sum is stored at the odd index, not at the one before it.'], v: 'out' },
+}`, t: '4.4', sk: '3.B', look: ['The indexed walk', 'The enhanced walk'], o: ['`2 6 6 14 10 `', '`2 6 12 20 30 `', '`2 4 6 8 10 `', '`6 4 14 8 10 `'], why: '`i` is 1 and 3 only. `a[1]` becomes 2 + 4 and `a[3]` becomes 6 + 8.', no: ['That would be the result with `i++`: a running total.', 'The loop stores into `a[i]`, so the array does change.', 'The sum is stored at the odd index, not at the one before it.'], v: 'out' },
       { ask: 'Consider the following code segment. Which loop can replace the indexed loop so that the output stays the same?', code: `int[] vals = {3, 1, 4};
 for (int i = 0; i < vals.length; i++) {
     System.out.print(vals[i]);
-}`, t: '4.4', sk: '2.B', o: ['```\nfor (int v : vals) {\n    System.out.print(v);\n}', '```\nfor (int v : vals) {\n    System.out.print(vals[v]);\n}', '```\nfor (int v = 0; v < vals.length; v++) {\n    System.out.print(v);\n}', '```\nfor (vals v : int) {\n    System.out.print(v);\n}'], why: 'The loop variable **is** the element.', no: ['`v` is already a value, not an index. `vals[3]` is out of bounds.', 'This prints the positions 0, 1, 2.', 'The order is element type, variable, colon, array.'], v: { each: '#', code: 'int[] vals = {3, 1, 4};', x: '314' } },
+}`, t: '4.4', sk: '2.B', look: ['Same loop, two spellings', 'The enhanced walk'], o: ['```\nfor (int v : vals) {\n    System.out.print(v);\n}', '```\nfor (int v : vals) {\n    System.out.print(vals[v]);\n}', '```\nfor (int v = 0; v < vals.length; v++) {\n    System.out.print(v);\n}', '```\nfor (vals v : int) {\n    System.out.print(v);\n}'], why: 'The loop variable **is** the element.', no: ['`v` is already a value, not an index. `vals[3]` is out of bounds.', 'This prints the positions 0, 1, 2.', 'The order is element type, variable, colon, array.'], v: { each: '#', code: 'int[] vals = {3, 1, 4};', x: '314' } },
       { ask: 'The method below should return `true` if every element of `a` is even. What is the problem?', code: `public static boolean allEven(int[] a) {
     for (int x : a) {
         if (x % 2 == 0) {
@@ -118,7 +119,7 @@ for (int i = 0; i < vals.length; i++) {
         }
     }
     return false;
-}`, t: '4.4', sk: '3.D', o: ['It returns `true` as soon as it finds one even element.', 'It cannot use an enhanced `for` loop, because it needs an index.', 'It throws an exception when `a` contains an odd element.', 'It does not compile, because `x` is not declared.'], why: 'One even element proves nothing about the others. Return `false` at the first odd element, and `true` after the loop.', no: ['The method only reads values. No index is needed.', 'Odd values are simply skipped.', '`x` is declared in the loop header.'], v: { same: ['even(a) > 0', null, null, null], is: 'allEven(a)', in: ['int[] a = {1, 2, 3};', 'int[] a = {2, 4};', 'int[] a = {1, 3};', 'int[] a = {3, 5, 6};'], help: 'static int even(int[] a) { int n = 0; for (int x : a) { if (x % 2 == 0) { n++; } } return n; }' } }] }
+}`, t: '4.4', sk: '3.D', look: ['u3-5/5 Returning from inside a loop', 'Which loop fits the job?'], o: ['It returns `true` as soon as it finds one even element.', 'It cannot use an enhanced `for` loop, because it needs an index.', 'It throws an exception when `a` contains an odd element.', 'It does not compile, because `x` is not declared.'], why: 'One even element proves nothing about the others. Return `false` at the first odd element, and `true` after the loop.', no: ['The method only reads values. No index is needed.', 'Odd values are simply skipped.', '`x` is declared in the loop header.'], v: { same: ['even(a) > 0', null, null, null], is: 'allEven(a)', in: ['int[] a = {1, 2, 3};', 'int[] a = {2, 4};', 'int[] a = {1, 3};', 'int[] a = {3, 5, 6};'], help: 'static int even(int[] a) { int n = 0; for (int x : a) { if (x % 2 == 0) { n++; } } return n; }' } }] }
   ]
 });
 })();

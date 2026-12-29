@@ -12,11 +12,12 @@ const CR = `public class Creature {
         return food;
     }`;
 APCSA.lesson('u3-6', {
-  topic: '3.6', title: 'Handing over an object', mins: 65,
+  topic: '3.6', title: 'Handing over an object', full: 'Methods: Passing and Returning References of an Object', mins: 65,
   goal: 'Predict what happens when an object is passed to a method or returned from one, and write methods that work with **two objects**.',
   art: { viz: 'creature', label: 'It is about to meet another one' },
   recap: ['What exactly is copied when an object is passed as an argument?', 'Why does `other = new Creature(...)` inside a method not change the caller’s object?', 'When may a method use `other.food` even though `food` is private?', 'What does an accessor return when the instance variable is an object?'],
   home: 'Write a method for your creature that takes another creature as a parameter and changes both. Draw the boxes and arrows for one call.',
+  sum: ['Java copies the value in the variable. For an object this value is the **reference**, so parameter and argument lead to the same object.', 'A method can change an object that it receives. Do this only when the description asks for it.', '`a = new Lamp(100);` inside a method moves only the local arrow. The caller notices nothing.', 'Code in a class may use the private variables of **every** object of that class, as in `other.food`. For an object of another class it needs the public methods.', 'If an accessor returns an object, it returns a reference to the original. Whoever gets it can change the object. A `String` is safe, because it can never change.'],
   scenes: [
     { b: ['A primitive argument is copied. What about a whole creature?\n\nThe rule stays the same: **the value in the variable is copied**. For an object, that value is a reference, an arrow.'], n: 'Warm-up: "What happened to the caller’s bites variable last time?" Then ask for a prediction: same for objects?' },
 
@@ -80,6 +81,7 @@ System.out.println(momo.getHome().getX());`, q: '`getHome` looks like a harmless
       { tip: 'A `String` is safe to return. It cannot be changed, so a shared reference does no harm.' }] },
 
     { h: 'Compare two objects', b: [
+      'Inside a method, `this` is the object before the dot in the call. (More about it in 3.9.) `this == other` only asks whether both names lead to the same object. To compare what is inside, compare the variables: numbers with `==` or `>`, Strings with `equals`.',
       { run: `${CR}
 
     // write richerThan
@@ -131,7 +133,7 @@ public static Song longer(Song a, Song b) {
     return a;
 }`, win: 'The method hands back an arrow to one of the two songs.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['What comes back is also an arrow'], b: [
       { ask: 'Consider the following class and method. What is printed by the code segment `Box b = new Box(2); adjust(b); System.out.println(b.getSize());`?', code: `public class Box {
     private int size;
     public Box(int s) { size = s; }
@@ -145,7 +147,7 @@ public static void adjust(Box x) {
     y.grow(4);
     x = new Box(1);
     x.grow(10);
-}`, t: '3.6', sk: '3.C', o: ['9', '2', '5', '11'], why: '`x` and `y` both refer to the caller’s box: 2 + 3 + 4 is 9. Then `x` moves to a new box, and growing that one does not affect `b`.', no: ['The method receives a reference, so `grow` does change the caller’s object.', '`y` refers to the same box, so its `grow(4)` counts too.', '11 is the size of the new box that only `x` can reach.'], v: { e: 'Box b = new Box(2); adjust(b); System.out.println(b.getSize());' } },
+}`, t: '3.6', sk: '3.C', look: ['Moving the arrow is not changing the object', 'Two arrows, one object'], o: ['9', '2', '5', '11'], why: '`x` and `y` both refer to the caller’s box: 2 + 3 + 4 is 9. Then `x` moves to a new box, and growing that one does not affect `b`.', no: ['The method receives a reference, so `grow` does change the caller’s object.', '`y` refers to the same box, so its `grow(4)` counts too.', '11 is the size of the new box that only `x` can reach.'], v: { e: 'Box b = new Box(2); adjust(b); System.out.println(b.getSize());' } },
       { ask: 'The method `sameTeam` is in the class `Player`. It should return `true` if this player and `other` are on the same team. Which expression can replace the missing expression?', code: `public class Player {
     private String team;
 
@@ -156,10 +158,10 @@ public static void adjust(Box x) {
     public boolean sameTeam(Player other) {
         return /* missing expression */;
     }
-}`, t: '3.6', sk: '2.C', o: ['`team.equals(other.team)`', '`other.equals(team)`', '`this == other`', '`Player.team.equals(other.team)`'], why: 'Both `team` variables are accessible because `other` is also a `Player`, and `equals` compares the text.', no: ['This compares a `Player` with a `String`, which is never equal.', 'Two different players can be on the same team. This asks whether they are the same object.', '`team` belongs to objects, not to the class, so this does not compile.'], v: { x: 'true false', w: 'Player a = new Player("red"); Player b = new Player(new String("red")); System.out.println(a.sameTeam(b) + " " + a.sameTeam(new Player("blue")));' } },
+}`, t: '3.6', sk: '2.C', look: ['Same class, no walls', 'Compare two objects'], o: ['`team.equals(other.team)`', '`other.equals(team)`', '`this == other`', '`Player.team.equals(other.team)`'], why: 'Both `team` variables are accessible because `other` is also a `Player`, and `equals` compares the text.', no: ['This compares a `Player` with a `String`, which is never equal.', 'Two different players can be on the same team. This asks whether they are the same object.', '`team` belongs to objects, not to the class, so this does not compile.'], v: { x: 'true false', w: 'Player a = new Player("red"); Player b = new Player(new String("red")); System.out.println(a.sameTeam(b) + " " + a.sameTeam(new Player("blue")));' } },
       { ask: 'Consider the following method in a class other than `Account`. The `Account` class has a private `double` variable `balance`, a public method `getBalance()`, and a public method `deposit(double amt)`. Which statement about the method is true?', code: `public static void bonus(Account a) {
     a.deposit(a.getBalance() * 0.1);
-}`, pre: 'class Account { private double balance; public Account(double b) { balance = b; } public double getBalance() { return balance; } public void deposit(double amt) { balance += amt; } }', t: '3.6', sk: '4.A', o: ['It increases the balance of the caller’s account by 10 percent.', 'It has no effect on the caller’s account, because `a` is a copy of the account.', 'It does not compile, because `balance` is private.', 'It sets the balance of the caller’s account to 10 percent of its value.'], why: '`a` refers to the same account the caller has, and only public methods are used.', no: ['The reference is copied, not the account.', 'The method never names `balance`. It uses the public methods.', '`deposit` adds the amount. It does not replace the balance.'], v: { same: ['110.0', '100.0', null, '10.0'], is: 'a.getBalance()', in: ['Account a = new Account(100); bonus(a);'] } }] }
+}`, pre: 'class Account { private double balance; public Account(double b) { balance = b; } public double getBalance() { return balance; } public void deposit(double amt) { balance += amt; } }', t: '3.6', sk: '4.A', look: ['Two arrows, one object', 'Same class, no walls'], o: ['It increases the balance of the caller’s account by 10 percent.', 'It has no effect on the caller’s account, because `a` is a copy of the account.', 'It does not compile, because `balance` is private.', 'It sets the balance of the caller’s account to 10 percent of its value.'], why: '`a` refers to the same account the caller has, and only public methods are used.', no: ['The reference is copied, not the account.', 'The method never names `balance`. It uses the public methods.', '`deposit` adds the amount. It does not replace the balance.'], v: { same: ['110.0', '100.0', null, '10.0'], is: 'a.getBalance()', in: ['Account a = new Account(100); bonus(a);'] } }] }
   ]
 });
 })();

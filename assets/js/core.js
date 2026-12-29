@@ -7,6 +7,8 @@
     id: 'csa', name: 'AP CSA', pre: 'apcsa-', home: 'csa.html', hub: 'index.html', day: 'Wednesday, May 12', short: 'May 12',
     nav: [['index.html', 'Today'], ['csa.html', 'AP CSA'], ['practice.html', 'Practice'], ['exam.html', 'Mock exams'], ['frq.html', 'FRQ lab'], ['playground.html', 'Playground'], ['schedule.html', 'Schedule']],
     units: { 1: 'Using Objects and Methods', 2: 'Selection and Iteration', 3: 'Class Creation', 4: 'Data Collections', 0: 'Units 1 and 2 together' },
+    weights: { 1: '15 to 25', 2: '25 to 35', 3: '10 to 18', 4: '30 to 40' },
+    about: { 1: 'Store values, calculate with them, and use objects and methods that somebody else wrote.', 2: 'Programs that decide and repeat, and the classic algorithms that every loop is built from.', 3: 'Write your own classes: design, instance variables, constructors, methods, and what the whole class shares.', 4: 'Many values at once: arrays, lists, grids and files, then searching, sorting and recursion.' },
     order: [1, 2, 0, 3, 4], drillText: 'Ten questions with new numbers every time. This is how tracing becomes automatic.',
     nq: 42, mcq: 90 * 60, frq: 90 * 60, wM: 55, wF: 45, maxF: 25, bands: [76, 60, 45, 35], ref: 'Java reference', setNote: '', frqNote: 'About 22 minutes per question. No compiler and no color in the editor, as in the real exam.',
     tags: [['concept', 'I did not know it'], ['read', 'I misread it'], ['trace', 'I slipped while tracing'], ['time', 'I ran out of time or guessed']],
@@ -30,7 +32,7 @@
   };
   const esc = A.esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-  /* small markdown: `code`, **bold**, *italic*, [text](url), lists, blank-line paragraphs */
+  /* small markdown: `code`, **bold**, *italic*, [text](url), lists, blank-line paragraphs, ``` for code or a printed figure */
   const inline = A.inline = s => {
     const keep = [];
     if (A.tex) s = A.nbsp(String(s)).replace(/\$\$([^$]+)\$\$|([(“]?)\$([^$]+)\$(\u00a0[^\s<*|$]+|[.,;:!?)”]*)/g, (m, d, y, t, z) => { const x = A.tex(d || t, !!d); keep.push(y || z ? t.length < 32 ? '<span class="nw">' + y + x + z + '</span>' : y + x + z : t && t.length < 20 ? '<span class="nw">' + x + '</span>' : x); return '\u0001' + (keep.length - 1) + '\u0002'; });   // formulas: physics only
@@ -39,10 +41,14 @@
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+|[\w./#?=&-]+)\)/g, (m, t, u) => '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>');
     return s.replace(/\u0001(\d+)\u0002/g, (m, i) => keep[+i]);
   };
-  A.md = s => String(s).trim().split(/\n\s*\n/).map(b => {
-    const runs = []; b.split('\n').forEach(l => { const k = /^\s*- /.test(l) ? 'ul' : /^\s*\d+\. /.test(l) ? 'ol' : 'p', r = runs[runs.length - 1]; if (r && r[0] === k) r.push(l); else runs.push([k, l]); });
-    return runs.map(([k, ...ls]) => k === 'p' ? '<p>' + ls.map(inline).join('<br>') + '</p>' : '<' + k + '>' + ls.map(l => '<li>' + inline(l.replace(/^\s*(-|\d+\.) /, '')) + '</li>').join('') + '</' + k + '>').join('');
-  }).join('');
+  A.md = s => {
+    const figs = []; s = String(s).replace(/(?:^|\n)```\n([\s\S]*?)\n?```(?=\n|$)/g, (m, c) => { figs.push('<pre class="tfig">' + (/[;{]/.test(c) ? A.codeLines(c).join('\n') : esc(c)) + '</pre>'); return '\n\n\u0003' + (figs.length - 1) + '\n\n'; });
+    return s.trim().split(/\n\s*\n/).map(b => {
+      const fig = /^\u0003(\d+)$/.exec(b.trim()); if (fig) return figs[+fig[1]];
+      const runs = []; b.split('\n').forEach(l => { const k = /^\s*- /.test(l) ? 'ul' : /^\s*\d+\. /.test(l) ? 'ol' : 'p', r = runs[runs.length - 1]; if (r && r[0] === k) r.push(l); else runs.push([k, l]); });
+      return runs.map(([k, ...ls]) => k === 'p' ? '<p>' + ls.map(inline).join('<br>') + '</p>' : '<' + k + '>' + ls.map(l => '<li>' + inline(l.replace(/^\s*(-|\d+\.) /, '')) + '</li>').join('') + '</' + k + '>').join('');
+    }).join('');
+  };
   A.text = (s, cls) => h('div' + (cls ? '.' + cls : ''), { html: A.md(s) });
 
   /* Java highlighting: list of [class, text] */
@@ -95,6 +101,8 @@
     return p;
   };
   A.progress = A.makeProgress(S);
+  /* a lesson finished on these pages. The older slides of CSA Units 1 and 2 saved their progress under the same ids, so there only a result of this player counts */
+  A.lessonDone = id => CO.id === 'csa' && /^u[12]-/.test(id) ? !!S.get('lesson-results', {})[id] : A.progress.has(id);
   /* spaced review: a missed question comes back after 1, 3, 7, 16 and 35 days. The physics unit checks (1c-01 ...) come before the lessons: a miss there is no weakness yet */
   const GAP = [1, 3, 7, 16, 35], check = id => CO.id === 'phys' && /^\dc-/.test(id);
   A.dueIn = S => { const v = S.get('review', {}), t = A.day(); return Object.keys(v).filter(k => v[k].due <= t).sort((a, b) => v[a].due - v[b].due); };
@@ -112,6 +120,14 @@
 
   A.load = src => new Promise((ok, no) => { const have = document.querySelector('script[data-src="' + src + '"]'); if (have) { if (have.dataset.ready) ok(); else { have.addEventListener('load', ok); have.addEventListener('error', no); } return; } const s = h('script', { src: src + (A.version ? '?v=' + A.version : ''), 'data-src': src }); s.addEventListener('load', () => { s.dataset.ready = '1'; ok(); }); s.addEventListener('error', () => no(new Error('Could not load ' + src))); document.head.append(s); });
   A.param = k => new URLSearchParams(location.search).get(k);
+  /* the Back button can bring back a frozen copy of a page: a list with old ticks, a timed set with a dead clock. Load these again.
+   * Lessons, sets without a clock, results and the playground stay as they are: answers and opened rows live only in memory */
+  if (window.addEventListener) window.addEventListener('pageshow', e => { if (e.persisted && !document.querySelector('.lesson, .drill, .frq, .plainp, .res, .play')) location.reload(); });
+  /* the units that a reader opened in a list belong to this entry of the browser history: they are still open after Back and after a reload */
+  A.keepFolds = () => {
+    const l = [...document.querySelectorAll('details.un')], now = () => l.map(d => d.open ? 1 : 0).join(''), was = (history.state || {}).folds; if (was && was.length === l.length) l.forEach((d, i) => { d.open = was[i] === '1'; });
+    let last = now(); l.forEach(d => d.addEventListener('toggle', () => { if (now() !== last) { last = now(); history.replaceState(Object.assign({}, history.state, { folds: last }), ''); } }));
+  };
   A.plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   A.clock = s => { s = Math.max(0, Math.round(s)); const p = x => String(x).padStart(2, '0'); return s >= 3600 ? Math.floor(s / 3600) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60) : Math.floor(s / 60) + ':' + p(s % 60); };
 

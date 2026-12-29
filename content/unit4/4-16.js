@@ -1,6 +1,6 @@
 (function () {
 APCSA.lesson('u4-16', {
-  topic: '4.16', title: 'A method that calls itself', mins: 60,
+  topic: '4.16', title: 'A method that calls itself', full: 'Recursion', mins: 60,
   goal: 'Trace a **recursive** method call by call, and say what it returns or prints.',
   art: { code: `public static int f(int n) {
     if (n == 0) {
@@ -10,6 +10,7 @@ APCSA.lesson('u4-16', {
 }`, hl: [2, 5], cap: 'an exit, and a smaller copy of the same problem' },
   recap: ['What are the two parts every recursive method needs?', 'What happens without a base case?', 'How many variables called `n` exist while `f(3)` is running at its deepest point?', 'Code after the recursive call: when does it run?'],
   home: 'Trace `f(5)` on paper: write one line per call, then fill in the return values from the bottom up. The exam never asks you to write recursion, only to read it.',
+  sum: ['A **recursive** method calls itself. It needs a **base case**, which makes no further call, and a call with a smaller problem.', 'Every call has its own parameters and local variables. Trace them on paper, one line per call.', 'If the base case is never reached, the program ends with a `StackOverflowError`.', 'Code before the recursive call runs on the way down. Code after it runs on the way back, in reverse order.', 'What recursion can do, a loop can do, and the other way around.'],
   scenes: [
     { b: ['Stand in a long line and want to know your position? Ask the person in front of you: "What is your number?" They ask the next one. The first person says "1". Then the answers travel back, plus one each time.\n\nThat is **recursion**.'], n: 'Act it out with three people. The first person is the base case. Reading recursion is on the exam, writing it is not.' },
 
@@ -83,25 +84,25 @@ up(4);`, why: 'Call first, then print: every print waits until the smaller calls
 
 System.out.println(fib(6));`, why: '0, 1, 1, 2, 3, 5, 8. With two calls, draw a **tree** instead of a list.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Two calls at once'], b: [
       { ask: 'Consider the following method. What is returned by `mystery(17)`?', code: `public static int mystery(int n) {
     if (n < 5) {
         return n;
     }
     return 1 + mystery(n - 5);
-}`, t: '4.16', sk: '3.C', o: ['5', '3', '2', '4'], why: '17, 12, 7, 2. Three calls add 1 each, and the base case returns 2: 3 + 2 is 5.', no: ['3 counts the added ones but forgets the 2 from the base case.', '2 is the value of the base case alone.', 'The base case returns `n`, which is 2, not 1.'], v: { e: 'System.out.println(mystery(17));' } },
+}`, t: '4.16', sk: '3.C', look: ['Everyone has their own n', 'An exit and a smaller step'], o: ['5', '3', '2', '4'], why: '17, 12, 7, 2. Three calls add 1 each, and the base case returns 2: 3 + 2 is 5.', no: ['3 counts the added ones but forgets the 2 from the base case.', '2 is the value of the base case alone.', 'The base case returns `n`, which is 2, not 1.'], v: { e: 'System.out.println(mystery(17));' } },
       { ask: 'Consider the following method. What is printed by the call `show(1234)`?', code: `public static void show(int n) {
     if (n > 9) {
         show(n / 10);
     }
     System.out.print(n % 10);
-}`, t: '4.16', sk: '3.C', o: ['`1234`', '`4321`', '`1`', '`4`'], why: 'The print comes after the call, so the call with the fewest digits prints first: 1, then 2, 3, 4.', no: ['That would be the result with the print before the call.', 'The waiting calls still have to print.', 'The first call prints last, after all the others.'], v: { e: 'show(1234);' } },
+}`, t: '4.16', sk: '3.C', look: ['Before or after the call?'], o: ['`1234`', '`4321`', '`1`', '`4`'], why: 'The print comes after the call, so the call with the fewest digits prints first: 1, then 2, 3, 4.', no: ['That would be the result with the print before the call.', 'The waiting calls still have to print.', 'The first call prints last, after all the others.'], v: { e: 'show(1234);' } },
       { ask: 'For which value of `n` does the call `g(n)` lead to infinite recursion?', code: `public static int g(int n) {
     if (n == 1) {
         return 0;
     }
     return 1 + g(n - 3);
-}`, t: '4.16', sk: '4.B', o: ['6', '1', '4', '10'], why: '6, 3, 0, -3 and so on. It never equals 1.', no: ['This is the base case itself.', '4, 1. It stops.', '10, 7, 4, 1. It stops.'], v: { each: 'g(#);', stops: 1 } }] }
+}`, t: '4.16', sk: '4.B', look: ['No exit'], o: ['6', '1', '4', '10'], why: '6, 3, 0, -3 and so on. It never equals 1.', no: ['This is the base case itself.', '4, 1. It stops.', '10, 7, 4, 1. It stops.'], v: { each: 'g(#);', stops: 1 } }] }
   ]
 });
 })();

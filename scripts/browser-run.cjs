@@ -1,6 +1,7 @@
 /* browser-run.cjs - opens pages of this repository in headless Chrome and collects what a test function inside the page reports.
  * Used by browser-lesson-check.cjs, attempts-check.cjs, exam-check.cjs and physics-browser-check.cjs. No packages needed.
  * CHROME_BIN names the browser if it is not on the PATH, SIZE=500x900 sets the window, JOBS the number of pages at the same time.
+ * Chrome opens no window below 500 px. For the width of a phone, SIZE=360x740, let CHROME_BIN name a chrome-headless-shell.
  */
 'use strict';
 const fs = require('fs'), http = require('http'), path = require('path'), os = require('os'), { spawn, spawnSync } = require('child_process');
@@ -18,7 +19,7 @@ exports.run = (pages, qa, count) => {
   const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://127.0.0.1'), file = path.join(root, decodeURIComponent(u.pathname));
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
-    let body = fs.readFileSync(file); if (file.endsWith('.html')) body = String(body).replace('<body>', "<body><script>window.qaErrors=[];addEventListener('error',function(e){qaErrors.push('page error: '+(e.message||'could not load '+(e.target.src||e.target.href)));},true);(" + stray + ')();</script>').replace('</body>', '<script>(' + qa + ')();</script></body>');
+    let body = fs.readFileSync(file); if (file.endsWith('.html')) body = String(body).replace('<body>', "<body><script>window.qaErrors=[];if(innerWidth>" + parseInt(process.env.SIZE || 1440) + ")qaErrors.push('the window is '+innerWidth+' px wide, wider than SIZE asks for');addEventListener('error',function(e){qaErrors.push('page error: '+(e.message||'could not load '+(e.target.src||e.target.href)));},true);(" + stray + ')();</script>').replace('</body>', '<script>(' + qa + ')();</script></body>');
     res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body);
   });
   const open = (port, page) => new Promise(done => {

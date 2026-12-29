@@ -20,11 +20,12 @@ const C = `public class Creature {
     }
 }`;
 APCSA.lesson('u3-3', {
-  topic: '3.3', title: 'Anatomy of a class', mins: 60,
+  topic: '3.3', title: 'Anatomy of a class', full: 'Anatomy of a Class', mins: 60,
   goal: 'Read and write the parts of a class, and decide what is `public` and what is `private`.',
   art: { viz: 'creature' },
   recap: ['Name the parts of a class in the order they usually appear.', 'Who can use a `private` instance variable?', 'Two `Creature` objects: how many `hunger` variables exist?', 'What is wrong with `public class Creature()`?'],
   home: 'Take your paper design from 3.1. Write the class header and the private instance variables for it, with types. Leave the constructor for next time.',
+  sum: ['A **class** is the blueprint. An **object** is one thing built from it, with its **own copy** of every instance variable.', 'Usual order inside a class: instance variables, constructors, methods. The class header has no parentheses: `public class Snack`.', '`private`: only code inside this class. `public`: code from anywhere.', '**Encapsulation**: the details stay inside the class. Instance variables are `private`. Constructors, and the methods that others need, are `public`.', 'A `private` method is a helper. Only code in the same class can call it.', 'A constructor has the name of the class and no return type. With `void` in front it is an ordinary method, and the object is never set up.'],
   scenes: [
     { b: ['Last time you drew a blueprint. Today it becomes Java.\n\nA **class** is the blueprint. An **object** is one creature built from it.'], n: 'Have the paper design on the table. Warm-up question: "What did + and - mean in your drawing?"' },
 
@@ -169,7 +170,7 @@ System.out.println(a.getHunger() + " " + b.getHunger());`, q: 'Step through and 
     }
 }`, win: 'A complete class with private data. This is the skeleton of free-response question 2.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Headers people get wrong', 'One blueprint, separate copies', 'Write a class from its description'], b: [
       { ask: 'Consider the following class. Which statement about access to `points` is true?', code: `public class Player {
     private int points;
 
@@ -180,8 +181,8 @@ System.out.println(a.getHunger() + " " + b.getHunger());`, q: 'Step through and 
     public void score(int p) {
         points += p;
     }
-}`, t: '3.3', sk: '2.B', o: ['Only code inside the `Player` class can use `points` directly.', 'Only the constructor can use `points` directly.', 'Any class that creates a `Player` object can use `points` directly.', 'No code can change `points` after the constructor runs.'], why: '`private` limits direct access to the declaring class. Every constructor and method of `Player` is inside that class.', no: ['`score` is also inside the class, and it changes `points`.', 'Creating the object does not open its private data.', '`score` changes it. Only `final` would prevent a change.'], v: 'man' },
-      { ask: 'The following class is used by another class. Which code segment in that other class compiles?', t: '3.3', sk: '3.D', code: `public class Player {
+}`, t: '3.3', sk: '2.B', look: ['The compiler is the guard'], o: ['Only code inside the `Player` class can use `points` directly.', 'Only the constructor can use `points` directly.', 'Any class that creates a `Player` object can use `points` directly.', 'No code can change `points` after the constructor runs.'], why: '`private` limits direct access to the declaring class. Every constructor and method of `Player` is inside that class.', no: ['`score` is also inside the class, and it changes `points`.', 'Creating the object does not open its private data.', '`score` changes it. Only `final` would prevent a change.'], v: 'man' },
+      { ask: 'The following class is used by another class. Which code segment in that other class compiles?', t: '3.3', sk: '3.D', look: ['The compiler is the guard', 'u1-13/4 Does it fit?', 'u1-9/6 An answer, or only an action?'], code: `public class Player {
     private int points;
 
     public Player() {
@@ -193,7 +194,7 @@ System.out.println(a.getHunger() + " " + b.getHunger());`, q: 'Step through and 
     }
 }`,
         o: ['```\nPlayer p = new Player();\np.score(10);', '```\nPlayer p = new Player();\np.points = 10;', '```\nPlayer p = new Player(10);', '```\nPlayer p = new Player();\nint n = p.score(10);'], why: '`score` is public and `void`, and it is called on an object with one `int`.', no: ['`points` is private to `Player`.', 'The only constructor takes no arguments.', '`score` is `void`, so it gives back nothing to store.'], v: { p: 1 } },
-      { ask: 'A programmer changes the instance variables of a class from `public` to `private` and adds methods that check new values before storing them. What is the main benefit?', t: '3.3', sk: '1.A',
+      { ask: 'A programmer changes the instance variables of a class from `public` to `private` and adds methods that check new values before storing them. What is the main benefit?', t: '3.3', sk: '1.A', look: ['Why hide the data?'],
         o: ['Other classes can no longer put an object into an invalid state.', 'The program uses less memory for each object.', 'Other classes can now change the variables directly.', 'The class no longer needs a constructor.'], why: 'All changes now go through code that belongs to the class, so the class can refuse bad values.', no: ['The same variables are stored either way.', 'This is the opposite of what `private` does.', 'The variables still need starting values.'], v: 'man' }] }
   ]
 });

@@ -77,7 +77,7 @@
 
   A.stepper = (src, o) => {
     o = o || {}; src = src.replace(/^\n+|\s+$/g, '');
-    const res = JavaLite.run(src, { trace: true, files: o.files, seed: o.seed === undefined ? 7 : o.seed, maxSnaps: 900, showStrings: o.strings, maxMs: 2500, stubs: o.stubs });
+    const res = JavaLite.run(src, { trace: true, files: o.files, seed: o.seed === undefined ? 7 : o.seed, maxSnaps: 900, showStrings: o.strings, maxMs: 2500, stubs: o.stubs, stdin: o.stdin });
     if (!res.trace) return h('div.stepper', A.code(src, { hl: res.error.line }), A.errorBox(res.error));
     const tr = res.trace, stops = A.quizStops(res, o.quiz), done = new Set(), n = tr.length, code = A.code(src, { file: o.file }), rows = [...code.querySelectorAll('.ln')], starts = []; let i = 0, timer = null, right = 0;
     src.split('\n').reduce((p, l) => { starts.push(p); return p + l.length + 1; }, 0); const plain = A.codeLines(src);
@@ -95,11 +95,11 @@
       const cur = rows[s.line - 1]; if (cur) { const c = code.querySelector('.lines'), see = () => { const t = cur.offsetTop - c.offsetTop; if (t < c.scrollTop + 30 || t > c.scrollTop + c.clientHeight - 60) c.scrollTop = k ? t - c.clientHeight / 2 : t - c.clientHeight + 80; }; if (k) see(); else requestAnimationFrame(see); }   // step 0: keep as much of the classes above in view as possible
       draw(box, s, p, wires); const text = res.out.slice(0, s.out), pl = p ? p.out : 0; out.replaceChildren(text.slice(0, pl), h('b', text.slice(pl))); out.scrollTop = out.scrollHeight;
       const l = say(p, s); if (s.end) l.push(s.error ? s.error.message : res.truncated ? 'This recording stops here.' : 'The program is finished.'); msg.replaceChildren(...l.map(t => h('span' + (s.end && s.error && t === s.error.message ? '.bad' : ''), t))); if (s.end && s.error && s.error.hint) msg.append(h('span', s.error.hint));
-      range.value = k; num.textContent = 'Step ' + k + ' of ' + (n - 1); bk.disabled = k === 0; fwd.disabled = k === n - 1; if (k === n - 1) { stop(); if (o.onend) { o.onend(right, stops.size); o.onend = null; } }
+      if (k === n - 1 ? document.activeElement === fwd : !k && document.activeElement === bk) root.focus({ preventScroll: true }); range.value = k; num.textContent = 'Step ' + k + ' of ' + (n - 1); bk.disabled = k === 0; fwd.disabled = k === n - 1; if (k === n - 1) { stop(); if (o.onend) { o.onend(right, stops.size); o.onend = null; } }
     }
     function next() {
       const q = stops.get(i); if (!q || done.has(i)) return show(i + 1);
-      stop(); const want = A.quizAnswer(res, i, q), at = i, inp = h('input.ans', { type: 'text', size: 12, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Your prediction', onkeydown: e => { if (e.key === 'Enter') go(); e.stopPropagation(); } });
+      stop(); const want = A.quizAnswer(res, i, q), at = i, inp = h('input.ans', { type: 'text', autocapitalize: 'off', size: 12, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Your prediction', onkeydown: e => { if (e.key === 'Enter') go(); e.stopPropagation(); } });
       const fb = h('span.fb'), text = q.q || (q.out ? 'What will this line print?' : q.cond ? 'Is this condition true or false?' : 'What will `' + q.v + '` be after this line runs?');
       const go = () => { if (!inp.value.trim()) return; const ok = unq(inp.value).replace(/\s+/g, ' ') === String(want).replace(/\s+/g, ' ').trim(); done.add(at); if (ok) right++; if (o.onquiz) o.onquiz(ok); show(at + 1); ask.replaceChildren(h('span.fb.' + (ok ? 'yes' : 'no'), ok ? 'Correct.' : 'It is ' + want + '. Look at what this line did, then keep going.')); ask.hidden = false; root.focus(); };
       ask.replaceChildren(h('span', { html: A.inline(text) }), inp, A.btn('Check', go, { cls: 'main' }), fb); ask.hidden = false; fwd.hidden = true; inp.focus();

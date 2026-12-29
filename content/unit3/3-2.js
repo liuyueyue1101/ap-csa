@@ -1,5 +1,5 @@
 APCSA.lesson('u3-2', {
-  topic: '3.2', title: 'When code meets people', mins: 35,
+  topic: '3.2', title: 'When code meets people', full: 'Impact of Program Design', mins: 35,
   goal: 'Explain what makes a program **reliable**, what it does to **people** beyond its purpose, and who **owns** the code inside it.',
   art: { code: `// June 1996, a rocket reuses
 // code from an older rocket
@@ -7,6 +7,7 @@ double sideways = readSensor();
 short x = (short) sideways;`, frag: 1, hl: [4] },
   recap: ['What does system reliability mean, in one sentence?', 'Give one benefit and one unintended harm of an app you use.', 'Which code may you reuse freely, and which code needs permission?'],
   home: 'Pick one app on your phone. Write three sentences: whom it helps, whom it might hurt without meaning to, and one unusual input you would test.',
+  sum: ['**System reliability**: a program does its job as expected, under stated conditions, without failing.', 'One good test proves little. Test a **variety** of conditions: usual values, values at the limits, and values nobody expects.', 'Programs change society, the economy and culture. Some effects help, others harm, and some reach people who never use the program.', 'Code published as **open source** is free to use. For any other code you need permission, and often you have to buy it.', '`public` in Java decides which classes may use something. It says nothing about who owns the code.'],
   scenes: [
     { b: ['The first Ariane 5 rocket was destroyed about 40 seconds after launch. One number was too big for the type it was converted to. The code had worked perfectly in the older Ariane 4, which flew a different path.\n\nNobody had tested it under the **new conditions**.'], n: 'The student knows casting and overflow from Unit 1, so this story is within reach. Ask: "What test would have found it?" The published inquiry named the reused, untested conversion as the cause.' },
 
@@ -58,11 +59,11 @@ System.out.println(ticketPrice(80));`,
       { trap: '`public` in Java has nothing to do with ownership. It controls which **classes** may use something, not which **people** may.' }] },
 
     { h: 'How the exam asks it', b: [
-      { ask: 'A programmer developed a method and wants other programmers to be able to use it in their own programs without intellectual property concerns. Which action best supports this goal?', t: '3.2', sk: '5.A',
+      { ask: 'A programmer developed a method and wants other programmers to be able to use it in their own programs without intellectual property concerns. Which action best supports this goal?', t: '3.2', sk: '5.A', look: ['Whose code is it?'],
         o: ['Publishing the method as open source', 'Declaring the method `public`', 'Declaring the method `static`', 'Rewriting the method so that it uses fewer lines'], why: 'Open source is about who may legally reuse the code.', no: ['`public` controls access between classes, not legal permission.', '`static` decides whether an object is needed to call it.', 'Shorter code is still owned by its author.'], v: 'man' },
-      { ask: 'A hospital scheduling program works correctly in every test. In the tests, no two patients ever had the same name. In use, two patients named Kim Lee arrive on the same day and one appointment disappears. Which statement best describes the problem?', t: '3.2', sk: '5.A',
+      { ask: 'A hospital scheduling program works correctly in every test. In the tests, no two patients ever had the same name. In use, two patients named Kim Lee arrive on the same day and one appointment disappears. Which statement best describes the problem?', t: '3.2', sk: '5.A', look: ['Reliable means it works under the stated conditions', 'Choose tests that can fail'],
         o: ['Reliability was limited because the program was not tested with a sufficient variety of conditions.', 'The program has an intellectual property problem because names belong to people.', 'The program is reliable, because it passed all of its tests.', 'The problem can be avoided only by making the variables `private`.'], why: 'Reliable means working under all the conditions it is meant to handle. Repeated names are an ordinary condition that nobody tested.', no: ['Nothing here is about who owns the code.', 'Passing the chosen tests does not prove reliability when the tests leave out common cases.', 'Access modifiers do not decide how two patients are told apart.'], v: 'man' },
-      { ask: 'A city releases a free app that lets residents photograph and report potholes. Which of the following is most likely to be an unintended harmful effect?', t: '3.2', sk: '5.A',
+      { ask: 'A city releases a free app that lets residents photograph and report potholes. Which of the following is most likely to be an unintended harmful effect?', t: '3.2', sk: '5.A', look: ['Help and harm travel together'],
         o: ['Neighborhoods with fewer smartphones get fewer repairs.', 'Repair crews learn where potholes are more quickly.', 'Residents spend less time on the phone with the city.', 'The city keeps a record of where repairs were made.'], why: 'The app was meant to help everyone, but it hears more from people with phones and so can shift repairs away from the others.', no: ['That is the intended benefit.', 'That is a benefit too.', 'Keeping a repair record is an expected, useful result.'], v: 'man' }] }
   ]
 });

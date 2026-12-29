@@ -5,7 +5,7 @@ This page is about the CSA course. The physics course is described in [physics/c
 ## Delivery cadence
 
 - Four sessions per week, about an hour each and up to 90 minutes from the first mock exam on, plus five minutes of review every day. The first week of the plan has five sessions, because it begins with the tests for Units 1 and 2.
-- Warm-up, Unit 1 and Unit 2: 3 teaching lessons + 1 practice session per week.
+- Warm-up, Unit 1 and Unit 2 came before the plan: 3 teaching lessons + 1 practice session per week, with slides. Their topics have interactive lessons now, too, for review: the tests in the first week show which ones are worth another look.
 - From Unit 3 on, the plan is in `content/plan.js` and on the schedule page: 20 weeks from December 28, 2026 to the exam on May 12, 2027. New topics end in the
   middle of March, two weeks before the latest good date (March 28). One week is free for catching up. If a week is taken off, the plan drops that free week first, then a week of repetition, then the light week before the physics exam, then the other week of repetition, then the week with the official questions of 2025.
 - The weeks are the same as in the physics plan (`physics/content/plan.js`), because the same student takes AP Physics 1 on May 5. From April 26 to May 5 this course has only two short sessions. The official questions of 2026 and mock exam 3 follow from May 6 to May 9.
@@ -26,9 +26,11 @@ The site covers every required topic in the four-unit College Board framework:
 3. **Class Creation** — 10–18% of MCQ
 4. **Data Collections** — 30–40% of MCQ
 
-Units 1 and 2 are slides; every three teaching lessons are followed by a practice session. Practice sessions emphasize retrieval, tracing, debugging, writing code, and error logging instead of adding new content.
+All four units are interactive: one lesson for each of the 53 topics, in which the student predicts, repairs, orders and writes code that runs in the page. Together they teach all 223 essential knowledge statements of the course description; `scripts/content-check.cjs` compares them with the official list.
 
-Units 3 and 4 are interactive: one lesson for each of the 26 topics, in which the student predicts, repairs, orders and writes code that runs in the page. Together they teach all 113 essential knowledge statements of the two units; `scripts/content-check.cjs` compares them with the official list. (`curriculum-coverage.json` covers Units 1 and 2.)
+Every lesson ends with a short page to remember. `unit.html` puts these pages together, one unit at a time. For a topic that was learned before, the first page of the lesson offers the exam questions first.
+
+The slides from the first weeks are still there, under “Older material” on `csa.html`. (`curriculum-coverage.json` belongs to them.)
 
 Practice for every unit: 20 sets of multiple-choice questions with a timed test for each unit, 19 kinds of speed drills with new numbers every time, and 8 free-response questions with tests and a scoring guide.
 
@@ -49,8 +51,8 @@ Seven weeks, from March 22 on: three full mock exams with the size, the clock, t
 ## Design principles
 
 - Student-facing materials are in English.
-- In Units 1 and 2, each teaching lesson uses retrieval → mental model → guided explanation → code/model → think question → hands-on activity → AP connection → resources → exit check → homework.
-- In Units 3 and 4, a lesson has 5 to 11 short scenes. Each one shows one idea and asks the student to do something with it. Missed questions come back in the daily review after 1, 3, 7, 16 and 35 days.
-- In Units 1 and 2, each practice session uses retrieval → trace → debug → write → AP-style reasoning → error log → exit check.
-- Teacher Notes can be toggled during presentation.
-- Slides are one-screen-at-a-time and support keyboard navigation and fullscreen mode.
+- A lesson has 5 to 12 short scenes. Each one shows one idea and asks the student to do something with it. Missed questions come back in the daily review after 1, 3, 7, 16 and 35 days.
+- A lesson begins with something real: a bug that made the news, a game, a trick, a puzzle. It ends with questions as the exam asks them.
+- Notes for the person who teaches can be shown in every lesson.
+- The older slides follow retrieval → mental model → guided explanation → code/model → think question → hands-on activity → AP connection → resources → exit check → homework.
+- All lessons support keyboard navigation and full screen.

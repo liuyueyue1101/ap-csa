@@ -17,7 +17,7 @@
     const chk = checks();
     if (typeof x === 'object') return { id: 'do-' + x.do, t: x.t, s: x.s, m: x.m, url: x.url, manual: true, done: !!chk['do-' + x.do] };
     let m = /^([uw]\d?-[\w]+)(\/1)?$/.exec(x), o;
-    if (m) { o = find('lessons', m[1]); return m[2] ? { id: x, t: o.topic + ' ' + o.title + ', first half', m: Math.round(o.mins / 2), url: o.url, manual: true, done: has(m[1]) || !!chk[x] || (S.get('at', {})[m[1]] || 0) >= o.half } : { id: x, t: (o.topic ? o.topic + ' ' : '') + o.title + (o.half ? ', second half' : ''), m: o.half ? Math.round(o.mins / 2) : o.mins, url: o.half ? o.url + '&s=' + o.half : o.url, done: has(x) }; }
+    if (m) { o = find('lessons', m[1]); return m[2] ? { id: x, t: o.topic + ' ' + o.title + ', first half', m: Math.round(o.mins / 2), url: o.url, manual: true, done: has(m[1]) || !!chk[x] || (S.get('at', {})[m[1]] || 0) >= o.half - 1 } : { id: x, t: (o.topic ? o.topic + ' ' : '') + o.title + (o.half ? ', second half' : ''), m: o.half ? Math.round(o.mins / 2) : o.mins, url: o.half ? o.url + '&s=' + o.half : o.url, done: has(x) }; }
     if ((m = /^set-(\w+)$/.exec(x))) { o = find('sets', m[1]); return { id: x, t: o.title, m: Math.round(o.n * (o.kind === 'check' ? 2 : 3.1)), url: 'practice.html?set=' + o.id, done: has(x) }; }
     if ((m = /^frq-(.+)$/.exec(x))) { o = find('frqs', m[1]); return { id: x, t: 'FRQ: ' + o.title, m: o.mins || 45, url: 'frq.html?q=' + o.id, done: has(x) }; }
     if ((m = /^drill-(\w+)$/.exec(x))) { o = find('drills', m[1]); return { id: x, t: 'Speed drill: ' + o.name, m: 6, url: 'practice.html?drill=' + o.id, done: !!S.get('drills', {})[m[1]], light: true }; }

@@ -37,13 +37,14 @@
     return { cap, bar: h('div.st-bar', back, fwd, play, extra, h('span.sp'), num), show, stop, at: () => i };
   };
   const arr = a => '{' + a.join(', ') + '}';
+  A.vizkit = { stem, fb, say, choices, film };      // for viz-basics.js
 
   /* table with blanks: rows hold «answer» cells */
   V.filltable = o => {
     const ins = [], box = fb(), nz = s => s.replace(/\s+/g, '').replace(/^"|"$/g, ''); let tries = 0, sent = false;
-    const cell = c => { const m = /^«(.+)»$/.exec(c); if (!m) return h('span', { html: A.inline(c) }); const inp = h('input.blank', { type: 'text', size: Math.max(3, m[1].length + 1), autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Blank ' + (ins.length + 1), onkeydown: e => { e.stopPropagation(); if (e.key === 'Enter') { const k = ins.findIndex(x => x.el === inp); if (ins[k + 1]) ins[k + 1].el.focus(); else check(); } } }); ins.push({ el: inp, a: m[1] }); return inp; };
+    const cell = c => { const m = /^«(.+)»$/.exec(c); if (!m) return h('span', { html: A.inline(c) }); const inp = h('input.blank', { type: 'text', autocapitalize: 'off', size: Math.max(3, m[1].length + 1), autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Blank ' + (ins.length + 1), onkeydown: e => { e.stopPropagation(); if (e.key === 'Enter') { const k = ins.findIndex(x => x.el === inp); if (ins[k + 1]) ins[k + 1].el.focus(); else check(); } } }); ins.push({ el: inp, a: m[1] }); return inp; };
     const table = h('div.tw', h('table.t.ft', h('thead', h('tr', o.head.map(c => h('th', { html: A.inline(c) })))), h('tbody', o.rows.map(r => h('tr', r.map(c => h('td', cell(c))))))));
-    const check = () => { if (ins.every(x => !x.el.value.trim())) return ins[0].el.focus(); tries++; let good = 0; ins.forEach(x => { const ok = nz(x.el.value) === nz(x.a); x.el.classList.toggle('yes', ok); x.el.classList.toggle('no', !ok); if (ok) good++; }); const all = good === ins.length; if (!sent) { sent = true; if (o.done) o.done(all); } say(box, all, all ? A.md(o.why || 'All cells are right.') : good + ' of ' + ins.length + ' cells are right. Start again from the first red one: a mistake in a trace travels down.'); show.hidden = all || tries < 2; };
+    const check = () => { if (ins.every(x => !x.el.value.trim())) return ins[0].el.focus(); tries++; let good = 0; ins.forEach(x => { const ok = nz(x.el.value) === nz(x.a); x.el.classList.toggle('yes', ok); x.el.classList.toggle('no', !ok); if (ok) good++; }); const all = good === ins.length; if (!sent) { sent = true; if (o.done) o.done(all); } say(box, all, all ? A.md(o.why || 'All cells are right.') : good + ' of ' + ins.length + ' cells are right. Look at the red ones again, the first one first.'); show.hidden = all || tries < 2; };
     const show = A.btn('Show answers', () => { ins.forEach(x => { x.el.value = x.a; x.el.classList.remove('no'); x.el.classList.add('yes'); }); say(box, true, A.md(o.why || '')); }, { cls: 'quiet' }); show.hidden = true;
     return h('div.w', stem(o.q, 'Trace'), table, h('div.bar', A.btn('Check', check, { cls: 'main' }), show), box);
   };

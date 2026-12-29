@@ -17,13 +17,14 @@ const BASE = `    private String name;
         return health;
     }`;
 APCSA.lesson('u3-9', {
-  topic: '3.9', title: 'The object says “me”', mins: 60,
+  topic: '3.9', title: 'The object says “me”', full: 'this Keyword', mins: 60,
   goal: 'Use `this` to reach the current object, tell apart two variables with the same name, and pass the current object to another method.',
   art: { viz: 'creature', label: 'Ready for the arena' },
   recap: ['What does `this` refer to inside `momo.attack(pixel)`?', 'What is the difference between `power = power;` and `this.power = power;`?', 'What does `other.hitBy(this)` pass?', 'Which kind of method has no `this`?'],
   home: 'Finish the arena. Then do practice set 3A on the Practice page, without a timer.',
+  sum: ['`this` refers to the **current object**: the one before the dot in the call. In a constructor it is the object that is being built.', '`this.name = name;` stores the parameter in the instance variable. `name = name;` compiles and changes nothing in the object.', '`other.hitBy(this);` hands the current object to another method.', 'A class method (`static`) has no current object, so it has no `this`.'],
   scenes: [
-    { b: ['Inside a method, an object sometimes has to talk about **itself**. The keyword for that is `this`.\n\nAt the end of the lesson your creature fights.'], n: 'Warm-up: ask for the bug in nap(int energy) from 3.8. Today we repair it without renaming the parameter.' },
+    { b: ['Inside a method, an object sometimes has to talk about **itself**. The keyword for that is `this`.\n\nAt the end of the lesson your creature fights.'], n: 'Warm-up: ask for the bug in nap(int energy) from 3.8. Today we fix it without renaming the parameter.' },
 
     { h: 'You have seen it already', ek: ['3.9.A.1'], b: [
       { step: `public class Creature {
@@ -157,13 +158,13 @@ ${BASE}
     public int area() {
         return this.width * depth;
     }
-}`, t: '3.9', sk: '3.B', o: ['20', '30', '24', '0'], why: '`width = width;` assigns the parameter to itself, so the room keeps width 4. The area is 4 * 5.', no: ['30 would need `this.width = width;` in `setWidth`.', '24 is 4 * 6, but nothing stores the 6 and depth is 5.', 'The constructor uses `this.width`, so the width is set correctly at first.'], v: { e: 'Room r = new Room(4, 5); r.setWidth(6); System.out.println(r.area());' } },
-      { ask: 'The class `Team` has the method `public void add(Player p)`. Which statement, written inside an instance method of the class `Player`, adds the current player to the team `t`?', t: '3.9', sk: '2.B', pre: 'class Team { private Player last; public void add(Player p) { last = p; } public Player getLast() { return last; } }', code: `public class Player {
+}`, t: '3.9', sk: '3.B', look: ['Two names, one winner'], o: ['20', '30', '24', '0'], why: '`width = width;` assigns the parameter to itself, so the room keeps width 4. The area is 4 * 5.', no: ['30 would need `this.width = width;` in `setWidth`.', '24 is 4 * 6, but nothing stores the 6 and depth is 5.', 'The constructor uses `this.width`, so the width is set correctly at first.'], v: { e: 'Room r = new Room(4, 5); r.setWidth(6); System.out.println(r.area());' } },
+      { ask: 'The class `Team` has the method `public void add(Player p)`. Which statement, written inside an instance method of the class `Player`, adds the current player to the team `t`?', t: '3.9', sk: '2.B', look: ['Pass yourself along'], pre: 'class Team { private Player last; public void add(Player p) { last = p; } public Player getLast() { return last; } }', code: `public class Player {
     public void join(Team t) {
         /* missing statement */
     }
 }`, o: ['`t.add(this);`', '`this.add(t);`', '`t.add(Player);`', '`t.add(new Player());`'], why: '`this` is a reference to the current `Player`, which is what `add` needs.', no: ['`add` belongs to `Team`, not to `Player`.', '`Player` is the name of a class, not an object.', 'That adds a different, new player.'], v: { x: 'true', w: 'Team t = new Team(); Player p = new Player(); p.join(t); System.out.print(t.getLast() == p);' } },
-      { ask: 'Which statement about the keyword `this` is true?', t: '3.9', sk: '3.D', o: ['It can be used in a constructor to refer to the object being constructed.', 'It can be used in a `static` method to refer to the class.', 'It must be used every time an instance variable is accessed.', 'It creates a copy of the current object.'], why: 'Inside a constructor or an instance method, `this` holds a reference to the current object.', no: ['Class methods have no `this`.', 'It is needed only when a local name hides the instance variable.', 'It is a reference. No copy is made.'], v: 'man' }] }
+      { ask: 'Which statement about the keyword `this` is true?', t: '3.9', sk: '3.D', look: ['Class methods have no me', 'You have seen it already'], o: ['It can be used in a constructor to refer to the object being constructed.', 'It can be used in a `static` method to refer to the class.', 'It must be used every time an instance variable is accessed.', 'It creates a copy of the current object.'], why: 'Inside a constructor or an instance method, `this` holds a reference to the current object.', no: ['Class methods have no `this`.', 'It is needed only when a local name hides the instance variable.', 'It is a reference. No copy is made.'], v: 'man' }] }
   ]
 });
 })();

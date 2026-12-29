@@ -1,11 +1,12 @@
 (function () {
 APCSA.lesson('u4-5', {
-  topic: '4.5', title: 'The algorithm gym', mins: 100,
+  topic: '4.5', title: 'The algorithm gym', full: 'Implementing Array Algorithms', mins: 100,
   goal: 'Know the standard array algorithms so well that you can write any of them in two minutes.',
   art: { code: 'sum     average\nmax     position of max\ncount   any   all\npairs   duplicates\nshift   rotate   reverse', frag: 1, nonum: 1, plain: 1 },
   recap: ['Why should `max` start at `a[0]` and not at 0?', 'In "any" and "all", which `return` stands inside the loop and which one after it?', 'What is the loop condition when you compare `a[i]` with `a[i + 1]`?', 'Why does the inner loop for duplicates start at `i + 1`?', 'In which direction must you copy when you shift elements to the right?'],
   half: 5,
   home: 'Write "all", "position of max" and "rotate left" on paper, without help. Then type them into the playground and see if they run.',
+  sum: ['Sum: start at 0 before the loop, add inside. Average: `(double) sum / a.length`.', 'Largest: start with `a[0]`, not with 0. Otherwise an array of negative numbers gives a wrong answer.', 'Count: look at everything. At least one: `return true;` inside the loop. All: `return false;` inside, for the **opposite** condition.', 'Neighbors: if you use `a[i + 1]`, go on only while `i < a.length - 1`.', 'Every pair once: the inner loop starts at `j = i + 1`.', 'Shift right: go from the end to the start. Shift left: go from the start to the end.', 'Reverse: `a[i]` and `a[a.length - 1 - i]` trade places, up to the middle.'],
   scenes: [
     { b: ['Exam questions look different every year. The loops inside them do not. There are about ten patterns, and you will train each one here.'], n: 'Two sessions of about 50 minutes. Part A: scenes 2 to 5. Part B: scenes 6 to 11. Each pattern gets read, broken, then written.' },
 
@@ -129,7 +130,8 @@ public static int rises(int[] a) {
     }
     return count;
 }`, q: 'Compare each element with the next one. Where must the loop stop?', why: 'The last pair is `a[length - 2]` and `a[length - 1]`. With `i < a.length`, the expression `a[i + 1]` would fall off the end.' },
-      { key: 'An array with n elements has n - 1 neighboring pairs. If you use `i + 1`, stop one earlier. If you use `i - 1`, start at 1.' }] },
+      { key: 'An array with n elements has n - 1 neighboring pairs. If you use `i + 1`, stop one earlier. If you use `i - 1`, start at 1.' },
+      '**Strictly increasing** means that every value is larger than the one before it. Two equal neighbors such as 4, 4 already break the rule.'] },
 
     { h: 'Duplicates: every pair once', ek: ['4.5.A.1'], b: [
       { step: `int[] a = {4, 7, 9, 7};
@@ -233,7 +235,7 @@ public static int[] steps(int[] a) {
     return result;
 }`, win: 'You have now written every standard array algorithm at least once.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Sum and average', 'Duplicates: every pair once', 'Reverse'], b: [
       { ask: 'Consider the following method. What is returned by `mystery(new int[] {3, 8, 5, 8, 1})`?', code: `public static int mystery(int[] a) {
     int m = 0;
     for (int i = 1; i < a.length; i++) {
@@ -242,7 +244,7 @@ public static int[] steps(int[] a) {
         }
     }
     return m;
-}`, t: '4.5', sk: '3.C', o: ['3', '1', '8', '4'], why: 'The method returns the **position** of the largest value. Because of `>=`, the later 8 at index 3 wins.', no: ['Index 1 would win with `>`.', '8 is the value. The method returns the position.', 'Index 4 holds the last element, which is the smallest.'], v: { e: 'System.out.println(mystery(new int[] {3, 8, 5, 8, 1}));' } },
+}`, t: '4.5', sk: '3.C', look: ['Largest and smallest'], o: ['3', '1', '8', '4'], why: 'The method returns the **position** of the largest value. Because of `>=`, the later 8 at index 3 wins.', no: ['Index 1 would win with `>`.', '8 is the value. The method returns the position.', 'Index 4 holds the last element, which is the smallest.'], v: { e: 'System.out.println(mystery(new int[] {3, 8, 5, 8, 1}));' } },
       { ask: 'The method below should return `true` if the values in `a` are in strictly increasing order. Which condition can replace the missing condition?', code: `public static boolean increasing(int[] a) {
     for (int i = 0; i < a.length - 1; i++) {
         if (/* missing condition */) {
@@ -250,11 +252,11 @@ public static int[] steps(int[] a) {
         }
     }
     return true;
-}`, t: '4.5', sk: '2.B', o: ['`a[i] >= a[i + 1]`', '`a[i] > a[i + 1]`', '`a[i] < a[i + 1]`', '`a[i] != a[i + 1]`'], why: 'Return `false` when a pair breaks the rule. Strictly increasing means `a[i] < a[i + 1]`, so the opposite includes equality.', no: ['This misses equal neighbors such as 4, 4.', 'This is the rule itself. It would reject every increasing array.', 'This rejects different neighbors, which are allowed.'], v: { x: 'true false false true', w: 'System.out.println(increasing(new int[] {1, 4, 9}) + " " + increasing(new int[] {1, 4, 4}) + " " + increasing(new int[] {5, 2}) + " " + increasing(new int[] {-3, 0}));' } },
+}`, t: '4.5', sk: '2.B', look: ['Count, any, all', 'Neighbors'], o: ['`a[i] >= a[i + 1]`', '`a[i] > a[i + 1]`', '`a[i] < a[i + 1]`', '`a[i] != a[i + 1]`'], why: 'Return `false` when a pair breaks the rule. Strictly increasing means `a[i] < a[i + 1]`, so the opposite includes equality.', no: ['This misses equal neighbors such as 4, 4.', 'This is the rule itself. It would reject every increasing array.', 'This rejects different neighbors, which are allowed.'], v: { x: 'true false false true', w: 'System.out.println(increasing(new int[] {1, 4, 9}) + " " + increasing(new int[] {1, 4, 4}) + " " + increasing(new int[] {5, 2}) + " " + increasing(new int[] {-3, 0}));' } },
       { ask: 'Consider the following code segment. What are the contents of `a` after it runs?', code: `int[] a = {10, 20, 30, 40, 50};
 for (int i = 0; i < a.length - 2; i++) {
     a[i] = a[i + 2];
-}`, t: '4.5', sk: '3.B', o: ['`{30, 40, 50, 40, 50}`', '`{30, 40, 50, 10, 20}`', '`{30, 40, 50, 0, 0}`', '`{30, 40, 30, 40, 50}`'], why: 'Three copies are made: indices 0, 1, 2. The last two boxes are never touched.', no: ['Nothing brings the first two values back. They were not saved.', 'Old values stay until something overwrites them.', 'Index 2 receives `a[4]`, which is 50.'], v: { lib: 1, e: 'System.out.print(show(a));' } }] }
+}`, t: '4.5', sk: '3.B', look: ['Shift without overwriting'], o: ['`{30, 40, 50, 40, 50}`', '`{30, 40, 50, 10, 20}`', '`{30, 40, 50, 0, 0}`', '`{30, 40, 30, 40, 50}`'], why: 'Three copies are made: indices 0, 1, 2. The last two boxes are never touched.', no: ['Nothing brings the first two values back. They were not saved.', 'Old values stay until something overwrites them.', 'Index 2 receives `a[4]`, which is 50.'], v: { lib: 1, e: 'System.out.print(show(a));' } }] }
   ]
 });
 })();

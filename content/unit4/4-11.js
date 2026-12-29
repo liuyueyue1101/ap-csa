@@ -1,11 +1,12 @@
 (function () {
 const SHOW = 'public static void show(String[][] g) { for (String[] row : g) { for (String s : row) { System.out.print(s); } System.out.println(); } }';
 APCSA.lesson('u4-11', {
-  topic: '4.11', title: 'Rows, then columns', mins: 55,
+  topic: '4.11', title: 'Rows, then columns', full: '2D Array Creation and Access', mins: 55,
   goal: 'Create a 2D array and reach any row, column or cell without mixing up the two indices.',
   art: { pixels: '..RR.RR..\n.RRRRRRR.\n.RRRRRRR.\n..RRRRR..\n...RRR...\n....R....', cap: 'A picture is a 2D array of colors.' },
   recap: ['In `g[a][b]`, which one is the row?', 'How do you get the number of rows? The number of columns?', 'What type is `g[2]` if `g` is an `int[][]`?', 'What are all elements after `new double[4][6]`?'],
   home: 'Draw a 3 by 5 grid on paper, label rows and columns from 0, and mark `g[2][4]`, `g[0][1]` and `g[1][1]`.',
+  sum: ['`int[][] g = new int[3][4];` makes 3 rows and 4 columns, filled with the default value. `{{1, 2}, {3, 4}}` fills the grid at once.', '`g[row][col]`: down first, then across. Both indices start at 0.', '`g.length` is the number of rows, `g[0].length` the number of columns.', 'A 2D array is an array of arrays. `g[2]` is a whole row, of type `int[]`.', 'The last cell is `g[g.length - 1][g[0].length - 1]`.'],
   scenes: [
     { b: ['A seating chart, a chessboard, a screen full of pixels: data with **rows and columns**. In Java it is an array whose elements are arrays.'], n: 'Warm-up: neighbors in an array, where does the loop stop? Then: what if every element were itself an array?' },
 
@@ -61,11 +62,11 @@ for (int c = 2; c <= 6; c++) {
 show(g);`, win: 'Every pixel was addressed by row and column. Now change it into something of your own.' }],
       n: 'Free play is welcome here. A student who draws an initial or a game character has practiced indices thirty times.' },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['What does each expression give?'], b: [
       { ask: 'Consider the following code segment. What is printed?', code: `int[][] m = {{2, 7, 6}, {9, 5, 1}};
 m[1][0] = m[0][1] + m[1][2];
-System.out.println(m[1][0] + " " + m.length + " " + m[0].length);`, t: '4.11', sk: '3.B', o: ['`8 2 3`', '`8 3 2`', '`14 2 3`', '`10 2 3`'], why: '`m[0][1]` is 7 and `m[1][2]` is 1. There are 2 rows and 3 columns.', no: ['`m.length` is the number of rows, which is 2.', '`m[1][2]` is 1. Row 1 is `{9, 5, 1}`.', '10 is `m[1][0] + m[1][2]`, that is 9 + 1. The first value is `m[0][1]`, which is 7.'], v: 'out' },
-      { ask: 'A grid has 5 rows and 8 columns. Which statement creates it and stores the value 3 in the bottom left corner?', t: '4.11', sk: '2.B', o: ['`int[][] g = new int[5][8]; g[4][0] = 3;`', '`int[][] g = new int[8][5]; g[0][4] = 3;`', '`int[][] g = new int[5][8]; g[0][7] = 3;`', '`int[][] g = new int[5][8]; g[5][0] = 3;`'], why: 'Rows come first when creating and when reading. The bottom row is 4 and the left column is 0.', no: ['This creates 8 rows and 5 columns.', 'Row 0, column 7 is the top right corner.', 'Row 5 does not exist.'], v: { x: '3 5 8', w: 'System.out.println(g[4][0] + " " + g.length + " " + g[0].length);' } }] }
+System.out.println(m[1][0] + " " + m.length + " " + m[0].length);`, t: '4.11', sk: '3.B', look: ['An array of arrays', 'Fill it at birth'], o: ['`8 2 3`', '`8 3 2`', '`14 2 3`', '`10 2 3`'], why: '`m[0][1]` is 7 and `m[1][2]` is 1. There are 2 rows and 3 columns.', no: ['`m.length` is the number of rows, which is 2.', '`m[1][2]` is 1. Row 1 is `{9, 5, 1}`.', '10 is `m[1][0] + m[1][2]`, that is 9 + 1. The first value is `m[0][1]`, which is 7.'], v: 'out' },
+      { ask: 'A grid has 5 rows and 8 columns. Which statement creates it and stores the value 3 in the bottom left corner?', t: '4.11', sk: '2.B', look: ['Hit the cell', 'An array of arrays'], o: ['`int[][] g = new int[5][8]; g[4][0] = 3;`', '`int[][] g = new int[8][5]; g[0][4] = 3;`', '`int[][] g = new int[5][8]; g[0][7] = 3;`', '`int[][] g = new int[5][8]; g[5][0] = 3;`'], why: 'Rows come first when creating and when reading. The bottom row is 4 and the left column is 0.', no: ['This creates 8 rows and 5 columns.', 'Row 0, column 7 is the top right corner.', 'Row 5 does not exist.'], v: { x: '3 5 8', w: 'System.out.println(g[4][0] + " " + g.length + " " + g[0].length);' } }] }
   ]
 });
 })();

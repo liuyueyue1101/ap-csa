@@ -1,11 +1,12 @@
 (function () {
 const SHOW = 'public static void show(String[][] g) { for (String[] row : g) { for (String s : row) { System.out.print(s); } System.out.println(); } }';
 APCSA.lesson('u4-12', {
-  topic: '4.12', title: 'Two loops, one picture', mins: 60,
+  topic: '4.12', title: 'Two loops, one picture', full: '2D Array Traversals', mins: 60,
   goal: 'Traverse a 2D array row by row, column by column, or in an order of your own.',
   art: { pixels: 'KWKWKWKW\nWKWKWKWK\nKWKWKWKW\nWKWKWKWK\nKWKWKWKW\nWKWKWKWK', cap: 'Two loops and one if.' },
   recap: ['Which loop is outside in row-major order?', 'Which bound belongs to the column index?', 'What is the type of the outer variable in `for (___ row : g)` for an `int[][]`?', 'Why do swapped bounds work for square grids and crash for others?'],
   home: 'Write the row-major and the column-major loop from memory. Trace both for a grid with 2 rows and 3 columns.',
+  sum: ['**Row-major** order: the row loop is outside, the column loop inside. **Column-major** order: the other way around.', 'The bound belongs to the index, in every order: `r < g.length` and `c < g[0].length`.', 'Swapped bounds work on a square grid and crash on any other. Test with a grid that is **not square**.', 'Enhanced loops: `for (int[] row : g)` outside, `for (int x : row)` inside. They go row by row, and `x` is a copy.'],
   scenes: [
     { b: ['One loop walks along a row. A second loop around it moves from row to row. That is all.\n\nWith it you can paint, search, and add up any grid.'], n: 'Warm-up: rows or columns, which one is g.length?' },
 
@@ -99,20 +100,20 @@ for (int r = 0; r < g.length; r++) {
 }
 show(g);`, win: 'One condition paints 48 cells. Try `r % 2`, `c % 3`, or `r == c`.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['The bounds trap'], b: [
       { ask: 'Consider the following code segment. What is printed?', code: `int[][] g = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
 for (int c = 2; c >= 0; c--) {
     for (int r = 0; r < 3; r++) {
         System.out.print(g[r][c] + " ");
     }
-}`, t: '4.12', sk: '3.B', o: ['`3 6 9 2 5 8 1 4 7 `', '`3 2 1 6 5 4 9 8 7 `', '`9 6 3 8 5 2 7 4 1 `', '`7 8 9 4 5 6 1 2 3 `'], why: 'The outer loop takes the last column first, and the inner loop goes from top to bottom.', no: ['That is each row from right to left: the row loop would be outside.', 'The inner loop goes down the column, not up.', 'That is the rows from bottom to top.'], v: 'out' },
+}`, t: '4.12', sk: '3.B', look: ['Column by column', 'Choose your path'], o: ['`3 6 9 2 5 8 1 4 7 `', '`3 2 1 6 5 4 9 8 7 `', '`9 6 3 8 5 2 7 4 1 `', '`7 8 9 4 5 6 1 2 3 `'], why: 'The outer loop takes the last column first, and the inner loop goes from top to bottom.', no: ['That is each row from right to left: the row loop would be outside.', 'The inner loop goes down the column, not up.', 'That is the rows from bottom to top.'], v: 'out' },
       { ask: 'Consider the following code segment. How many times is `"x"` printed?', code: `int[][] g = new int[4][7];
 for (int[] row : g) {
     for (int i = 1; i < row.length; i += 2) {
         System.out.print("x");
     }
-}`, t: '4.12', sk: '3.B', o: ['12', '16', '28', '14'], why: 'In each of the 4 rows, `i` is 1, 3, 5. That is 3 prints per row.', no: ['There are 4 odd positions only if the row has 8 or more columns.', 'That would be every cell: 4 * 7.', 'That would be 7 rows with 2 prints each.'], v: { count: 'x' } },
-      { ask: '`grid` is an `int[][]` with at least one row. Which code segment prints every element in row-major order?', t: '4.12', sk: '2.B', pre: 'int[][] grid = {{1, 2, 3}, {4, 5, 6}};', o: ['```\nfor (int[] a : grid) {\n    for (int b : a) {\n        System.out.print(b);\n    }\n}', '```\nfor (int a : grid) {\n    for (int b : a) {\n        System.out.print(b);\n    }\n}', '```\nfor (int[] a : grid) {\n    for (int b : grid) {\n        System.out.print(b);\n    }\n}', '```\nfor (int a = 0; a < grid[0].length; a++) {\n    for (int[] b : grid) {\n        System.out.print(b[a]);\n    }\n}'], why: 'The outer variable is a row (`int[]`), and the inner loop walks along that row.', no: ['Each element of `grid` is a row, and a row is not an `int`.', 'The inner loop must walk along `a`, not along `grid`.', 'This prints column by column.'], v: { x: '123456' } }] }
+}`, t: '4.12', sk: '3.B', look: ['Enhanced loops see rows first', 'u2-8/6 Count the passes'], o: ['12', '16', '28', '14'], why: 'In each of the 4 rows, `i` is 1, 3, 5. That is 3 prints per row.', no: ['There are 4 odd positions only if the row has 8 or more columns.', 'That would be every cell: 4 * 7.', 'That would be 7 rows with 2 prints each.'], v: { count: 'x' } },
+      { ask: '`grid` is an `int[][]` with at least one row. Which code segment prints every element in row-major order?', t: '4.12', sk: '2.B', look: ['Enhanced loops see rows first', 'Row by row'], pre: 'int[][] grid = {{1, 2, 3}, {4, 5, 6}};', o: ['```\nfor (int[] a : grid) {\n    for (int b : a) {\n        System.out.print(b);\n    }\n}', '```\nfor (int a : grid) {\n    for (int b : a) {\n        System.out.print(b);\n    }\n}', '```\nfor (int[] a : grid) {\n    for (int b : grid) {\n        System.out.print(b);\n    }\n}', '```\nfor (int a = 0; a < grid[0].length; a++) {\n    for (int[] b : grid) {\n        System.out.print(b[a]);\n    }\n}'], why: 'The outer variable is a row (`int[]`), and the inner loop walks along that row.', no: ['Each element of `grid` is a row, and a row is not an `int`.', 'The inner loop must walk along `a`, not along `grid`.', 'This prints column by column.'], v: { x: '123456' } }] }
   ]
 });
 })();

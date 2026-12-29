@@ -1,10 +1,11 @@
 (function () {
 APCSA.lesson('u4-8', {
-  topic: '4.8', title: 'A list that can grow', mins: 60,
+  topic: '4.8', title: 'A list that can grow', full: 'ArrayList Methods', mins: 60,
   goal: 'Create an `ArrayList` and predict exactly what `add`, `get`, `set`, `remove` and `size` do to it.',
   art: { code: 'list.add("Bo");\nlist.add(0, "Ana");\nlist.remove(1);\nlist.size()', frag: 1 },
   recap: ['Which method changes an element without changing the size?', 'What happens to the elements after the one you remove?', 'What do `set` and `remove` give back?', 'What are the valid indices for `get`? And for `add(index, x)`?', 'Why does `ArrayList<int>` not compile?'],
   home: 'Without looking, write the six methods of the Java Quick Reference for `ArrayList` and what each one returns.',
+  sum: ['`ArrayList<String> list = new ArrayList<String>();` makes an empty list. Between `<` and `>` stands a class: `Integer`, not `int`.', '`add(x)` puts x at the end. `add(i, x)` inserts it, and the rest moves right.', '`remove(i)` takes out an element and gives it back. The rest moves left.', '`set(i, x)` replaces an element and gives back the old one. The size stays the same. `get(i)` only reads.', 'Valid indices go from `0` to `size() - 1`. Only `add(i, x)` also allows `size()`.', 'A list is an object: `b = a;` gives two names for one list, and a method can change a list that it receives.'],
   scenes: [
     { b: ['An array never changes its length. A playlist does. So does a cart, a team, a list of messages.\n\nAn **ArrayList** grows and shrinks while the program runs.'], n: 'Warm-up from 4.7: what goes into the box, and why does ArrayList need it?' },
 
@@ -97,16 +98,16 @@ public static void rotate(ArrayList<String> list) {
     list.add(0, last);
 }`, win: 'With an array, rotate needed a loop. The list does the shifting for you.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Valid indices', 'Lists are objects too'], b: [
       { ask: 'Consider the following code segment. What is printed?', code: `ArrayList<Integer> nums = new ArrayList<Integer>();
 nums.add(4);
 nums.add(7);
 nums.add(0, 9);
 nums.set(1, 5);
 nums.add(nums.remove(0));
-System.out.println(nums);`, t: '4.8', sk: '3.B', o: ['`[5, 7, 9]`', '`[9, 5, 7]`', '`[5, 7, 0]`', '`[4, 7, 9]`'], why: '`[9, 4, 7]`, then `[9, 5, 7]`. `remove(0)` takes out 9 and gives it back, and `add` puts it at the end.', no: ['The last statement still moves the 9.', '`remove(0)` gives back the element, not the index.', '`set(1, 5)` replaced the 4.'], v: 'out' },
-      { ask: '`words` is an `ArrayList<String>` containing `["up", "on", "at", "by"]`. Which code segment changes it to `["up", "in", "by"]`?', t: '4.8', sk: '2.B', o: ['```\nwords.set(1, "in");\nwords.remove(2);', '```\nwords.add(1, "in");\nwords.remove(2);', '```\nwords.remove(1);\nwords.set(2, "in");', '```\nwords.remove(2);\nwords.add(1, "in");'], why: '`set` replaces "on", then index 2 is "at", which is removed.', no: ['`add` inserts, so "at" is still in the list: up, in, at, by.', 'After removing "on", index 2 is "by": the result is up, at, in.', 'After removing "at", "in" is inserted before "on": up, in, on, by.'], v: { x: '[up, in, by]', w: 'System.out.println(words);' }, pre: 'ArrayList<String> words = new ArrayList<String>(); words.add("up"); words.add("on"); words.add("at"); words.add("by");' },
-      { ask: 'Which declaration creates an empty list that can store decimal numbers?', t: '4.8', sk: '2.B', o: ['`ArrayList<Double> d = new ArrayList<Double>();`', '`ArrayList<double> d = new ArrayList<double>();`', '`ArrayList<Double> d = new ArrayList<Double>;`', '`Double[] d = new ArrayList<Double>();`'], why: 'The element type must be a class, and the constructor call needs parentheses.', no: ['`double` is a primitive type.', 'The parentheses of the constructor call are missing.', 'An array variable cannot refer to an `ArrayList`.'], v: { p: 1 } }] }
+System.out.println(nums);`, t: '4.8', sk: '3.B', look: ['Everybody move over', 'The six methods'], o: ['`[5, 7, 9]`', '`[9, 5, 7]`', '`[5, 7, 0]`', '`[4, 7, 9]`'], why: '`[9, 4, 7]`, then `[9, 5, 7]`. `remove(0)` takes out 9 and gives it back, and `add` puts it at the end.', no: ['The last statement still moves the 9.', '`remove(0)` gives back the element, not the index.', '`set(1, 5)` replaced the 4.'], v: 'out' },
+      { ask: '`words` is an `ArrayList<String>` containing `["up", "on", "at", "by"]`. Which code segment changes it to `["up", "in", "by"]`?', t: '4.8', sk: '2.B', look: ['Everybody move over', 'Trace it on paper'], o: ['```\nwords.set(1, "in");\nwords.remove(2);', '```\nwords.add(1, "in");\nwords.remove(2);', '```\nwords.remove(1);\nwords.set(2, "in");', '```\nwords.remove(2);\nwords.add(1, "in");'], why: '`set` replaces "on", then index 2 is "at", which is removed.', no: ['`add` inserts, so "at" is still in the list: up, in, at, by.', 'After removing "on", index 2 is "by": the result is up, at, in.', 'After removing "at", "in" is inserted before "on": up, in, on, by.'], v: { x: '[up, in, by]', w: 'System.out.println(words);' }, pre: 'ArrayList<String> words = new ArrayList<String>(); words.add("up"); words.add("on"); words.add("at"); words.add("by");' },
+      { ask: 'Which declaration creates an empty list that can store decimal numbers?', t: '4.8', sk: '2.B', look: ['Create one'], o: ['`ArrayList<Double> d = new ArrayList<Double>();`', '`ArrayList<double> d = new ArrayList<double>();`', '`ArrayList<Double> d = new ArrayList<Double>;`', '`Double[] d = new ArrayList<Double>();`'], why: 'The element type must be a class, and the constructor call needs parentheses.', no: ['`double` is a primitive type.', 'The parentheses of the constructor call are missing.', 'An array variable cannot refer to an `ArrayList`.'], v: { p: 1 } }] }
   ]
 });
 })();

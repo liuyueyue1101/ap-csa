@@ -116,7 +116,7 @@ class Parser {
   fail(msg, tok, hint) { throw new CompileError(msg, tok || this.peek(), hint); }
   expect(v, hint) {
     if (this.is(v)) return this.next();
-    if (this.peek().k === 'eof') this.fail('reached end of file while parsing', this.prev(), 'A closing } is missing. Count your braces.');
+    if (this.peek().k === 'eof' && (this.inClass || !';)]'.includes(v))) this.fail('reached end of file while parsing', this.prev(), 'A closing } is missing. Count your braces.');   // loose statements stand inside a method: there Java misses the symbol itself
     const q = this.prev(); const at = v === ';' || v === ')' || v === ']' ? { line: q.line, col: q.col + (q.end - q.pos) } : this.peek();
     this.fail("'" + v + "' expected", at, hint || (v === ';' ? 'Statements end with a semicolon.' : v === ')' ? 'Check that every ( has a matching ).' : ''));
   }
@@ -174,7 +174,7 @@ class Parser {
     if (this.is('(')) this.fail("'{' expected", this.peek(), 'A class header has no parentheses. Parameters belong to the constructor.');
     if (this.is('extends') || this.is('implements') || this.is('<'))
       this.fail(this.peek().v + ' is not supported here', this.peek(), 'Inheritance, interfaces and custom generics are outside the current AP CSA course.');
-    this.expect('{');
+    this.expect('{'); this.inClass = true;
     const c = { name, mods: m, fields: [], ctors: [], methods: [], line: start.line, col: start.col };
     while (!this.is('}')) {
       if (this.peek().k === 'eof') this.fail('reached end of file while parsing', this.prev(), 'The class is missing its closing }.');
@@ -182,7 +182,7 @@ class Parser {
       const mem = this.member(name);
       if (mem.k === 'field') c.fields.push(mem); else if (mem.k === 'ctor') c.ctors.push(mem); else c.methods.push(mem);
     }
-    this.next(); c.endLine = this.prev().line; return c;
+    this.next(); this.inClass = false; c.endLine = this.prev().line; return c;
   }
   member(cls) {
     const start = this.peek(), m = this.mods();
@@ -462,7 +462,7 @@ class Parser {
         if (t.v === 'else') this.fail("illegal start of expression", t);
         if (PRIMS.has(t.v)) this.fail("'.class' expected", t, 'A type name cannot be used as a value here.');
     }
-    if (t.k === 'eof') this.fail('reached end of file while parsing', this.t[Math.max(0, this.t.length - 2)], 'A closing } is missing. Count your braces.');
+    if (t.k === 'eof') { const at = this.t[Math.max(0, this.t.length - 2)]; if (this.inClass) this.fail('reached end of file while parsing', at, 'A closing } is missing. Count your braces.'); this.fail('illegal start of expression', at, 'Something is missing at the end of this line.'); }
     this.fail('illegal start of expression', t);
   }
   creation(t) {
@@ -572,17 +572,19 @@ class Runtime {
   id(o) { return o._id || (o._id = this.nid++); }
   line() { const f = this.stack[this.stack.length - 1]; return f ? f.line : 0; }
   thrown(cls, msg) {
-    const e = new JExc(cls, msg); e.at = this.stack.slice().reverse().map(f => ({ m: f.m.label, line: f.line })); e.line = this.line(); return new JavaThrow(e);
+    const e = new JExc(cls, msg); e.at = this.calls(); e.line = this.line(); return new JavaThrow(e);
   }
+  calls() { return this.stack.slice().reverse().map(f => ({ m: f.m.label, line: f.line })); }
+  halt(msg, line, hint) { const e = new LimitError(msg, line, hint); e.at = this.calls(); return e; }
   step(f, n, s, e) {
     f.line = n.line; this.counts[n.line] = (this.counts[n.line] || 0) + 1;
     if (++this.steps > this.maxSteps || (this.steps & 8191) === 0 && Date.now() - this.t0 > this.maxMs)
-      throw new LimitError('The program ran for too long and was stopped.', n.line, 'This is usually an infinite loop. Check that the loop on or near line ' + n.line + ' changes its condition.');
+      throw this.halt('The program ran for too long and was stopped.', n.line, 'This is usually an infinite loop. Check that something inside the loop changes its condition.');
     if (this.snaps) this.snap(n.line, s === undefined ? n.s : s, e === undefined ? n.e : e);
   }
   print(s) {
     this.out += s;
-    if (this.out.length > 200000) throw new LimitError('The program printed too much and was stopped.', this.line(), 'Check the loop that prints.');
+    if (this.out.length > 200000) throw this.halt('The program printed too much and was stopped.', this.line(), 'Check the loop that prints.');
   }
   toStr(v) {
     if (v === null || v === undefined) return 'null';
@@ -799,12 +801,13 @@ class Compiler {
     if (ast.methods.length || ast.body.length || !ast.classes.length) {
       const body = { k: 'block', body: ast.body, line: 1, col: 1, s: 0, e: 0 };
       const main = { k: 'method', name: 'main', ret: 'void', mods: { pub: true, stat: true }, params: [], thr: ['Exception'], body, line: 1, col: 1 };
-      const hasMain = ast.methods.some(m => m.name === 'main');
+      const hasMain = ast.methods.some(m => m.name === 'main') || ast.classes.some(c => c.methods.some(m => m.name === 'main' && m.mods.stat && m.ret === 'void'));      // loose methods, but no loose statements: the main of a class runs
       const ms = ast.methods.map(m => Object.assign({}, m, { mods: Object.assign({}, m.mods, { stat: true }) }));
-      ast.classes.unshift({ name: 'Main', implicit: true, mods: { pub: true }, fields: [], ctors: [], methods: hasMain && !ast.body.length ? ms : ms.concat([main]), line: 1, col: 1 });
+      ast.classes.unshift({ name: ast.classes.some(c => c.name === 'Main') ? 'Main$' : 'Main', implicit: true, mods: { pub: true }, fields: [], ctors: [], methods: hasMain && !ast.body.length ? ms : ms.concat([main]), line: 1, col: 1 });
     }
   }
-  err(msg, at, hint) { throw new CompileError(msg, at, hint); }
+  /* Main$ holds the loose code of a program that has its own class Main. The name says nothing to a student, so no message shows it */
+  err(msg, at, hint) { const own = t => t && t.replace(/ in class Main\$|\n  location: class Main\$/g, '').replace('Check the spelling and that the method is in the Main$ class.', 'Check the spelling. Call a method of your class Main with the class in front: Main.name(...)'); throw new CompileError(own(msg), at, own(hint)); }
   guard(fn) { try { return fn(); } catch (e) { if (e instanceof CompileError) { this.errors.push(e); return null; } throw e; } }
   remark(k, text, at) { if (!this.notes.has(k)) this.notes.set(k, { text, line: at.line }); }
 
@@ -813,7 +816,7 @@ class Compiler {
     if (isPrim(b) || b === 'void') return ty;
     const g = argOf(b), n = baseOf(b);
     if (g !== null && g !== '') this.checkType(g, at);
-    if (this.classes.has(n) || n in LIB || n in EXC || n === 'ArrayList' || n === 'List') { this.needImport(n, at); return ty; }
+    if (this.classes.has(n) || n in LIB || n in EXC || n === 'ArrayList' || n === 'List' || n === 'Math') { this.needImport(n, at); return ty; }
     const lc = { string: 'String', integer: 'Integer', Int: 'int', Boolean: 'boolean', bool: 'boolean', arraylist: 'ArrayList', Arraylist: 'ArrayList', Str: 'String' }[n];
     this.err('cannot find symbol\n  symbol: class ' + n, at, lc ? 'Java is case-sensitive. Did you mean ' + lc + '?' : 'No class named ' + n + ' exists in this program.');
   }
@@ -1317,6 +1320,7 @@ class Compiler {
       for (const t of m.thr) this.throwsCheck(t, x, n);
       return { ty: u.name, f: fr => { const a = as.map(q => q(fr)); return C.make(u, m, a); } };
     }
+    if (b === 'Math') this.err('Math() has private access in Math', n, 'Math has only class methods. Nobody can create a Math object.');
     if (b === 'String') {
       if (!n.args.length) return { ty: 'String', f: () => new JStr('') };
       const p = this.pick([lib(['String'], 'String', null, 1)], 'String', n.args, x, n, 'constructor', 'String'); return { ty: 'String', f: fr => new JStr(p.as[0](fr).v) };
@@ -1408,14 +1412,14 @@ class Compiler {
 /* -------------------------------------------------------------- public API */
 const HINTS = {
   ArithmeticException: 'Some int was divided by 0. Check the divisor before dividing.',
-  ArrayIndexOutOfBoundsException: 'Valid indexes run from 0 to length - 1.',
+  ArrayIndexOutOfBoundsException: 'Valid indices run from 0 to length - 1.',
   StringIndexOutOfBoundsException: 'substring(a, b) needs 0 <= a <= b <= length().',
-  IndexOutOfBoundsException: 'Valid indexes run from 0 to size() - 1.',
+  IndexOutOfBoundsException: 'Valid indices run from 0 to size() - 1.',
   NullPointerException: 'A reference was null when the program tried to use the object behind it.',
   ConcurrentModificationException: 'Do not add or remove inside an enhanced for loop. Use an indexed loop.',
   StackOverflowError: 'The method kept calling itself. Check that the base case is reached.',
-  InputMismatchException: 'The next token in the file is not of the type you asked for.',
-  NoSuchElementException: 'There was nothing left to read. Check hasNext() first.',
+  InputMismatchException: 'The next piece of the input is not of the type you asked for.',
+  NoSuchElementException: 'There was nothing left to read. Is something missing in the input? For a file, check hasNext() first.',
   FileNotFoundException: 'Check the file name. It must match exactly.',
   NumberFormatException: 'The text is not a valid number.',
   ClassCastException: 'The object is not of the type named in the cast.'
@@ -1452,7 +1456,7 @@ function run(src, opt) {
     if (e instanceof JavaThrow) {
       const x = e.exc; res.error = { kind: 'runtime', type: x.cls, line: x.line, message: PKG(x.cls) + x.cls + (x.msg === null ? '' : ': ' + x.msg), hint: HINTS[x.cls] || '', at: (x.at || []).slice(0, 12) };
       if (R.snaps) R.snap(x.line, 0, 0, { end: true, error: res.error });
-    } else if (e instanceof LimitError) { res.error = { kind: e.kind, line: e.line, message: e.message, hint: e.hint }; if (R.snaps) R.snap(e.line, 0, 0, { end: true, error: res.error }); }
+    } else if (e instanceof LimitError) { res.error = { kind: e.kind, line: e.line, message: e.message, hint: e.hint, at: (e.at || []).slice(0, 12) }; if (R.snaps) R.snap(e.line, 0, 0, { end: true, error: res.error }); }
     else throw e0;
   }
   res.out = R.out; res.steps = R.steps; res.counts = R.counts; res.trace = R.snaps; res.truncated = R.truncated; return res;

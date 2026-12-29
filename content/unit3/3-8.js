@@ -1,5 +1,5 @@
 APCSA.lesson('u3-8', {
-  topic: '3.8', title: 'Where a variable lives', mins: 60,
+  topic: '3.8', title: 'Where a variable lives', full: 'Scope and Access', mins: 60,
   goal: 'Tell where every variable can be used, and spot a local variable that hides an instance variable.',
   art: { code: `if (hunger > 5) {
     int snacks = 3;
@@ -7,6 +7,7 @@ APCSA.lesson('u3-8', {
 System.out.println(snacks);`, frag: 1, hl: [4], cap: 'too late, snacks is gone' },
   recap: ['Where does a local variable stop existing?', 'Are parameters local variables?', 'A method has a local `size` and the class has an instance variable `size`. Which one does the name `size` mean?', 'Why can a local variable never be `private`?'],
   home: 'Take one method from an earlier lesson. Draw a box around the part of the code where each variable can be used.',
+  sum: ['**Scope** is the part of the code where a name means something. Outside it, the compiler says “cannot find symbol”.', 'A local variable lives from its declaration to the `}` of its block. The `i` of a `for` loop ends with the loop, a parameter with its method.', 'A sum or a counter (an **accumulator**) that is declared inside the loop starts over in every pass. Declare it **before** the loop.', 'A local variable or parameter hides an instance variable with the same name. The nearer name wins.', '`public` and `private` are for the parts of a class. A local variable has neither.'],
   scenes: [
     { b: ['Every variable has a **scope**: the part of the code where its name means something. Outside the scope, the name does not exist.\n\nA scope error shows up as "cannot find symbol", the same message you get for a misspelled name.'], n: 'Warm-up: "Whose name?" from 3.7. Today the question is "which one, and is it still alive?"' },
 
@@ -39,7 +40,7 @@ System.out.println("ate " + snacks);`, line: 6, ce: 1, q: 'Click the line that d
         count++;
     }
     return count;
-}`, q: 'This method should count how many of the three values are above 10. Run it, read the error, and repair the scope.', tests: [['All three', 'System.out.println(countBig(11, 11, 11));'], ['None', 'System.out.println(countBig(10, 10, 10));'], ['Only the last', 'System.out.println(countBig(10, 2, 30));']], hint: ['`count` must exist in the whole method, even when `a` is small.', 'Declare `int count = 0;` as the first line.'],
+}`, q: 'This method should count how many of the three values are above 10. Run it, read the error, and fix the scope.', tests: [['All three', 'System.out.println(countBig(11, 11, 11));'], ['None', 'System.out.println(countBig(10, 10, 10));'], ['Only the last', 'System.out.println(countBig(10, 2, 30));']], hint: ['`count` must exist in the whole method, even when `a` is small.', 'Declare `int count = 0;` as the first line.'],
         sol: `public static int countBig(int a, int b, int c) {
     int count = 0;
     if (a > 10) {
@@ -66,7 +67,7 @@ for (int d = 1; d <= 3; d++) {
     total += 100;
 }
 System.out.println(total);`, q: 'Compare `steps`, declared inside the loop, with `total`, declared before the loop.', quiz: [{ line: 4, hit: 3, v: 'steps', q: 'Third pass. What will `steps` be after this line?' }, { line: 11, out: 1 }] },
-      { trap: 'An accumulator declared inside the loop starts over in every pass. In a free-response answer this costs the point for counting or adding up.' }] },
+      { trap: 'A sum or a counter (an **accumulator**) that is declared inside the loop starts over in every pass. In a free-response answer this costs the point for counting or adding up.' }] },
 
     { h: 'The nearer name wins', ek: ['3.8.A.2'], b: [
       { predict: `public class Creature {
@@ -108,7 +109,7 @@ System.out.println(c.getEnergy());`, q: 'One of these methods does nothing usefu
     }
 }`, t: '3.8', sk: '3.D', o: ['Only inside the `if` block, after its declaration', 'Anywhere in the `finish` method', 'Anywhere in the `Game` class', 'Inside the `if` block and in the statement `score += 1;`'], why: 'Its block is the body of the `if`.', no: ['The method is a larger block. `bonus` was declared in the smaller one.', 'Only instance and class variables reach that far.', 'That statement comes after the closing brace.'], v: 'man' }] },
 
-    { h: 'Repair a class', b: [
+    { h: 'Fix a class', b: [
       { run: `public class StepCounter {
     private int steps;
     private int goal;
@@ -132,7 +133,7 @@ System.out.println(c.getEnergy());`, q: 'One of these methods does nothing usefu
         }
         return diff;
     }
-}`, q: 'Four scope mistakes in one class. `left()` should return how many steps are missing, or 0. Repair everything without changing any header except parameter names.', tests: [['A new counter with goal 10', 'StepCounter s = new StepCounter(10); System.out.println(s.reached() + " " + s.left());'], ['Walk 4 and 3', 'StepCounter s = new StepCounter(10); s.walk(4); s.walk(3); System.out.println(s.reached() + " " + s.left());'], ['Exactly at the goal', 'StepCounter s = new StepCounter(7); s.walk(7); System.out.println(s.reached() + " " + s.left());'], ['Pass the goal', 'StepCounter s = new StepCounter(5); s.walk(9); System.out.println(s.reached() + " " + s.left());']],
+}`, q: 'Four scope mistakes in one class. `left()` should return how many steps are missing, or 0. Fix everything without changing any header except parameter names.', tests: [['A new counter with goal 10', 'StepCounter s = new StepCounter(10); System.out.println(s.reached() + " " + s.left());'], ['Walk 4 and 3', 'StepCounter s = new StepCounter(10); s.walk(4); s.walk(3); System.out.println(s.reached() + " " + s.left());'], ['Exactly at the goal', 'StepCounter s = new StepCounter(7); s.walk(7); System.out.println(s.reached() + " " + s.left());'], ['Pass the goal', 'StepCounter s = new StepCounter(5); s.walk(9); System.out.println(s.reached() + " " + s.left());']],
         hint: ['Rename the constructor parameter so that it does not hide `goal`.', 'Remove `int` wherever a line should change an instance variable.', 'Declare `diff` before the `if` and start it at 0.'],
         sol: `public class StepCounter {
     private int steps;
@@ -160,7 +161,7 @@ System.out.println(c.getEnergy());`, q: 'One of these methods does nothing usefu
     }
 }`, win: 'All four fixed: two hidden instance variables, one accidental local, one variable that died too early.' }] },
 
-    { h: 'How the exam asks it', b: [
+    { h: 'How the exam asks it', rest: ['Reborn in every pass'], b: [
       { ask: 'Consider the following class. What is printed by the code segment `Cup c = new Cup(); c.fill(4); c.fill(2); System.out.println(c.getAmount());`?', code: `public class Cup {
     private int amount = 1;
 
@@ -172,14 +173,14 @@ System.out.println(c.getEnergy());`, q: 'One of these methods does nothing usefu
     public int getAmount() {
         return amount;
     }
-}`, t: '3.8', sk: '3.B', o: ['1', '0', '2', '7'], why: '`fill` changes only its own local `amount`. The instance variable is still 1.', no: ['The instance variable is never set to 0. The local one is.', '2 is the last value of the local variable, which is already gone.', 'That would be right without the local declaration.'], v: { e: 'Cup c = new Cup(); c.fill(4); c.fill(2); System.out.println(c.getAmount());' } },
+}`, t: '3.8', sk: '3.B', look: ['The nearer name wins', 'u3-4/5 Three constructors that do nothing'], o: ['1', '0', '2', '7'], why: '`fill` changes only its own local `amount`. The instance variable is still 1.', no: ['The instance variable is never set to 0. The local one is.', '2 is the last value of the local variable, which is already gone.', 'That would be right without the local declaration.'], v: { e: 'Cup c = new Cup(); c.fill(4); c.fill(2); System.out.println(c.getAmount());' } },
       { ask: 'Consider the following method. Why does it not compile?', code: `public static int sumTo(int n) {
     for (int i = 1; i <= n; i++) {
         int sum = 0;
         sum += i;
     }
     return sum;
-}`, t: '3.8', sk: '3.D', o: ['`sum` is declared inside the loop and does not exist after it.', '`n` is a parameter and cannot be used in a loop condition.', '`sum` must be declared `private` before it can be returned.', '`i` must be declared before the loop.'], why: 'The scope of `sum` ends with the loop body. It must be declared before the loop, which also stops it from being reset.', no: ['Parameters can be used anywhere in the method.', 'Local variables cannot have access modifiers.', 'Declaring `i` in the loop header is normal.'], v: 'ce' },
-      { ask: 'In which of these places can a variable be declared `private`?', t: '3.8', sk: '3.D', o: ['Outside all methods and constructors', 'In the parameter list of a method', 'Inside the body of a constructor', 'Inside the body of a loop'], why: 'Access modifiers are for members of the class. Everything declared in a header or a body is local.', no: ['Parameters are local variables.', 'A variable declared there is local to the constructor.', 'That is the most local place of all.'], v: 'man' }] }
+}`, t: '3.8', sk: '3.D', look: ['Out of the room, out of reach', 'A block is a room'], o: ['`sum` is declared inside the loop and does not exist after it.', '`n` is a parameter and cannot be used in a loop condition.', '`sum` must be declared `private` before it can be returned.', '`i` must be declared before the loop.'], why: 'The scope of `sum` ends with the loop body. It must be declared before the loop, which also stops it from being reset.', no: ['Parameters can be used anywhere in the method.', 'Local variables cannot have access modifiers.', 'Declaring `i` in the loop header is normal.'], v: 'ce' },
+      { ask: 'In which of these places can a variable be declared `private`?', t: '3.8', sk: '3.D', look: ['Local variables have no access modifier'], o: ['Outside all methods and constructors', 'In the parameter list of a method', 'Inside the body of a constructor', 'Inside the body of a loop'], why: 'Access modifiers are for members of the class. Everything declared in a header or a body is local.', no: ['Parameters are local variables.', 'A variable declared there is local to the constructor.', 'That is the most local place of all.'], v: 'man' }] }
   ]
 });

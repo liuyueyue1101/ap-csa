@@ -1,10 +1,11 @@
 (function () {
 APCSA.lesson('u4-17', {
-  topic: '4.17', title: 'Cut the problem in half', mins: 70,
+  topic: '4.17', title: 'Cut the problem in half', full: 'Recursive Searching and Sorting', mins: 70,
   goal: 'Trace **binary search** and **merge sort**, and explain why halving is so fast.',
   art: { viz: 'guess', mini: 1 },
   recap: ['What must be true about the data before you use binary search?', 'How do you compute `mid`?', 'How many steps does binary search need at most for 1000 elements?', 'What does merge sort do until every piece has one element?', 'What happens in one merge step?'],
   home: 'This was the last new topic of the course. Do practice set 4F, then take the Unit 4 test on the Practice page.',
+  sum: ['**Binary search** needs **sorted** data. Look at the middle, then drop the half that cannot hold the target.', '`mid = (low + high) / 2`. Middle too small: `low = mid + 1`. Middle too large: `high = mid - 1`. When `low > high`, the target is not there.', 'At most 10 steps for 1,000 elements, and 20 for a million. Twice the data costs one more step.', 'Binary search can be written with a loop or with recursion.', 'Recursion can also walk through a String, an array or a list: each call looks at one element and leaves the rest to the next call, as in `count(s.substring(1))`.', '**Merge sort** is recursive. It splits until every piece has one element, then merges two sorted pieces at a time by comparing their first elements.'],
   scenes: [
     { b: ['Guess a number between 1 and 100. "Too high." "Too low." A clever player needs at most **7** guesses. For a million numbers, 20.\n\nThe trick is always the same: cut the problem in half.'], n: 'Play the guessing game first. Ask for the first guess and the reason. That reason is binary search.' },
 
@@ -121,9 +122,9 @@ while (x < 3 || y < 3) {
 }`, why: 'Six elements, five comparisons, one straight walk. That is why merging is cheap.' },
       { sort: ['Selection', 'Insertion', 'Merge'], q: 'Which sort is described?', items: [['is recursive', 2], ['swaps the smallest remaining value into place', 0], ['needs extra space for the merged pieces', 2], ['is quick when the array is almost sorted', 1], ['is much faster than the other two for a million random values', 2]], why: 'Merge sort is the only recursive sort in the course.' }] },
 
-    { h: 'How the exam asks it', b: [
-      { ask: 'The array `{2, 5, 8, 11, 14, 17, 20, 23, 26}` is searched for 20 with binary search, using `mid = (low + high) / 2`. Which elements are compared with 20, in order?', t: '4.17', sk: '3.C', o: ['14, 20', '14, 23, 20', '14, 17, 20', '2, 5, 8, 11, 14, 17, 20'], why: 'Indices 0 to 8: `mid` is 4 (value 14). Then 5 to 8: `mid` is 6 (value 20).', no: ['`(5 + 8) / 2` is 6, not 7. Integer division rounds down.', 'The second `mid` is 6, not 5.', 'That is linear search.'], v: { lib: 1, e: 'System.out.print(probes(new int[] {2, 5, 8, 11, 14, 17, 20, 23, 26}, 20));' } },
-      { ask: 'Merge sort is applied to `{6, 3, 8, 1, 7, 2, 5, 4}`. The array is always split in the middle. What are the two sorted halves just before the **final** merge?', t: '4.17', sk: '3.C', o: ['`{1, 3, 6, 8}` and `{2, 4, 5, 7}`', '`{3, 6, 1, 8}` and `{2, 7, 4, 5}`', '`{1, 2, 3, 4}` and `{5, 6, 7, 8}`', '`{6, 3, 8, 1}` and `{7, 2, 5, 4}`'], why: 'The left half contains 6, 3, 8, 1 and the right half 7, 2, 5, 4. Each half is completely sorted before the last merge.', no: ['These are the pairs after the first round of merging.', 'Values change halves only in the final merge.', 'These are the halves before any sorting.'], v: { lib: 1, e: 'System.out.print(halves(new int[] {6, 3, 8, 1, 7, 2, 5, 4}));' } },
+    { h: 'How the exam asks it', rest: ['Why halving wins', 'Binary search calls itself'], b: [
+      { ask: 'The array `{2, 5, 8, 11, 14, 17, 20, 23, 26}` is searched for 20 with binary search, using `mid = (low + high) / 2`. Which elements are compared with 20, in order?', t: '4.17', sk: '3.C', look: ['Trace the three numbers', 'Binary search in code'], o: ['14, 20', '14, 23, 20', '14, 17, 20', '2, 5, 8, 11, 14, 17, 20'], why: 'Indices 0 to 8: `mid` is 4 (value 14). Then 5 to 8: `mid` is 6 (value 20).', no: ['`(5 + 8) / 2` is 6, not 7. Integer division rounds down.', 'The second `mid` is 6, not 5.', 'That is linear search.'], v: { lib: 1, e: 'System.out.print(probes(new int[] {2, 5, 8, 11, 14, 17, 20, 23, 26}, 20));' } },
+      { ask: 'Merge sort is applied to `{6, 3, 8, 1, 7, 2, 5, 4}`. The array is always split in the middle. What are the two sorted halves just before the **final** merge?', t: '4.17', sk: '3.C', look: ['Merge sort: split, then zip'], o: ['`{1, 3, 6, 8}` and `{2, 4, 5, 7}`', '`{3, 6, 1, 8}` and `{2, 7, 4, 5}`', '`{1, 2, 3, 4}` and `{5, 6, 7, 8}`', '`{6, 3, 8, 1}` and `{7, 2, 5, 4}`'], why: 'The left half contains 6, 3, 8, 1 and the right half 7, 2, 5, 4. Each half is completely sorted before the last merge.', no: ['These are the pairs after the first round of merging.', 'Values change halves only in the final merge.', 'These are the halves before any sorting.'], v: { lib: 1, e: 'System.out.print(halves(new int[] {6, 3, 8, 1, 7, 2, 5, 4}));' } },
       { ask: 'Consider the following code segment. The value 2 is in the array, but the search does not find it. What is the reason?', code: `int[] a = {4, 2, 9, 7, 5};
 int low = 0;
 int high = a.length - 1;
@@ -138,7 +139,7 @@ while (low <= high && found == -1) {
         high = mid - 1;
     }
 }
-System.out.println(found);`, t: '4.17', sk: '4.B', o: ['The array is not sorted, so the search throws away the part that contains 2.', 'The array has an odd number of elements.', 'The loop should run while `low < high`.', '2 is smaller than the value at index 0, and binary search cannot find such values.'], why: 'It looks at 9, goes left, looks at 4, and goes left again. The 2 at index 1 is never compared.', no: ['Binary search works for any length.', 'With `low < high`, this search still looks only at 9 and 4 and prints -1. The `<=` is right, because a part with one element must be checked, too.', 'In a sorted array, every value smaller than `a[0]` is really missing.'], v: 'man' }] }
+System.out.println(found);`, t: '4.17', sk: '4.B', look: ['Binary search in code'], o: ['The array is not sorted, so the search throws away the part that contains 2.', 'The array has an odd number of elements.', 'The loop should run while `low < high`.', '2 is smaller than the value at index 0, and binary search cannot find such values.'], why: 'It looks at 9, goes left, looks at 4, and goes left again. The 2 at index 1 is never compared.', no: ['Binary search works for any length.', 'With `low < high`, this search still looks only at 9 and 4 and prints -1. The `<=` is right, because a part with one element must be checked, too.', 'In a sorted array, every value smaller than `a[0]` is really missing.'], v: 'man' }] }
   ]
 });
 })();
